@@ -39,15 +39,21 @@ before any other includes.
 Avoid overcommenting. The maximum proportion of nonblank physical lines
 containing comments depends on file size:
 
-- `.c` files: **20%** when smaller than 1000 physical lines, otherwise **10%**.
-- `.h` files: **50%** when smaller than 1000 physical lines, otherwise **40%**.
+| Physical lines | `.c` files | `.h` files |
+| ---            | ---:       | ---:       |
+| Fewer than 100 | 50%        | 50%        |
+| 100 to 999     | 15%        | 45%        |
+| 1000 to 4999   | 8%         | 35%        |
+| 5000 or more   | 4%         | 35%        |
 
-For the 1000-line threshold, count all physical lines, including blank lines;
-a file with exactly 1000 lines uses the lower limit. For comment density, count
+For all file size thresholds, count all physical lines, including blank lines.
+For comment density, count
 a line once when it contains any actual `//` or `/* ... */` comment, including
 comments after code and lines inside block comments. Ignore empty or
 whitespace-only lines in both the density numerator and denominator; do not
-count comment markers inside string or character literals. A file exactly at
+count comment markers inside string or character literals. Exclude the first
+comment in the file, including every line of a block comment, from the comment
+count; its nonblank lines still count in the denominator. A file exactly at
 its limit is allowed. `csanecheck` reports `SRC-COMMENT-RATIO` when the limit
 is exceeded. Prefer removing redundant comments instead of padding files with
 blank lines.
@@ -483,6 +489,18 @@ In general, we must always know the lengths of our strings:
 
   // good
   int32 len = opt_strlen32(color);
+  ```
+- Never cast the result of `strlen32` directly to `int64`.
+  Assignment to an `int64` or passing the length to an `int64` parameter
+  already widens the result. If arithmetic must be evaluated in `int64`,
+  first assign the length to an `int64` variable. `csanecheck` reports
+  `STYLE-STRLEN32-INT64-CAST`.
+  ```c
+  // bad
+  int64 length = (int64)strlen32(color) + 1;
+
+  // good
+  int64 length = strlen32(color) + 1;
   ```
 - Never call `strlen32("literal")`, `SIZEOF("literal")`,
   `LENGTH("literal")`, or `STRLIT_LEN("literal")` directly. This also applies

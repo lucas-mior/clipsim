@@ -80,10 +80,6 @@ static const uint64 rapid_secret[3] = {
 
 /*
  *  64*64 -> 128bit multiply function.
- *
- *  @param A  Address of 64-bit number.
- *  @param B  Address of 64-bit number.
- *
  *  Calculates 128-bit C = *A * *B.
  *
  *  When RAPIDHASH_FAST is defined:
@@ -164,10 +160,6 @@ rapid_mum(uint64 *A, uint64 *B) {
 
 /*
  *  Multiply and xor mix function.
- *
- *  @param A  64-bit number.
- *  @param B  64-bit number.
- *
  *  Calculates 128-bit C = A * B.
  *  Returns 64-bit xor between high and low 64 bits of C.
  */
@@ -244,16 +236,13 @@ read32(uint8 *p) {
 /*
  *  Reads and combines 3 bytes of input.
  *
- *  @param p  Buffer to read from.
- *  @param length  Length of @p, in bytes.
- *
  *  Always reads and combines 3 bytes from memory.
  *  Guarantees to read each buffer position at least once.
  *
  *  Returns a 64-bit value containing all three bytes read.
  */
 INLINE uint64
-readSmall(uint8 *p, uint64 length) {
+read_small(uint8 *p, uint64 length) {
     uint64 middle = ((uint64)p[length >> 1]) << 32;
     return (((uint64)p[0]) << 56) | middle | p[length - 1];
 }
@@ -284,7 +273,7 @@ rapidhash_internal(void *key, int64 len, uint64 seed, uint64 *secret) {
             a = (read32(p) << 32) | read32(plast);
             b = ((read32(p + delta) << 32) | read32(plast - delta));
         } else if (LIKELY(ulen > 0)) {
-            a = readSmall(p, ulen);
+            a = read_small(p, ulen);
             b = 0;
         } else {
             a = b = 0;
@@ -379,7 +368,7 @@ rapidhash128_internal(void *key, uint64 len, uint64 seed, uint64 *secret) {
             a = (read32(p) << 32) | read32(plast);
             b = ((read32(p + delta) << 32) | read32(plast - delta));
         } else if (LIKELY(len > 0)) {
-            a = readSmall(p, len);
+            a = read_small(p, len);
             b = 0;
         } else {
             a = b = 0;
