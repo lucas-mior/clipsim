@@ -377,6 +377,7 @@ getopt_long(
 
 void *
 memchr64(void *pointer, int32 value, int64 size) {
+    void *p;
     if (DEBUGGING) {
         if (size < 0) {
             error("Error: Invalid size = %lld\n", size);
@@ -386,7 +387,11 @@ memchr64(void *pointer, int32 value, int64 size) {
     if (size == 0) {
         return NULL;
     }
-    return memchr(pointer, value, (size_t)size);
+
+    if ((p = memchr(pointer, value, (size_t)size))) {
+        ASSERT_GE_VAR(p, pointer);
+    }
+    return p;
 }
 
 int
