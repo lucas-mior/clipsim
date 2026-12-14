@@ -1968,8 +1968,15 @@ appropriate cbase/ C file.
 
   // good
   ASSERT_LE(operation(), 0);
-  ASSERT_EQ(other_operation(), 0);
+  RUN(other_operation());
   ```
+  For fatal status checks, use `RUN(function_call())` instead of assigning
+  the result to `status` and then calling `ASSERT_EQ(status, 0)`.
+  In cystemas, use `CY_RUN(function_call())` instead. `RUN` rejects any
+  nonzero status; `CY_RUN` rejects negative statuses only. Both terminate on
+  failure even in non-debugging builds. Preserve an explicit equality check
+  if exact zero is itself the property under test, rather than a success check.
+  `csanecheck` reports the assignment/assertion pattern as `STYLE-STATUS-RUN`.
   Keep a status variable when the value has an independent lifetime: for
   example, when it is used more than once after an assignment, needed across
   control-flow paths, returned through an output parameter, or retained for
