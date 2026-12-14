@@ -31,8 +31,8 @@ noreturn void fatal(int32 status);
 void error_impl(char *file, int32 line, char *func, char *format, ...)
     ATTR_PRINTF(4, 5);
 int memcmp64(void *left, void *right, int64 size);
-void *memmem64(void *haystack, int64 haystack_len, void *needle,
-               int64 needle_len);
+void *memmem64(void *haystack, int64 haystack_len,
+               void *needle, int64 needle_len);
 void *memchr64(void *pointer, int32 value, int64 size);
 void *memrchr64(void *pointer, int32 value, int64 size);
 bool util_glob_match(char *string, int32 string_len,
@@ -929,8 +929,8 @@ void cmd_cwd_set(Command *command, char *cwd);
 void cmd_env_clear(Command *);
 void cmd_env_printf(Command *command, char *fmt, ...);
 void cmd_env_push(Command *command, char *assignment);
-void cmd_env_push_length(Command *command, char *assignment,
-                         int32 assignment_len);
+void cmd_env_push_length(Command *command,
+                         char *assignment, int32 assignment_len);
 void cmd_error_set(Command *command, int32 error_status);
 bool cmd_flags_capture(enum CommandFlag);
 enum CommandFlag cmd_flags_normalized(enum CommandFlag);

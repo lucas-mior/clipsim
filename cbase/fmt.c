@@ -4445,8 +4445,8 @@ fmt_strftime_write_string(FormatSink *sink, char *string) {
 }
 
 static void
-fmt_strftime_write_name(FormatSink *sink, char **names,
-                        int32 names_len, int32 index) {
+fmt_strftime_write_name(FormatSink *sink,
+                        char **names, int32 names_len, int32 index) {
     if ((index < 0) || (index >= names_len)) {
         fmt_sink_write_byte(sink, '?');
         return;

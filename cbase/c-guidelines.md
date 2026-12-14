@@ -567,6 +567,13 @@ In general, we must always know the lengths of our strings:
 In general, pass `char *string` and `int32 string_len` around. Also use this
 convention in struct definitions.
 
+In function declarations, definition headers, and calls, put related adjacent
+parameters or arguments on the same line. If they span lines, put each one
+alone on its line. This includes a string and its `<string>_len`, a value and
+`LENGTH(value)`, and a string with `opt_strlen32(string)` or
+`strlen32(string)`. The same layout rule applies to other related names, such
+as `items`/`nitems`, `axis_x`/`axis_y`, and `box_width`/`box_height`.
+
 ### Public name/path APIs with optional explicit lengths
 
 For typically short state, input, output, parameter, or option names/paths in
@@ -1245,8 +1252,8 @@ result encodes an error number.
           symbols_equal = src_name == dst_name;
           break;
       }
-      symbols_equal = STREQUAL(src_name, strlen32(src_name), dst_name,
-                               strlen32(dst_name));
+      symbols_equal = STREQUAL(src_name, strlen32(src_name),
+                               dst_name, strlen32(dst_name));
   } while (0);
   if (symbols_equal) {
       return;
@@ -1260,8 +1267,8 @@ result encodes an error number.
       if (src_name == dst_name) {
           return;
       }
-  } else if (STREQUAL(src_name, strlen32(src_name), dst_name,
-                      strlen32(dst_name))) {
+  } else if (STREQUAL(src_name, strlen32(src_name),
+                      dst_name, strlen32(dst_name))) {
       return;
   }
   ```
