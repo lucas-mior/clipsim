@@ -776,6 +776,16 @@ _Generic((VAR2),                                                             \
 
 #define ASSERT_EQ(...) SELECT_ON_NUM_ARGS(ASSERT_EQ_CALL_, __VA_ARGS__)
 
+#define RUN(...) do {                                                          \
+    int32 status_run = (__VA_ARGS__);                                          \
+    if (status_run != 0) {                                                     \
+        assert_error(__FILE__, __LINE__, FUNC__,                               \
+                     "Error running '%s': code=%d.\n",                         \
+                     #__VA_ARGS__, status_run);                                \
+        exit(EXIT_FAILURE);                                                    \
+    }                                                                          \
+} while (0)
+
 #define ASSERT_NE_CALL_2(VAR1, VAR2) ASSERT_NE_2(VAR1, VAR2)
 
 #define ASSERT_NE_CALL_3(VAR1, VAR1_LEN, VAR2) do {                            \

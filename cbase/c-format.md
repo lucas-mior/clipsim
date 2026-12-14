@@ -448,6 +448,13 @@ if ((status = cy_example_options_set_double(configured,
 }
 ```
 
+Two consecutive floating-point literals are also related when preceded by an
+integer literal or `NULL` and not followed by another floating-point literal.
+Similarly, two consecutive integer literals are related when preceded by a
+floating-point literal or `NULL` and not followed by another integer literal.
+Keep each pair on the same line whenever it fits within the column limit;
+otherwise, put each on its own line.
+
 When formatting printf-like function calls, try to fit the entire call in a
 single line; If it does not fit, try to fit the format string and the arguments
 in the same line; if it still does not fit, try to align the beggining of the
