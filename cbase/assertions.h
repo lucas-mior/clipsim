@@ -41,25 +41,31 @@ _Static_assert(SIZEOF(float)*CHAR_BIT == 32,
 _Static_assert(SIZEOF(double)*CHAR_BIT == 64,
                "assertions.c ULP comparison requires 64-bit double");
 
-void assert_error(char *, int32, char *,
-                  char *, ...) ATTR_PRINTF(4, 5);
-bool assert_file_contains(char *, int32, char *, char *, char *);
-bool assert_contains(char *, int32, char *, char *, int32, char *);
-bool assert_not_contains(char *, int32, char *, char *, int32, char *);
-bool assert_glob_match_impl(char *, int32, char *,
-                            char *, char *, char *, int32,
-                            char *, int32, bool);
-bool assert_outside(char *, int32, char *,
-                    char *, char *, char *,
-                    void *, void *, void *);
-bool assert_equal_3(char *, int32, char *,
-                    char *, char *, char *, int32, char *);
-bool assert_equal_4(char *, int32, char *,
-                    char *, char *, char *, int32, char *, int32);
-bool assert_not_equal_3(char *, int32, char *,
-                        char *, char *, char *, int32, char *);
-bool assert_not_equal_4(char *, int32, char *,
-                        char *, char *, char *, int32, char *, int32);
+void assert_error(char *file, int32, char *func, char *format,
+                  ...) ATTR_PRINTF(4, 5);
+bool assert_file_contains(char *file, int32, char *func, char *path,
+                          char *needle);
+bool assert_contains(char *file, int32 line, char *func,
+                     char *haystack, int32 haystack_len, char *needle);
+bool assert_not_contains(char *file, int32 line, char *func,
+                         char *haystack, int32 haystack_len, char *needle);
+bool assert_glob_match_impl(char *file, int32 line, char *func,
+                            char *string_name, char *glob_name,
+                            char *string, int32 string_len,
+                            char *glob, int32 glob_len, bool);
+bool assert_outside(char *file, int32, char *func, char *pointer_name,
+                    char *begin_name, char *end_name, void *pointer,
+                    void *begin, void *end);
+bool assert_equal_3(char *file, int32 line, char *func, char *name1,
+                    char *name2, char *var1, int32 var1_len, char *var2);
+bool assert_equal_4(char *file, int32 line, char *func, char *name1,
+                    char *name2, char *var1, int32 var1_len,
+                    char *var2, int32 var2_len);
+bool assert_not_equal_3(char *file, int32 line, char *func, char *name1,
+                        char *name2, char *var1, int32 var1_len, char *var2);
+bool assert_not_equal_4(char *file, int32 line, char *func, char *name1,
+                        char *name2, char *var1, int32 var1_len,
+                        char *var2, int32 var2_len);
 
 enum AssertCompareValueKind {
     ASSERT_COMPARE_VALUE_UNSIGNED,
@@ -93,10 +99,10 @@ typedef struct AssertCompareValue {
     };
 } AssertCompareValue;
 
-bool assert_compare_strings(enum AssertCompareMode, char *, char *);
-void assert_compare_failure(char *, int32, char *, enum AssertCompareMode,
-                            char *, char *, AssertCompareValue,
-                            AssertCompareValue);
+bool assert_compare_strings(enum AssertCompareMode, char *var1, char *var2);
+void assert_compare_failure(char *file, int32, char *func,
+                            enum AssertCompareMode, char *name1, char *name2,
+                            AssertCompareValue var1, AssertCompareValue var2);
 
 #define ASSERT_DECLARE_STRINGS(MODE)                         \
 bool a_strings_##MODE(char *, int32, char *,                 \
@@ -269,8 +275,8 @@ bool UNSUPPORTED_TYPE_FOR_GENERIC_ASSERT_COMPARE(void);
 extern sigjmp_buf assert_traps_env;
 extern volatile sig_atomic_t assert_traps_caught;
 
-void assert_traps_install(char *, int32, char *);
-void assert_traps_restore(char *, int32, char *);
+void assert_traps_install(char *file, int32, char *func);
+void assert_traps_restore(char *file, int32, char *func);
 
 #define ASSERT_TRAPS(BLOCK) do {                                             \
     assert_traps_install(__FILE__, __LINE__, FUNC__);                        \

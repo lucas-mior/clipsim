@@ -24,12 +24,12 @@
 #define HASH_SLOT_FREE     0
 #define HASH_SLOT_DELETED -1
 
-INLINE uint64 hash_function(void *key, int32 key_length);
-INLINE uint32 hash_normal(void *map, uint64 hash);
-INLINE uint32 hash_capacity(void *map);
-INLINE uint32 hash_length(void *map);
+INLINE uint64 hash_function(void *, int32);
+INLINE uint32 hash_normal(void *, uint64);
+INLINE uint32 hash_capacity(void *);
+INLINE uint32 hash_length(void *);
 #if DEBUGGING
-INLINE uint32 hash_expected_collisions(void *map);
+INLINE uint32 hash_expected_collisions(void *);
 #endif
 
 struct CommonBucket;
@@ -847,15 +847,12 @@ static struct Hash_map_by_value hash_create_map_by_value_value(uint32, char *);
 static struct Hash_map_by_value *hash_create_map_by_value(uint32, char *);
 static void hash_destroy_map_by_value(struct Hash_map_by_value *);
 static uint32 hash_ndeleted_map_by_value(struct Hash_map_by_value *);
-static bool hash_insert_map_by_value(
-    struct Hash_map_by_value *, int64 *, int32
-);
-static bool hash_overwrite_map_by_value(
-    struct Hash_map_by_value *, int64 *, int32
-);
-static bool hash_lookup_map_by_value(
-    struct Hash_map_by_value *, int64 *, int32 *
-);
+static bool hash_insert_map_by_value(struct Hash_map_by_value *, int64 *,
+                                     int32);
+static bool hash_overwrite_map_by_value(struct Hash_map_by_value *, int64 *,
+                                        int32);
+static bool hash_lookup_map_by_value(struct Hash_map_by_value *, int64 *,
+                                     int32 *);
 static bool hash_remove_map_by_value(struct Hash_map_by_value *, int64 *);
 
 #define HASH_KEY_TYPE int64

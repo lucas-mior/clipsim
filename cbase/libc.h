@@ -221,7 +221,7 @@ int getopt_long(int, char **, char *, struct option *, int *);
 #if !defined(PATH_MAX)
 #define PATH_MAX 4096
 #endif
-char *realpath(char *, char *);
+char *realpath(char *path, char *resolved_path);
 #endif
 
 #if OS_WINDOWS

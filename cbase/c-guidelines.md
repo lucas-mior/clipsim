@@ -402,6 +402,44 @@ Avoid using `SIZEOF(TypePointedTo)`. Prefer to use `SIZEOF(*pointer)`.
   ```
 
 ## Function declarations
+Keep the function qualifier (such as `CY_PUBLIC`, `CY_SHARED` or `static`),
+return type, function name and at least the first parameter on the same line
+in function declarations (prototypes). Prefer fitting the whole declaration
+on one line. Otherwise, break between parameters and align the continuation
+lines with the first parameter, following the function-call wrapping rules
+in `c-format.md`.
+
+Only break before the first parameter if the preferred layout cannot fit
+within the configured column limit (80 columns normally, 100 in `cecup/src/`),
+including the indentation and alignment of subsequent parameters. This rule
+(`FMT-FUNC-DECL-FIRST`) does not change the separate return-type line used
+in function definitions.
+
+```c
+// bad
+static int32
+cy_simulation_outcome_status(int32, CySimulationResult *, bool);
+
+// good
+static int32 cy_simulation_outcome_status(int32, CySimulationResult *, bool);
+```
+
+In standalone function declarations, omit parameter names for types that occur
+only once in the parameter list. If a type occurs two or more times, name all
+parameters of that type, even when they are not adjacent. Definitions, function
+pointer typedefs and callback parameter lists are not subject to this rule.
+Keep names required by another part of the declaration (such as an array bound).
+`STYLE-DECL-PARAM-NAME` compares the written types, including pointer depth
+and qualifiers, ignoring whitespace, comments and declarator names. It does
+not resolve typedef aliases or expand macros. Declarations that cannot be
+parsed reliably, such as those spanning preprocessor directives, are skipped.
+
+```c
+static void function1(char *, int32);
+static void function2(char *name, char *other);
+static void function3(char *, int32 count, int32 cap);
+```
+
 Most functions don't need to have an extra declaration, only the definition will
 suffice. Properly order the functions in a file so that extra declarations
 aren't needed. For functions that do need an extra pre declaration, put the

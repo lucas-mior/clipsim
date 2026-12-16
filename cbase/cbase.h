@@ -27,31 +27,31 @@ extern int32 program_len;
 
 #define error(...)  error_impl(__FILE__, __LINE__, FUNC__, __VA_ARGS__)
 #define error2(...) fprintf(stderr, __VA_ARGS__)
-noreturn void fatal(int32 status);
-void error_impl(char *file, int32 line, char *func, char *format, ...)
-    ATTR_PRINTF(4, 5);
-int memcmp64(void *left, void *right, int64 size);
+noreturn void fatal(int32);
+void error_impl(char *file, int32, char *func, char *format,
+                ...) ATTR_PRINTF(4, 5);
+int memcmp64(void *left, void *right, int64);
 void *memmem64(void *haystack, int64 haystack_len,
                void *needle, int64 needle_len);
-void *memchr64(void *pointer, int32 value, int64 size);
-void *memrchr64(void *pointer, int32 value, int64 size);
+void *memchr64(void *, int32, int64);
+void *memrchr64(void *, int32, int64);
 bool util_glob_match(char *string, int32 string_len,
                      char *glob, int32 glob_len);
-char *bool_str(bool x);
+char *bool_str(bool);
 
 typedef struct rapidhash128_t {
     uint64 lo;
     uint64 hi;
 } rapidhash128_t;
 
-rapidhash128_t rapidhash128(void *key, uint64 len);
-uint64 rapidhash(void *key, int64 len);
+rapidhash128_t rapidhash128(void *, uint64);
+uint64 rapidhash(void *, int64);
 
-int64 ceil64(double x);
-int64 floor64(double x);
-int64 round64(double x);
+int64 ceil64(double);
+int64 floor64(double);
+int64 round64(double);
 
-int fdtruncate64(int32 fd, int64 len);
+int fdtruncate64(int32, int64);
 
 INLINE int32
 strlen32(char *string) {
@@ -156,31 +156,30 @@ typedef struct DirEntry {
     char name[256];
 } DirEntry;
 
-int32 get_directory_entries(char *directory, DirEntry **directory_list);
-int32 utf8_random_string(char *buffer, int32 capacity, int32 min_len);
-int32 utf8_byte_position(char *string, int32 string_len, int32 character);
+int32 get_directory_entries(char *, DirEntry **);
+int32 utf8_random_string(char *, int32 capacity, int32 min_len);
+int32 utf8_byte_position(char *, int32 string_len, int32 character);
 int32 utf8_capitalize_first_letters(char *string, int32 string_len,
                                     char *buffer, int32 buffer_capacity);
-int32 utf8_char_width(uint32 rune);
-int32 utf8_characters(char *string, int32 string_len);
-int32 utf8_cut_width(char *string, int32 string_len, int32 max_width);
-int32 utf8_decode(char *string, int32 string_len, uint32 *rune);
-uint32 utf8_decode_byte(char c, int32 *index);
-int32 utf8_decode_raw(char *c, uint32 *u, int32 clen);
-int32 utf8_encode(uint32 rune, char *buffer, int32 buffer_capacity);
-char utf8_encode_byte(uint32 u, int32 idx);
-int32 utf8_encode_raw(uint32 u, char *c);
-bool utf8_has_bom(char *text, int32 text_len);
-bool utf8_valid(char *text, int32 text_len, int32 *bad_offset);
-int32 utf8_next_position(char *string, int32 string_len, int32 byte);
-int32 utf8_suffix_width_position(char *string, int32 string_len,
-                                 int32 max_width);
-int32 utf8_validate(uint32 *u, int32 idx);
-int32 utf8_width(char *string, int32 string_len);
-int32 ascii_normalize_lower_snake(char *out, char *string, int32 string_len);
-int32 ascii_normalize_upper_snake(char *out, char *string, int32 string_len);
-int32 ascii_normalize_upper_compact(char *out, char *string, int32 string_len);
-int32 ascii_normalize_camel_compact(char *out, char *string, int32 string_len);
+int32 utf8_char_width(uint32);
+int32 utf8_characters(char *, int32);
+int32 utf8_cut_width(char *, int32 string_len, int32 max_width);
+int32 utf8_decode(char *, int32, uint32 *);
+uint32 utf8_decode_byte(char, int32 *);
+int32 utf8_decode_raw(char *, uint32 *, int32);
+int32 utf8_encode(uint32, char *, int32);
+char utf8_encode_byte(uint32, int32);
+int32 utf8_encode_raw(uint32, char *);
+bool utf8_has_bom(char *, int32);
+bool utf8_valid(char *, int32, int32 *);
+int32 utf8_next_position(char *, int32 string_len, int32 byte);
+int32 utf8_suffix_width_position(char *, int32 string_len, int32 max_width);
+int32 utf8_validate(uint32 *, int32);
+int32 utf8_width(char *, int32);
+int32 ascii_normalize_lower_snake(char *out, char *string, int32);
+int32 ascii_normalize_upper_snake(char *out, char *string, int32);
+int32 ascii_normalize_upper_compact(char *out, char *string, int32);
+int32 ascii_normalize_camel_compact(char *out, char *string, int32);
 
 #if !defined(MAX_FILES_COPY)
 #define MAX_FILES_COPY 256
@@ -266,66 +265,66 @@ typedef struct UtilCopyFilesAsync {
     int32 unused;
 } UtilCopyFilesAsync;
 
-int32 util_copy_file_async(char *destination, char *source, int *dest_fd);
+int32 util_copy_file_async(char *destination, char *source, int *);
 void util_copy_file_async_parsed(UtilCopyFilesAsync *);
-void *util_copy_file_async_thread(void *arg);
+void *util_copy_file_async_thread(void *);
 #endif
 
-noreturn void util_segv_handler(int32 signal_number);
-int32 itoa2(char *buffer, int32 size, llong num);
-int32 parse_integer(char *str, int32 str_len, llong *result);
-llong atoi2(char *str, int32 str_len);
-llong atoi_base(char *str, int32 str_len);
-llong atoi2sat(char *str, int32 str_len);
-llong atoi_base_sat(char *str, int32 str_len);
-bool util_is_integer(char *string);
-char *basename2(char *path, int32 *full_length, int32 *base_len);
+noreturn void util_segv_handler(int32);
+int32 itoa2(char *, int32, llong);
+int32 parse_integer(char *, int32, llong *);
+llong atoi2(char *, int32);
+llong atoi_base(char *, int32);
+llong atoi2sat(char *, int32);
+llong atoi_base_sat(char *, int32);
+bool util_is_integer(char *);
+char *basename2(char *, int32 *full_length, int32 *base_len);
 char *begins_with(char *string, int32 string_len,
                   char *prefix, int32 prefix_len);
-bool byte_matches_any(char byte, void *memory, int64 memory_len);
-int32 bytes_pretty(char *buffer, int64 raw);
-int32 fmt_time_elapsed(char *buffer, double elapsed);
-void catfile(int where, char *file);
-double deg2rad(double degrees);
-int32 dirname2(char *buffer, char *path, int32 *path_len);
+bool byte_matches_any(char, void *, int64);
+int32 bytes_pretty(char *, int64);
+int32 fmt_time_elapsed(char *, double);
+void catfile(int, char *);
+double deg2rad(double);
+int32 dirname2(char *buffer, char *path, int32 *);
 char *ends_with(char *string, int32 string_len, char *suffix, int32 suffix_len);
-void error_async_safe(char *message, int32 message_len);
-void normalize(char *restrict path, int32 *restrict length);
-int32 parse_option(char **parsed, char *arg, char *option_name);
-char *path_basename(char *path, int32 path_len);
-void print_timings(char *file, int32 line, char *func, int64 nitems,
-                   struct timespec t0, struct timespec t1);
-void qsort64(void *base, int64 n, int64 size, int (*compar)(void *a, void *b));
-void random_filename_inplace(char *buffer, int32 buffer_len);
-void rand_int_seed(uint64 seed);
+void error_async_safe(char *, int32);
+void normalize(char *restrict, int32 *restrict);
+int32 parse_option(char **, char *arg, char *option_name);
+char *path_basename(char *, int32);
+void print_timings(char *file, int32, char *func, int64, struct timespec t0,
+                   struct timespec t1);
+void qsort64(void *, int64 n, int64 size, int (*)(void *a, void *b));
+void random_filename_inplace(char *, int32);
+void rand_int_seed(uint64);
 int32 rand_int(void);
 double rand_float(void);
-int32 rand_int_range(int32 upper_bound);
-void rand_shuffle(void *items, int32 item_count, int32 item_size);
-double rad2deg(double radians);
-int32 random_ascii_string(char *buffer, int32 capacity, int32 min_len);
-bool path_missing(char *path);
-int32 read_entire_file(char *path, char **file_bytes);
-char *remove_escape_sequences(char *data, int32 *data_len);
-void str_append(String *string, char *data, int64 data_len);
-void str_append_byte(String *string, char byte);
-void str_append_byte_if_not(String *string, char byte);
+int32 rand_int_range(int32);
+void rand_shuffle(void *, int32 item_count, int32 item_size);
+double rad2deg(double);
+int32 random_ascii_string(char *, int32 capacity, int32 min_len);
+bool path_missing(char *);
+int32 read_entire_file(char *, char **);
+char *remove_escape_sequences(char *, int32 *);
+void str_append(String *, char *, int64);
+void str_append_byte(String *, char);
+void str_append_byte_if_not(String *, char);
 void str_clear(String *);
 int32 str_copy(String *dest, String *source);
 void str_free(String *);
-void str_itoa(String *string, llong num);
-void str_float64(String *string, double value);
-void str_float64_fixed(String *string, double value, int32 precision);
-void str_float64_exp(String *string, double value, int32 precision);
-void str_bytes_pretty(String *string, llong size);
+void str_itoa(String *, llong);
+void str_float64(String *, double);
+void str_float64_fixed(String *, double, int32);
+void str_float64_exp(String *, double, int32);
+void str_bytes_pretty(String *, llong);
 void str_move(String *dest, String *source);
-void str_printf(String *string, char *fmt, ...);
-void str_reserve(String *string, int64 extra);
-int32 str_set(String *string, char *data, int32 data_len);
-char *str_steal(String *string, int32 *len);
+void str_printf(String *, char *, ...);
+void str_reserve(String *, int64);
+int32 str_set(String *, char *, int32);
+char *str_steal(String *, int32 *);
 char *str_opt_cstr(String *);
-char *signal_get_name(int32 signum);
-void send_signal(char *executable, int32 signal_number);
+char *signal_get_name(int32);
+void send_signal(char *, int32);
 
 INLINE bool32
 is_ascii(int32 c) {
@@ -404,8 +403,8 @@ is_ident(int32 c) {
     return is_alnum(c) || c == '_';
 }
 
-char ascii_to_lower(char c);
-char ascii_to_upper(char c);
+char ascii_to_lower(char);
+char ascii_to_upper(char);
 
 // Caller-owned parsed-format storage. Treat all fields as implementation
 // details. Normal format strings include at most 255 bytes plus the null
@@ -470,11 +469,13 @@ extern FmtLocale fmt_locale_c;
 // only during single-threaded initialization, before any formatter use. Passing
 // NULL is a programmer error. The selected string is not copied and must remain
 // alive and unmodified for the rest of the process.
-void fmt_set_null_string(char *string);
-int32 fmt_vsnprintf(char *, int64, char *, va_list)           ATTR_PRINTF(3, 0);
-int32 fmt_snprintf(char *, int64, char *, ...)                ATTR_PRINTF(3, 4);
-int32 fmt_vsprintf(char *, int64, char *, va_list)            ATTR_PRINTF(3, 0);
-int32 fmt_sprintf(char *, int64, char *, ...)                 ATTR_PRINTF(3, 4);
+void fmt_set_null_string(char *);
+int32 fmt_vsnprintf(char *buffer, int64, char *format,
+                    va_list) ATTR_PRINTF(3, 0);
+int32 fmt_snprintf(char *buffer, int64, char *format, ...) ATTR_PRINTF(3, 4);
+int32 fmt_vsprintf(char *buffer, int64, char *format,
+                   va_list) ATTR_PRINTF(3, 0);
+int32 fmt_sprintf(char *buffer, int64, char *format, ...) ATTR_PRINTF(3, 4);
 int32 fmt_printf(char *, ...)                                 ATTR_PRINTF(1, 2);
 int32 fmt_fprintf(FILE *, char *, ...)                        ATTR_PRINTF(2, 3);
 int32 fmt_vdprintf(int32, char *, va_list)                    ATTR_PRINTF(2, 0);
@@ -487,16 +488,17 @@ int32 fmt_vsnprintf_planned(FmtPlan *, char *, int64, va_list);
 // variant uses only the supplied immutable locale data. Locale strings must
 // remain valid and unmodified during the call. On Unix, %z and %Z use only
 // tm_gmtoff/tm_zone already present in struct tm.
-int32 fmt_strftime(char *, int64, char *, struct tm *);
-int32 fmt_strftime_l(char *, int64, char *, struct tm *, FmtLocale *);
+int32 fmt_strftime(char *buffer, int64, char *format, struct tm *);
+int32 fmt_strftime_l(char *buffer, int64, char *format, struct tm *,
+                     FmtLocale *);
 
 String *string_array_append(StringArray *);
-int32 string_array_append_copy(StringArray *array, String *item);
+int32 string_array_append_copy(StringArray *, String *);
 void string_array_clear(StringArray *);
 int32 string_array_copy(StringArray *dest, StringArray *source);
 void string_array_destroy(StringArray *);
 void string_array_move(StringArray *dest, StringArray *source);
-int32 string_array_reserve(StringArray *array, int32 extra);
+int32 string_array_reserve(StringArray *, int32);
 void string_array_swap(StringArray *left, StringArray *right);
 StrFlex *strflex_list_push(StrFlexList *, char *, int32);
 StrFlex *strflex_list_printf(StrFlexList *, char *, ...);
@@ -515,21 +517,21 @@ StrFlex *strflex_list_at(StrFlexList *, int32);
 // precision formatting. It intentionally does not expose a %g/general format
 // helper: exact %g behavior needs a separate policy layer to choose between
 // fixed and exp output and to handle trailing-zero rules.
-int32 fmt_float32_shortest(char *buffer, int64 capacity, float value);
-int32 fmt_float64_shortest(char *buffer, int64 capacity, double value);
+int32 fmt_float32_shortest(char *, int64, float);
+int32 fmt_float64_shortest(char *, int64, double);
 int32 fmt_float64_fixed(char *, int64, double, int32);
 int32 fmt_float64_exp(char *, int64, double, int32);
 
-int32 string_from_strings(char *buffer, int32 size, char *separator,
-                          char **array, int32 length);
-int32 string_from_doubles(char *buffer, int32 size, char *separator,
-                          double *array, int32 length);
+int32 string_from_strings(char *buffer, int32 size, char *separator, char **,
+                          int32 length);
+int32 string_from_doubles(char *buffer, int32 size, char *separator, double *,
+                          int32 length);
 double clamp_double(double x, double min, double max);
-double square_double(double x);
+double square_double(double);
 int64 clamp_int64(int64 x, int64 min, int64 max);
 int32 clamp_int32(int32 x, int32 min, int32 max);
-int64 square_int64(int64 x);
-int32 square_int32(int32 x);
+int64 square_int64(int64);
+int32 square_int32(int32);
 
 #define MEM_LITERAL_SHORT_N 2
 #include "mem_literal_short.h"
@@ -609,12 +611,12 @@ optional_strequal(char *a, int32 a_len, char *b, int32 b_len) {
 
 bool32 striqual(char *s1, char *s2);
 bool32 striqual2(char *a, int32 a_len, char *b, int32 b_len);
-int32 strftime2(char *buffer, int64 size, char *format, struct tm *time_info);
-void time_localtime(time_t unix_timestamp, struct tm *time_info);
-int strncmp32(char *left, char *right, int64 size);
-void sleep_ms(int64 milliseconds);
-void sleep_ns(int64 nanoseconds);
-void sleep_us(int64 microseconds);
+int32 strftime2(char *buffer, int64, char *format, struct tm *);
+void time_localtime(time_t, struct tm *);
+int strncmp32(char *left, char *right, int64);
+void sleep_ms(int64);
+void sleep_ns(int64);
+void sleep_us(int64);
 double timediff(struct timespec t0, struct timespec t1);
 int64 time_elapsed_ms(int64 start, int64 end);
 int64 time_elapsed_ns(int64 start, int64 end);
@@ -622,25 +624,24 @@ void time_monotonic_coarse(struct timespec *);
 int64 time_monotonic_now(void);
 void time_monotonic_precise(struct timespec *);
 void timezone_init(void);
-char *cbase_getcwd(char *buffer, int64 size);
-int32 cbase_mkdir(char *path);
-int32 cbase_rmdir(char *path);
-int32 cbase_unlink(char *path);
-int32 cbase_remove_file(char *path);
-int32 cbase_remove_empty_dir(char *path);
-int32 cbase_mkstemps(char *template_path, int32 suffix_len);
-int32 cbase_make_temp_file(char *buffer, int32 capacity, char *prefix,
-                           char *suffix);
+char *cbase_getcwd(char *, int64);
+int32 cbase_mkdir(char *);
+int32 cbase_rmdir(char *);
+int32 cbase_unlink(char *);
+int32 cbase_remove_file(char *);
+int32 cbase_remove_empty_dir(char *);
+int32 cbase_mkstemps(char *, int32);
+int32 cbase_make_temp_file(char *buffer, int32, char *prefix, char *suffix);
 int32 fs_copy_file_sync(char *destination, char *source);
 void util_die_notify(char *title, char *body, ...);
 bool util_equal_files(char *filename_a, char *filename_b);
-bool util_file_exists(char *filename);
-int32 util_filename_from(char *buffer, int64 size, int fd);
+bool util_file_exists(char *);
+int32 util_filename_from(char *, int64, int);
 int32 util_nthreads(void);
-int64 read64(int32 fd, void *buffer, int64 len);
-int64 write64(int32 fd, void *buffer, int64 len);
-int64 fread64(void *data, int64 item_size, int64 nitems, FILE *file);
-int64 fwrite64(void *data, int64 item_size, int64 nitems, FILE *file);
+int64 read64(int32, void *, int64);
+int64 write64(int32, void *, int64);
+int64 fread64(void *, int64 item_size, int64 nitems, FILE *);
+int64 fwrite64(void *, int64 item_size, int64 nitems, FILE *);
 
 #if !defined(PARALLEL_FOR_MAX_THREADS)
 #define PARALLEL_FOR_MAX_THREADS 64
@@ -653,53 +654,51 @@ int64 fwrite64(void *data, int64 item_size, int64 nitems, FILE *file);
 typedef void ParallelForFunction(int64 start, int64 end, int32 worker_id,
                                  void *user_data);
 
-int32 parallel_for(int64 length,
-                   ParallelForFunction *function, void *user_data);
+int32 parallel_for(int64, ParallelForFunction *, void *);
 int32 parallel_for_min_items(int64 length, int64 min_parallel_items,
-                             ParallelForFunction *function, void *user_data);
-int32 parallel_for_max_threads_min_items(int64 length, int32 max_threads,
+                             ParallelForFunction *, void *);
+int32 parallel_for_max_threads_min_items(int64 length, int32,
                                          int64 min_parallel_items,
-                                         ParallelForFunction *function,
-                                         void *user_data);
-void write_all(int fd, char *buffer, int64 left);
-int64 write_entire_file(char *path, char *text, int64 text_len);
-int xclose(char *file, int line, int *fd, char *fd_var_name, char *filename);
+                                         ParallelForFunction *, void *);
+void write_all(int, char *, int64);
+int64 write_entire_file(char *path, char *text, int64);
+int xclose(char *file, int, int *, char *fd_var_name, char *filename);
 #if HAS_POSIX_WIN_SUBSET
-int xclosedir(DIR *dir, char *dirname);
+int xclosedir(DIR *, char *);
 #endif
-char *cbase_mkdtemp(char *template_path);
-int xfclose(char *file, int32 line, char *func, FILE *f, char *filename);
-FILE *xfopen(char *file, int32 line, char *func, char *filename, char *mode);
+char *cbase_mkdtemp(char *);
+int xfclose(char *file, int32, char *func, FILE *, char *filename);
+FILE *xfopen(char *file, int32, char *func, char *filename, char *mode);
 #if OS_WINDOWS
-void windows_set_errno(DWORD error_code);
+void windows_set_errno(DWORD);
 #endif
 
 #if OS_UNIX
 void xdup2(int fd1, int fd2);
-void xkill(pid_t pid, int signum);
-void xpipe(int array[2]);
+void xkill(pid_t, int);
+void xpipe(int[2]);
 void xpthread_cond_destroy(pthread_cond_t *);
-void xpthread_create(pthread_t *thread, pthread_attr_t *attr,
-                     void *(*function)(void *arg), void *arg);
-void xpthread_join(pthread_t *thread, void **thread_return);
+void xpthread_create(pthread_t *, pthread_attr_t *, void *(*)(void *arg),
+                     void *);
+void xpthread_join(pthread_t *, void **);
 void xpthread_mutex_destroy(pthread_mutex_t *);
-void xpthread_mutex_init(pthread_mutex_t *mutex, pthread_mutexattr_t *attr);
+void xpthread_mutex_init(pthread_mutex_t *, pthread_mutexattr_t *);
 void xpthread_mutex_lock(pthread_mutex_t *mutex) ATTR_EXCLUSIVE_LOCK(*mutex);
 void xpthread_mutex_unlock(pthread_mutex_t *mutex) ATTR_UNLOCK(*mutex);
 #endif
 
-int xunlink(char *filename);
-bool xregular_file_exists(char *path);
-void test_make_temp_dir(char *buffer, int32 capacity, char *name);
-void test_remove_tree(char *path);
-void test_join_path(char *buffer, int64 buffer_len, char *dir, char *name);
+int xunlink(char *);
+bool xregular_file_exists(char *);
+void test_make_temp_dir(char *buffer, int32, char *name);
+void test_remove_tree(char *);
+void test_join_path(char *buffer, int64, char *dir, char *name);
 
 #if OS_UNIX
-bool test_cmd_exists(char *command);
-bool test_hardlink_supported(char *dir);
-bool test_symlink_supported(char *dir);
+bool test_cmd_exists(char *);
+bool test_hardlink_supported(char *);
+bool test_symlink_supported(char *);
 #endif
-void here_impl(char *file, int32 line, char *func);
+void here_impl(char *file, int32, char *func);
 
 #define STRING_FROM_ARRAY(BUFFER, SEP, ARRAY, LENGTH)  \
 _Generic((ARRAY),                                      \
@@ -909,61 +908,51 @@ typedef struct Command {
     CommandResult result;
 } Command;
 
-void cmd_argv0_set(Command *command, char *argument);
+void cmd_argv0_set(Command *, char *);
 void cmd_child_env_apply(Command *);
-noreturn void cmd_child_exec(
-    Command *command,
-    enum CommandFlag flags,
-    int stdin_pipe[2],
-    int stdout_pipe[2],
-    int stderr_pipe[2]
-);
+noreturn void cmd_child_exec(Command *, enum CommandFlag, int stdin_pipe[2],
+                             int stdout_pipe[2], int stderr_pipe[2]);
 #if OS_WINDOWS
-void cmd_windows_cmd_line(Command *command, char *cmdline, int64 cmdline_len);
-char *cmd_windows_argv0(Command *command, char *argv0_windows,
-                        int32 *argv0_len);
-int32 cmd_windows_run_process(Command *command, enum CommandFlag flags);
+void cmd_windows_cmd_line(Command *, char *, int64);
+char *cmd_windows_argv0(Command *, char *, int32 *);
+int32 cmd_windows_run_process(Command *, enum CommandFlag);
 #endif
 void cmd_cwd_clear(Command *);
-void cmd_cwd_set(Command *command, char *cwd);
+void cmd_cwd_set(Command *, char *);
 void cmd_env_clear(Command *);
-void cmd_env_printf(Command *command, char *fmt, ...);
-void cmd_env_push(Command *command, char *assignment);
-void cmd_env_push_length(Command *command,
-                         char *assignment, int32 assignment_len);
-void cmd_error_set(Command *command, int32 error_status);
+void cmd_env_printf(Command *, char *, ...);
+void cmd_env_push(Command *, char *);
+void cmd_env_push_length(Command *, char *, int32);
+void cmd_error_set(Command *, int32);
 bool cmd_flags_capture(enum CommandFlag);
 enum CommandFlag cmd_flags_normalized(enum CommandFlag);
 void cmd_free(Command *);
 void cmd_print(Command *);
-void cmd_printf(Command *command, char *fmt, ...);
-void cmd_push_length(Command *command, char *argument, int32 argument_len);
-void cmd_push_array(Command *command, int32 argc, char **argv);
-void cmd_push_owned_length(Command *command,
-                           char *argument, int32 argument_len);
-void cmd_push_split(Command *command, char *arguments, char *delimiters);
-int32 cmd_stdin_buffer_set(Command *command, char *data, int64 data_len);
+void cmd_printf(Command *, char *, ...);
+void cmd_push_length(Command *, char *, int32);
+void cmd_push_array(Command *, int32, char **);
+void cmd_push_owned_length(Command *, char *, int32);
+void cmd_push_split(Command *, char *arguments, char *delimiters);
+int32 cmd_stdin_buffer_set(Command *, char *, int64);
 void cmd_stdin_buffer_clear(Command *);
 void cmd_reset(Command *);
-void cmd_result_append(String *output,
-                       String *stdout_output, String *stderr_output,
-                       bool is_stderr,
-                       char *data, int32 data_len);
+void cmd_result_append(String *output, String *stdout_output,
+                       String *stderr_output, bool, char *, int32);
 void cmd_result_file_descriptors_close(CommandResult *);
 void cmd_result_free(CommandResult *);
 void cmd_result_init(CommandResult *);
 void cmd_result_read_captured(Command *);
-void cmd_result_process_io(Command *command, enum CommandFlag flags);
-int32 cmd_run(Command *command, enum CommandFlag flags);
-int32 cmd_run_async(Command *command, enum CommandFlag flags);
-int32 cmd_run_capture(Command *command, enum CommandFlag flags);
+void cmd_result_process_io(Command *, enum CommandFlag);
+int32 cmd_run(Command *, enum CommandFlag);
+int32 cmd_run_async(Command *, enum CommandFlag);
+int32 cmd_run_capture(Command *, enum CommandFlag);
 int32 cmd_run_capture_all(Command *);
 int32 cmd_run_capture_combined(Command *);
-int32 cmd_run_sync(Command *command, int *exit_status);
-int32 cmd_signal(Command *command, int32 signal_number, bool process_group);
-int32 cmd_start(Command *command, enum CommandFlag flags);
-int32 cmd_status_from_wait(int status, CommandResult *result);
-char *cmd_str(Command *command, int32 *len);
+int32 cmd_run_sync(Command *, int *);
+int32 cmd_signal(Command *, int32, bool);
+int32 cmd_start(Command *, enum CommandFlag);
+int32 cmd_status_from_wait(int, CommandResult *);
+char *cmd_str(Command *, int32 *);
 int32 cmd_wait(Command *);
 
 #define CMD_PUSH(CMD, ...)                                      \
@@ -998,11 +987,11 @@ union GenericArrayHeader {
 #pragma warning(pop)
 #endif
 
-void *generic_array_init(int32 cap, int64 item_size);
-void *generic_array_grow(void *array, int64 item_size);
-bool generic_array_reserve(void **array, int32 needed_count, int64 item_size);
-int32 generic_array_capacity(void *array);
-void generic_array_set_count(void *array, int32 count);
+void *generic_array_init(int32, int64);
+void *generic_array_grow(void *, int64);
+bool generic_array_reserve(void **, int32, int64);
+int32 generic_array_capacity(void *);
+void generic_array_set_count(void *, int32);
 
 #define ARRAY_HEADER(ARRAY)  ((union GenericArrayHeader *)((void *)(ARRAY)) - 1)
 #define ARRAY_LEN(ARRAY)     ((ARRAY) ? ARRAY_HEADER(ARRAY)->count : 0)

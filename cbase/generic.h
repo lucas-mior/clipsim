@@ -59,7 +59,7 @@ union Primitive {
 
 int fprint_0(FILE *restrict, ...);
 int snprint_0(char *restrict, int64, ...);
-char *toString(char *restrict, int64, char *restrict, ...);
+char *toString(char *restrict buf, int64, char *restrict fmt, ...);
 double double_from_voidp(void *);
 double double_from_charp(char *);
 double double_from_bool(bool);

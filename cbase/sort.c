@@ -22,15 +22,11 @@ typedef struct HeapNode {
     int32 unused;
 } HeapNode;
 
-extern void sort_heapify(HeapNode *, int32, int32, int32 (*)(void *, void *));
-extern void sort_merge_subsorted(
-    void *,
-    int32,
-    int32,
-    int64,
-    int32 (*)(void *, void *)
-);
-extern void sort_shuffle(void *, int64, int64);
+extern void sort_heapify(HeapNode *, int32 p, int32 idx,
+                         int32 (*)(void *, void *));
+extern void sort_merge_subsorted(void *, int32 n, int32 p, int64,
+                                 int32 (*)(void *, void *));
+extern void sort_shuffle(void *, int64 n, int64 size);
 
 #if !defined(SORT_COMPARE)
 #define SORT_COMPARE(A, B) compare_func(A, B)
