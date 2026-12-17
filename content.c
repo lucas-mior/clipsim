@@ -59,7 +59,7 @@ content_trim_spaces(int32 *trimmed, int32 *trimmed_length,
     return;
 }
 
-void
+static void
 content_remove_newline(char *text, int32 *length) {
     DEBUG_PRINT("%.50s, %d", text, *length)
     if (*length <= 0) {
