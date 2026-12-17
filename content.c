@@ -13,9 +13,6 @@
 #define TESTING_content 0
 #endif
 
-static void content_trim_spaces(int32 *, int32 *, char *, int32);
-static int32 content_check_content(uchar *, int32);
-
 void
 content_trim_spaces(int32 *trimmed, int32 *trimmed_length,
                     char *content, int32 length) {
