@@ -78,7 +78,7 @@ content_remove_newline(char *text, int32 *length) {
     return;
 }
 
-int32
+static int32
 content_check_content(uchar *data, int32 length) {
     DEBUG_PRINT("%.50s, %d", data, length)
 
