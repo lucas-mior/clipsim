@@ -39,7 +39,7 @@ static File ipc_socket = {
 static void ipc_daemon_history_save(int32);
 static void ipc_client_check_save(int32 *);
 static void ipc_daemon_pipe_entries(int32);
-static void ipc_daemon_pipe_id(int32, int32);
+static void ipc_daemon_pipe_id(int32 fd, int32 id);
 static bool ipc_write_all(int32, void *, int64, char *);
 static bool ipc_read_all(int32, void *, int64, char *);
 static bool ipc_daemon_dprintf(int32, char *, char *, ...)
