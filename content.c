@@ -13,7 +13,7 @@
 #define TESTING_content 0
 #endif
 
-void
+static void
 content_trim_spaces(int32 *trimmed, int32 *trimmed_length,
                     char *content, int32 length) {
     DEBUG_PRINT("%p, %p, %.50s, %d",
