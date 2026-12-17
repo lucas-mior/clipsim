@@ -5260,7 +5260,7 @@ test_fmt_integer_outputs(void) {
 }
 
 static void
-test_fmt_null_string_configuration(void) {
+test_fmt_null_string_config(void) {
     ASSERT_EQ(fmt_null_string, FMT_NULL_STRING);
     fmt_set_null_string("<nil>");
     ASSERT_EQ(fmt_null_string, "<nil>");
@@ -6387,7 +6387,7 @@ int
 main(void) {
     char buffer[16];
 
-    test_fmt_null_string_configuration();
+    test_fmt_null_string_config();
     test_fmt_sink_cap("", "");
     test_fmt_sink_cap("abc", "abc");
     test_fmt_sink_cap("%%", "%");

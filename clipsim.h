@@ -108,7 +108,7 @@ static char IMAGE_TAG = (char)0x02;
 static pthread_mutex_t clipsim_lock;
 static magic_t magic = 0;
 
-void util_close(File *file);
+void util_close(File *);
 void reopen_magic(void);
 
 #endif /* CLIPSIM_H */

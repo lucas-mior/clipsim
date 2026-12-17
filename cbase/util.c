@@ -119,6 +119,30 @@ bool_str(bool x) {
     }
 }
 
+int32
+bool_from(char *string, int32 string_len, bool *result) {
+    *result = false;
+
+    if ((string == NULL) || (string_len <= 0)) {
+        return -EINVAL;
+    }
+
+    if (STREQUAL(string, string_len, "1")
+        || STREQUAL(string, string_len, "true")
+        || STREQUAL(string, string_len, "yes")) {
+        *result = true;
+        return 0;
+    }
+    if (STREQUAL(string, string_len, "0")
+        || STREQUAL(string, string_len, "false")
+        || STREQUAL(string, string_len, "no")) {
+        *result = false;
+        return 0;
+    }
+
+    return -EINVAL;
+}
+
 void
 here_impl(char *file, int32 line, char *func) {
     static llong here_counter = 0;

@@ -1195,8 +1195,8 @@ result encodes an error number.
 
   ```c
   // Bad: after the artificial loop there is no shared work, only a return.
-  for (int32 i = 0; i < configuration->resolvers_len; i += 1) {
-      CyArgsSubsystemResolver *resolver = &configuration->resolvers[i];
+  for (int32 i = 0; i < config->resolvers_len; i += 1) {
+      CyArgsSubsystemResolver *resolver = &config->resolvers[i];
       int32 resolver_status;
 
       do {
@@ -1212,8 +1212,8 @@ result encodes an error number.
   }
 
   // Good: validate and return directly.
-  for (int32 i = 0; i < configuration->resolvers_len; i += 1) {
-      CyArgsSubsystemResolver *resolver = &configuration->resolvers[i];
+  for (int32 i = 0; i < config->resolvers_len; i += 1) {
+      CyArgsSubsystemResolver *resolver = &config->resolvers[i];
 
       if (resolver->resolve == NULL) {
           return -EINVAL;
@@ -2174,6 +2174,7 @@ code. Some good, allowed abbreviations are:
 - index -> idx
 - parameter -> param
 - reference -> ref
+- configuration -> config
 
 ### Not abbreviate:
 - color -> color (not col)

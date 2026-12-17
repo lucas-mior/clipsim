@@ -38,6 +38,8 @@ void *memrchr64(void *, int32, int64);
 bool util_glob_match(char *string, int32 string_len,
                      char *glob, int32 glob_len);
 char *bool_str(bool);
+/* True only for exact matches of "1", "true", or "yes". */
+int32 bool_from(char *, int32, bool *);
 
 typedef struct rapidhash128_t {
     uint64 lo;
