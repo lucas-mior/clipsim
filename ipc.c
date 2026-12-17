@@ -57,7 +57,6 @@ static void ipc_make_socket(void);
 static void ipc_clean_socket(void);
 
 static noreturn void *ipc_daemon_listen(void *);
-static void ipc_client_speak(int32, int32);
 
 void
 ipc_resolve_socket_name(void) {
@@ -397,7 +396,7 @@ ipc_daemon_listen(void *unused) {
     }
 }
 
-void
+static void
 ipc_client_speak(int32 command, int32 id) {
     DEBUG_PRINT("%d, %d", command, id)
     IpcRequest request;
