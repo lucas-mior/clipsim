@@ -1759,6 +1759,16 @@ use_discrete_tree =
   instead of `ASSERT_GE(value, 0); ASSERT_LE(value, max);`
 - Prefer `ASSERT_BETWEEN(value, 0, SIZE - 1);`
   instead of `ASSERT_GE(value, 0); ASSERT_LT(value, SIZE):`
+- Lots of functions receive the pair `char *string, int32 string_len`. Sometimes
+  we want to assert that the pair is consistent. Use:
+  ```c
+  ASSERT_STR(string);
+  ```
+  which is more or less equivalent to:
+  ```c
+  ASSERT(color_len >= 0);
+  ASSERT(color || color_len <= 0);
+  ```
 
 ## Modules
 - Define internal functions as `static`.

@@ -258,6 +258,32 @@ bool UNSUPPORTED_TYPE_FOR_GENERIC_ASSERT_COMPARE(void);
     }                                                              \
 } while (0)
 
+#define ASSERT_STR(NAME) do {                                             \
+    if (NAME##_len < 0 || (!NAME && (NAME##_len > 0))) {                  \
+        if (DEBUGGING) {                                                  \
+            assert_error(__FILE__, __LINE__, FUNC__,                      \
+                         "Invalid char *%s = %.10s, int32 %s_len = %d\n", \
+                         #NAME, NAME, #NAME, NAME##_len);                 \
+            TRAP();                                                       \
+        } else {                                                          \
+            UNREACHABLE();                                                \
+        }                                                                 \
+    }                                                                     \
+} while (0)
+
+#define ASSERT_LIST(POINTER, COUNT) do {                                  \
+    if ((COUNT < 0) || (!POINTER && (COUNT > 0))) {                       \
+        if (DEBUGGING) {                                                  \
+            assert_error(__FILE__, __LINE__, FUNC__,                      \
+                         "Invalid list: pointer = %s, count = %s = %d\n", \
+                         #POINTER, #COUNT, COUNT);                        \
+            TRAP();                                                       \
+        } else {                                                          \
+            UNREACHABLE();                                                \
+        }                                                                 \
+    }                                                                     \
+} while (0)
+
 #define ASSERT_NULL(VAR1) do {                                     \
     void *ASSERT_NULL = VAR1;                                      \
     if (ASSERT_NULL != NULL) {                                     \
