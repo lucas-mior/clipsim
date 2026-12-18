@@ -2175,6 +2175,8 @@ code. Some good, allowed abbreviations are:
 - parameter -> param
 - reference -> ref
 - configuration -> config
+- source -> src
+- destination -> dst
 
 ### Not abbreviate:
 - color -> color (not col)

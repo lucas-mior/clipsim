@@ -425,6 +425,7 @@ strerror_r(int errnum, char *buffer, size_t size) {
 
 int
 xclose(char *file, int line, int *fd, char *fd_var_name, char *filename) {
+    int32 file_len = strlen32(file);
 #if DEBUGGING
     char buffer[4096];
 #endif
@@ -462,11 +463,11 @@ xclose(char *file, int line, int *fd, char *fd_var_name, char *filename) {
 #pragma GCC diagnostic pop
 #endif
 
-        error_async_safe(file, strlen32(file));
+        error_async_safe(file, file_len);
         error_async_safe(SL(":"));
         error_async_safe(itoa_buffer, itoa_len);
         error_async_safe(SL(" Error closing "));
-        error_async_safe(filename, strlen32(file));
+        error_async_safe(filename, file_len);
         error_async_safe(SL(": "));
         error_async_safe(error_buffer, strlen32(error_buffer));
         error_async_safe(SL(".\n"));
@@ -1579,7 +1580,7 @@ main(void) {
         for (int64 i = 0; i < LENGTH(paths); i += 1) {
             char *copy = xstrdup(paths[i]);
             int len = strlen32(copy);
-            int len0 = strlen32(copy);
+            int len0 = len;
             normalize(copy, &len);
             ASSERT_EQ(copy, normalized[i]);
             free2(copy, len0 + 1);

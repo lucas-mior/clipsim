@@ -860,16 +860,17 @@ string_functions_sink(void) {
 int
 main(void) {
     char *s1 = "aaaabbbb";
+    int32 s1_len = strlen32(s1);
 
-    ASSERT(BEGINS_WITH(s1, strlen32(s1), "aaaa"));
-    ASSERT(BEGINS_WITH(s1, strlen32(s1), "aaaabbbb"));
-    ASSERT(!BEGINS_WITH(s1, strlen32(s1), "bbbb"));
-    ASSERT(!BEGINS_WITH(s1, strlen32(s1), "aaaabbbbb"));
+    ASSERT(BEGINS_WITH(s1, s1_len, "aaaa"));
+    ASSERT(BEGINS_WITH(s1, s1_len, "aaaabbbb"));
+    ASSERT(!BEGINS_WITH(s1, s1_len, "bbbb"));
+    ASSERT(!BEGINS_WITH(s1, s1_len, "aaaabbbbb"));
 
-    ASSERT(ENDS_WITH(s1, strlen32(s1), "bbbb"));
-    ASSERT(ENDS_WITH(s1, strlen32(s1), "aaaabbbb"));
-    ASSERT(!ENDS_WITH(s1, strlen32(s1), "aaaa"));
-    ASSERT(!ENDS_WITH(s1, strlen32(s1), "aaaaabbbbb"));
+    ASSERT(ENDS_WITH(s1, s1_len, "bbbb"));
+    ASSERT(ENDS_WITH(s1, s1_len, "aaaabbbb"));
+    ASSERT(!ENDS_WITH(s1, s1_len, "aaaa"));
+    ASSERT(!ENDS_WITH(s1, s1_len, "aaaaabbbbb"));
 
     ASSERT(BYTE_MATCHES_ANY('a', "abc"));
     ASSERT(!BYTE_MATCHES_ANY('d', "abc", 3));
@@ -879,7 +880,7 @@ main(void) {
     ASSERT(!striqual("abc", "abd"));
     ASSERT(!striqual("abc", "abcd"));
 
-    ASSERT(STRIQUAL(s1, strlen32(s1), "AAAABBBB"));
+    ASSERT(STRIQUAL(s1, s1_len, "AAAABBBB"));
     ASSERT(STRIQUAL(s1 + 4, 4, "BBBB"));
     ASSERT(STRIQUAL("MiXeD", 5, "mixed", 5));
     ASSERT(!STRIQUAL("MiXeD", 4, "mixed", 5));
