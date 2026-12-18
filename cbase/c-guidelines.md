@@ -305,6 +305,8 @@ Avoid using `SIZEOF(TypePointedTo)`. Prefer to use `SIZEOF(*pointer)`.
   * `realloc2` does overflow check internally.
   * `free2` already checks if the passed pointer is NULL. Never guard a call to
     free2 solely with a NULL check.
+    + Note: the same applies to memcpy64/memset64/memmove64. If size (3rd
+      argument) is zero, the function simply returns.
   * When freeing a null-terminated string whose length is not tracked, use
     `free2(pointer, opt_strlen32(pointer) + 1)`, not
     `free2(pointer, strlen32(pointer) + 1)`. `strlen32` requires a non-NULL
@@ -610,7 +612,8 @@ parameters or arguments on the same line. If they span lines, put each one
 alone on its line. This includes a string and its `<string>_len`, a value and
 `LENGTH(value)`, and a string with `opt_strlen32(string)` or
 `strlen32(string)`. The same layout rule applies to other related names, such
-as `items`/`nitems`, `axis_x`/`axis_y`, and `box_width`/`box_height`.
+as `items`/`nitems`, `axis_x`/`axis_y`, `box_width`/`box_height`, `upper` and
+`lower`, etc.
 
 ### Public name/path APIs with optional explicit lengths
 

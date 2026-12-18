@@ -176,6 +176,8 @@ _Generic((SIZE),                                        \
 #endif
 
 #define PI  3.14159265358979323846264338327950288
+#define INF INFINITY
+#define inf INFINITY
 #define PI2 2*PI
 #define TAU 2*PI
 

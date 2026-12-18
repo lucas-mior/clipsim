@@ -258,6 +258,17 @@ bool UNSUPPORTED_TYPE_FOR_GENERIC_ASSERT_COMPARE(void);
     }                                                                          \
 } while (0)
 
+#define ASSERT_FINITE(VAR) do {                                                \
+    if (!isfinite(VAR)) {                                                      \
+        if (DEBUGGING) {                                                       \
+            assert_error(__FILE__, __LINE__, FUNC__,                           \
+                         "-inf < (%s == %f) < +inf\n", #VAR, VAR);             \
+        } else {                                                               \
+            UNREACHABLE();                                                     \
+        }                                                                      \
+    }                                                                          \
+} while (0)
+
 #define ASSERT_STR(NAME) do {                                                  \
     if (NAME##_len < 0 || (!NAME && (NAME##_len > 0))) {                       \
         if (DEBUGGING) {                                                       \
@@ -275,8 +286,8 @@ bool UNSUPPORTED_TYPE_FOR_GENERIC_ASSERT_COMPARE(void);
     if ((COUNT < 0) || (!POINTER && (COUNT > 0))) {                            \
         if (DEBUGGING) {                                                       \
             assert_error(__FILE__, __LINE__, FUNC__,                           \
-                         "Invalid list: pointer = %s, count = %s = %d\n",      \
-                         #POINTER, #COUNT, COUNT);                             \
+                         "Invalid list: pointer = %s, count = %s = %lld\n",    \
+                         #POINTER, #COUNT, (int64)COUNT);                      \
             TRAP();                                                            \
         } else {                                                               \
             UNREACHABLE();                                                     \

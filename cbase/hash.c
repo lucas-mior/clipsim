@@ -800,8 +800,7 @@ hash_pow(double x, double n) {
     double result = 1.0;
     uint32 exponent;
 
-    ASSERT_GE(n, 0);
-    ASSERT_LE(n, (double)UINT32_MAX);
+    ASSERT_BETWEEN(n, 0.0, (double)UINT32_MAX);
     exponent = (uint32)n;
     ASSERT_EQ((double)exponent, n);
 

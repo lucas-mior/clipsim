@@ -30,10 +30,20 @@ CAT(square_, CLAMP_TYPE)(CLAMP_TYPE var) {
     return var*var;
 }
 
+CLAMP_TYPE
+CAT(abs_, CLAMP_TYPE)(CLAMP_TYPE var) {
+    if (var < (CLAMP_TYPE)0.0) {
+        return -var;
+    } else {
+        return var;
+    }
+}
+
 static inline void
 CAT(CLAMP_TYPE, _sink)(void) {
     (void)CAT(square_, CLAMP_TYPE);
     (void)CAT(clamp_, CLAMP_TYPE);
+    (void)CAT(abs_, CLAMP_TYPE);
 }
 
 #undef CLAMP_TYPE
