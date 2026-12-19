@@ -751,6 +751,56 @@ CAT(ENUM_PREFIX_, functions_sink)(void) {
 #endif
 #endif
 
+#if !XENUMS_FUNCTIONS_ONLY && !ENUM_BITFLAGS
+static inline void
+CAT(ENUM_PREFIX_, assert_failure)(char *file, int32 line, char *func,
+                                  char *expr, enum AssertCompareMode mode,
+                                  AssertCompareValue actual,
+                                  enum ENUM_NAME expected) {
+    ullong value = actual.kind == ASSERT_COMPARE_VALUE_UNSIGNED
+                   ? actual.unsigned_integer : (ullong)actual.integer;
+    char *actual_name = "Invalid enum value";
+    char *expected_name = CAT(ENUM_PREFIX_, str)(expected);
+    char *op = mode == ASSERT_COMPARE_MODE_EQUAL ? "==" : "!=";
+
+    if (value <= (ullong)CAT(ENUM_PREFIX_, COUNT)) {
+        actual_name = CAT(ENUM_PREFIX_, str)((enum ENUM_NAME)value);
+    }
+    if (actual.kind == ASSERT_COMPARE_VALUE_UNSIGNED) {
+        assert_error(file, line, func,
+                     "%s = %s (%llu) %s %s (%llu)\n",
+                     expr, actual_name, value, op, expected_name,
+                     (ullong)expected);
+    } else {
+        assert_error(file, line, func,
+                     "%s = %s (%lld) %s %s (%llu)\n",
+                     expr, actual_name, actual.integer, op, expected_name,
+                     (ullong)expected);
+    }
+    return;
+}
+
+#define XX_1(e)                                                               \
+    static inline void UNUSED                                                 \
+    CAT(e, _assert_failure)(char *file, int32 line, char *func,               \
+                            char *expr, enum AssertCompareMode mode,          \
+                            AssertCompareValue actual) {                      \
+        CAT(ENUM_PREFIX_, assert_failure)(file, line, func, expr, mode,       \
+                                          actual, e);                         \
+        return;                                                               \
+    }
+
+#define XX_2(e, alias) XX_1(e)
+#define XX(...) SELECT_ON_NUM_ARGS(XX_, __VA_ARGS__)
+
+ENUM_FIELDS
+XX_1(CAT(ENUM_PREFIX_, COUNT))
+
+#undef XX
+#undef XX_1
+#undef XX_2
+#endif
+
 #undef XENUMS_LINKAGE
 #undef XENUMS_DECLARE_ONLY
 #undef XENUMS_FUNCTIONS_ONLY
@@ -928,11 +978,12 @@ main(void) {
     s = TEST_NORMAL_alias(TEST_NORMAL_CHERRY);
     ASSERT_EQ(s, "cherry");
 
-    ASSERT(TEST_NORMAL_parse(SL("TEST_NORMAL_APPLE")) == TEST_NORMAL_APPLE);
-    ASSERT(TEST_NORMAL_parse(SL("BANANA")) == TEST_NORMAL_BANANA);
+    ASSERT_EQ_ENUM(TEST_NORMAL_parse(SL("TEST_NORMAL_APPLE")),
+                   TEST_NORMAL_APPLE);
+    ASSERT_EQ_ENUM(TEST_NORMAL_parse(SL("BANANA")), TEST_NORMAL_BANANA);
     ASSERT(TEST_NORMAL_parse(SL("banana")) == TEST_NORMAL_BANANA);
     ASSERT(TEST_NORMAL_parse(SL("TEST_NORMAL_CHERRY")) == TEST_NORMAL_CHERRY);
-    ASSERT(TEST_NORMAL_parse(SL("cherry")) == TEST_NORMAL_CHERRY);
+    ASSERT_EQ_ENUM(TEST_NORMAL_parse(SL("cherry")), TEST_NORMAL_CHERRY);
     ASSERT(TEST_NORMAL_parse(SL("peanut_butter")) == TEST_NORMAL_PEANUT_BUTTER);
     ASSERT(TEST_NORMAL_parse(SL("PeAnUt BuTtEr")) == TEST_NORMAL_PEANUT_BUTTER);
     ASSERT(TEST_NORMAL_parse(SL("PEANUT-BUTTER")) == TEST_NORMAL_PEANUT_BUTTER);
@@ -972,6 +1023,13 @@ main(void) {
 
     ASSERT(TEST_STRICT_NORMAL_parse(SL("TEST_STRICT_NORMAL_COUNT")) == 0);
 
+    ASSERT_EQ_ENUM(TEST_NORMAL_COUNT, TEST_NORMAL_COUNT);
+    ASSERT_NE_ENUM(TEST_NORMAL_parse(SL("unknown")), TEST_NORMAL_APPLE);
+#if OS_UNIX && DEBUGGING
+    ASSERT_TRAPS(ASSERT_EQ_ENUM(normal, TEST_NORMAL_BANANA));
+    ASSERT_TRAPS(ASSERT_NE_ENUM(normal, TEST_NORMAL_APPLE));
+#endif
+
     s = TEST_NORMAL_str(TEST_NORMAL_COUNT);
     ASSERT_EQ(s, "TEST_NORMAL_COUNT");
 
@@ -997,7 +1055,7 @@ main(void) {
     s = TEST_CHAR_REPR_alias(TEST_CHAR_REPR_IDENTIFIER);
     ASSERT_EQ(s, "TEST_CHAR_REPR_IDENTIFIER");
 
-    ASSERT(TEST_CHAR_REPR_parse(SL("+")) == TEST_CHAR_REPR_PLUS);
+    ASSERT_EQ_ENUM(TEST_CHAR_REPR_parse(SL("+")), TEST_CHAR_REPR_PLUS);
     ASSERT(TEST_CHAR_REPR_parse(SL("-")) == TEST_CHAR_REPR_MINUS);
     ASSERT(TEST_CHAR_REPR_parse(SL("|")) == TEST_CHAR_REPR_PIPE);
     ASSERT(TEST_CHAR_REPR_parse(SL(")")) == TEST_CHAR_REPR_CLOSE_PAREN);

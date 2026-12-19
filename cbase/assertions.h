@@ -783,6 +783,34 @@ _Generic((VAR2),                                                               \
       ASSERT_COMPARE(greater_equal, VAR1, VAR2)
 #endif
 
+#define ASSERT_COMPARE_ENUM(MODE, VAR, EXPECTED, TEXT) do {                   \
+    enum { ASSERT_ENUM_KIND = ASSERT_COMPARE_KIND(VAR) };                     \
+    _Static_assert(ASSERT_COMPARE_KIND_IS(ASSERT_ENUM_KIND, INTEGER)          \
+                   || ASSERT_COMPARE_KIND_IS(ASSERT_ENUM_KIND, UNSIGNED),     \
+                   "enum assertion requires an integer operand");             \
+    AssertCompareValue ASSERT_ACTUAL;                                         \
+    ullong ASSERT_ENUM_VALUE;                                                 \
+    ASSERT_ACTUAL.kind = (enum AssertCompareValueKind)ASSERT_ENUM_KIND;       \
+    ASSERT_COMPARE_MEMBER(ASSERT_ACTUAL, VAR) = (VAR);                        \
+    ASSERT_ENUM_VALUE =                                                       \
+        ASSERT_COMPARE_KIND_IS(ASSERT_ENUM_KIND, UNSIGNED)                    \
+        ? ASSERT_ACTUAL.unsigned_integer : (ullong)ASSERT_ACTUAL.integer;     \
+    if (!(ASSERT_ENUM_VALUE ASSERT_COMPARE_OP_##MODE (ullong)(EXPECTED))) {   \
+        if (DEBUGGING) {                                                      \
+            CAT(EXPECTED, _assert_failure)(__FILE__, __LINE__, FUNC__,        \
+                                           TEXT, ASSERT_COMPARE_MODE_##MODE,  \
+                                           ASSERT_ACTUAL);                    \
+        }                                                                     \
+        ASSERT_TRAP_IF_FALSE(false);                                          \
+    }                                                                         \
+} while (0)
+
+#define ASSERT_EQ_ENUM(VAR, EXPECTED)                                         \
+    ASSERT_COMPARE_ENUM(EQUAL, VAR, EXPECTED, #VAR)
+
+#define ASSERT_NE_ENUM(VAR, EXPECTED)                                         \
+    ASSERT_COMPARE_ENUM(NOT_EQUAL, VAR, EXPECTED, #VAR)
+
 #define ASSERT_EQ_2(VAR1, VAR2)                                                \
     ASSERT_COMPARE_NORMALIZED(EQUAL, VAR1, VAR2)
 #define ASSERT_NE_2(VAR1, VAR2)                                                \

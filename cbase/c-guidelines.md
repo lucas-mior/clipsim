@@ -1637,6 +1637,8 @@ use_discrete_tree =
   - `ASSERT_NULL(pointer)`
   - `ASSERT_EQ(value1, value2)`
   - `ASSERT_NE(value1, value2)`
+  - `ASSERT_EQ_ENUM(value, ENUM_CONSTANT)` for ordinary XEnums
+  - `ASSERT_NE_ENUM(value, ENUM_CONSTANT)` for ordinary XEnums
   - `ASSERT_EQ(string, string_len, other_string)`
   - `ASSERT_EQ(string, string_len, other_string, other_len)`
   - `ASSERT_LT(value, constant expression)`
