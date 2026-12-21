@@ -828,7 +828,7 @@ xmmap_commit(int64 *size) {
 }
 void
 xmunmap(void *p, int64 size) {
-    free2(p, (int64)size);
+    free2(p, size);
     return;
 }
 #endif

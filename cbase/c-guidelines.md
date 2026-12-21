@@ -1384,6 +1384,21 @@ s = (StructType){0};
   - and yeah, sometimes error propagation from low level functions is
     unavoidable, but generally try to avoid it.
 
+### Array limits and INT32_MAX
+We have a generic array in cbase which has int32 length and capacity. Users
+must never check if they are near this bound. Instead, they must assume that
+they never get there. To do that, they use a check at high level APIs, for
+instance:
+- Not allowing file/string inputs larger than INT32_MAX
+- Not allowing more than INT32/2 arguments
+- Use lower bounds for specific applications
+This makes overflows impossible on release and easy to catch while debugging.
+If some extremelly specific array *really* needs more than INT32_MAX items, then
+it is a specialized data structure and the generic array is not to be used. This
+is extremelly rare (I never need more than 2 billion of items in an array). The
+only use case I can even conceive are large audio/video files or neural
+networks.
+
 - Functions that cannot fail should not return an error value.
 
 - Functions that return an index, count, length, file descriptor, or another
