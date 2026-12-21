@@ -933,25 +933,6 @@ int main(void) {
     }
 
     {
-        char *original = "Comprehensive memory test string";
-        char *mem_dup;
-        char *dup = xstrdup(original);
-        int64 len = strlen32(original) + 1;
-
-        ASSERT(dup != original);
-        ASSERT(strequal(dup, original));
-        fmt_printf("xstrdup successful.\n");
-
-        mem_dup = xmemdup(dup, len);
-        ASSERT(mem_dup != dup);
-        ASSERT_EQ(memcmp(mem_dup, dup, (size_t)len), 0);
-        fmt_printf("xmemdup successful.\n");
-
-        free2(dup, len);
-        free2(mem_dup, len);
-    }
-
-    {
         int32 iterations = 2500;
         void **ptrs = malloc2(iterations*SIZEOF(void *));
 

@@ -581,6 +581,14 @@ strequal(char *s1, char *s2) {
     return !strcmp(s1, s2);
 }
 
+INLINE UNUSED bool32
+opt_strequal(char *s1, char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        return s1 == s2;
+    }
+    return !strcmp(s1, s2);
+}
+
 // don't call directly, use STREQUAL macro instead
 INLINE UNUSED bool32
 strequal2(char *a, int32 a_len, char *b, int32 b_len) {

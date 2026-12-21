@@ -237,22 +237,40 @@ typebits(enum Type type) {
         pointer = (void*)&(primitive.acharp);
         size = (int32)(((char*)(pointer + 1)) - (char*)pointer);
         break;
-    case TYPE_BOOL:    size = SIZEOF(bool);    break;
-    case TYPE_CHAR:    size = SIZEOF(char);    break;
-    case TYPE_SCHAR:   size = SIZEOF(schar);   break;
-    case TYPE_SHORT:   size = SIZEOF(short);   break;
-    case TYPE_INT:     size = SIZEOF(int);     break;
-    case TYPE_LONG:    size = SIZEOF(long);    break;
-    case TYPE_LLONG:   size = SIZEOF(llong);   break;
-    case TYPE_UCHAR:   size = SIZEOF(uchar);   break;
-    case TYPE_USHORT:  size = SIZEOF(ushort);  break;
-    case TYPE_UINT:    size = SIZEOF(uint);    break;
-    case TYPE_ULONG:   size = SIZEOF(ulong);   break;
-    case TYPE_ULLONG:  size = SIZEOF(ullong);  break;
-    case TYPE_FLOAT:   size = SIZEOF(float);   break;
-    case TYPE_DOUBLE:  size = SIZEOF(double);  break;
+    case TYPE_BOOL:
+        size = SIZEOF(bool);
+        break;
+    case TYPE_CHAR:
+        size = SIZEOF(char);
+        break;
+    case TYPE_SCHAR:
+        size = SIZEOF(schar);
+        break;
+    case TYPE_SHORT:
+        size = SIZEOF(short);   break;
+    case TYPE_INT:
+        size = SIZEOF(int);     break;
+    case TYPE_LONG:
+        size = SIZEOF(long);    break;
+    case TYPE_LLONG:
+        size = SIZEOF(llong);   break;
+    case TYPE_UCHAR:
+        size = SIZEOF(uchar);   break;
+    case TYPE_USHORT:
+        size = SIZEOF(ushort);  break;
+    case TYPE_UINT:
+        size = SIZEOF(uint);    break;
+    case TYPE_ULONG:
+        size = SIZEOF(ulong);   break;
+    case TYPE_ULLONG:
+        size = SIZEOF(ullong);  break;
+    case TYPE_FLOAT:
+        size = SIZEOF(float);   break;
+    case TYPE_DOUBLE:
+        size = SIZEOF(double);  break;
     case TYPE_OTHER:
-    default: TRAP();
+    default:
+        TRAP();
     }
     return size*CHAR_BIT;
 }
@@ -260,24 +278,41 @@ typebits(enum Type type) {
 char *
 typename(enum Type type) {
     switch (type) {
-    case TYPE_VOIDP:  return "void*";
-    case TYPE_CHARP:  return "char*";
-    case TYPE_BOOL:   return "bool";
-    case TYPE_CHAR:   return "char";
-    case TYPE_SCHAR:  return "schar";
-    case TYPE_SHORT:  return "short";
-    case TYPE_INT:    return "int";
-    case TYPE_LONG:   return "long";
-    case TYPE_LLONG:  return "llong";
-    case TYPE_UCHAR:  return "uchar";
-    case TYPE_USHORT: return "ushort";
-    case TYPE_UINT:   return "uint";
-    case TYPE_ULONG:  return "ulong";
-    case TYPE_ULLONG: return "ullong";
-    case TYPE_FLOAT:  return "float";
-    case TYPE_DOUBLE: return "double";
+    case TYPE_VOIDP:
+        return "void*";
+    case TYPE_CHARP:
+        return "char*";
+    case TYPE_BOOL:
+        return "bool";
+    case TYPE_CHAR:
+        return "char";
+    case TYPE_SCHAR:
+        return "schar";
+    case TYPE_SHORT:
+        return "short";
+    case TYPE_INT:
+        return "int";
+    case TYPE_LONG:
+        return "long";
+    case TYPE_LLONG:
+        return "llong";
+    case TYPE_UCHAR:
+        return "uchar";
+    case TYPE_USHORT:
+        return "ushort";
+    case TYPE_UINT:
+        return "uint";
+    case TYPE_ULONG:
+        return "ulong";
+    case TYPE_ULLONG:
+        return "ullong";
+    case TYPE_FLOAT:
+        return "float";
+    case TYPE_DOUBLE:
+        return "double";
     case TYPE_OTHER:
-    default:           return "unknown type";
+    default:
+        return "unknown type";
     }
 }
 

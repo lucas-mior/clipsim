@@ -27,3 +27,4 @@ cbase/csanecheck
 cmeta
 *.bin
 .cache
+cbase/cdepends
