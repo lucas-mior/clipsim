@@ -10,12 +10,14 @@ CAT(MEMFUN, 64)(void *dest, void *source, int64 n) {
         return;
     }
     if (DEBUGGING) {
-        ASSERT(dest != NULL);
-        ASSERT(source != NULL);
         if (n < 0) {
             error("Error: Invalid n = %lld\n", n);
             fatal(EXIT_FAILURE);
         }
+
+        ASSERT(dest != NULL);
+        ASSERT(source != NULL);
+
         if ((ullong)n >= (ullong)SIZE_MAX) {
             error("Error: n (%lld) is bigger than SIZEMAX\n", n);
             fatal(EXIT_FAILURE);
