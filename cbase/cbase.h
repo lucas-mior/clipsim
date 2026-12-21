@@ -1045,7 +1045,7 @@ void generic_array_set_count(void *, int32);
 INLINE char *
 string_copy(char *text, int32 *len_out) {
     int32 len = strlen32(text);
-    char *copy = malloc2((len + 1)*SIZEOF(*copy));
+    char *copy = malloc2(len + 1);
 
     memcpy64(copy, text, len + 1);
     *len_out = len;
@@ -1054,13 +1054,33 @@ string_copy(char *text, int32 *len_out) {
 }
 
 INLINE void
-string_free(char **text, int32 len) {
+string_free(char **text, int32 text_len) {
     if (text == NULL) {
         return;
     }
-    free2(*text, (len + 1)*SIZEOF(**text));
+    free2(*text, text_len + 1);
     *text = NULL;
     return;
+}
+
+INLINE void *
+xmemdup(void *source, int64 size) {
+    void *p = malloc2(size);
+    memcpy64(p, source, size);
+    return p;
+}
+
+INLINE char *
+xstrndup(char *string, int64 string_len) {
+    char *out = malloc2(string_len + 1);
+    memcpy64(out, string, string_len);
+    out[string_len] = '\0';
+    return out;
+}
+
+INLINE char *
+xstrdup(char *text) {
+    return xstrndup(text, opt_strlen32(text));
 }
 
 #if CC_CLANG

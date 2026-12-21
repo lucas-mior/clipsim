@@ -1308,3 +1308,156 @@ common_uninstall_opt () {
         rm -rf "$dest"
     fi
 }
+
+COMMON_CDEPENDS_INTERFACE_VERSION="cdepends 1"
+_common_cdepends_checked=0
+_common_cdepends_bin=""
+_common_cdepends_seq=0
+# shellcheck disable=SC2034
+COMMON_CDEPENDS_VERDICT=""
+COMMON_CDEPENDS_PENDING=""
+
+common_cdepends_resolve () {
+    if [ "${_common_cdepends_checked:-0}" -eq 1 ]; then
+        [ -n "$_common_cdepends_bin" ]
+        return
+    fi
+    _common_cdepends_checked=1
+    _common_cdepends_bin=""
+
+    if [ -n "${CDEPENDS:-}" ]; then
+        cdep_ver=$("$CDEPENDS" --version 2>/dev/null || true)
+        if [ "$cdep_ver" != "$COMMON_CDEPENDS_INTERFACE_VERSION" ]; then
+            error "Incompatible CDEPENDS binary (%s): expected '%s', got '%s'\n" \
+                "$CDEPENDS" "$COMMON_CDEPENDS_INTERFACE_VERSION" "$cdep_ver"
+            exit 1
+        fi
+        _common_cdepends_bin="$CDEPENDS"
+        return 0
+    fi
+
+    if cdep_cand=$(command -v cdepends 2>/dev/null); then
+        cdep_ver=$("$cdep_cand" --version 2>/dev/null || true)
+        if [ "$cdep_ver" = "$COMMON_CDEPENDS_INTERFACE_VERSION" ]; then
+            _common_cdepends_bin="$cdep_cand"
+            return 0
+        fi
+    fi
+
+    return 1
+}
+
+common_cdepends_compiler_profile () {
+    case "$1" in
+    *tcc*)
+        printf '%s\n' tcc
+        ;;
+    cl|cl.exe|*/cl|*/cl.exe|*clang-cl*)
+        printf '%s\n' msvc
+        ;;
+    *clang*|*"zig cc"*)
+        printf '%s\n' clang
+        ;;
+    *gcc*|*g++*)
+        printf '%s\n' gcc
+        ;;
+    esac
+}
+
+common_cdepends_os_profile () {
+    case "$1" in
+    *linux*|Linux)
+        printf '%s\n' linux
+        ;;
+    *darwin*|*macos*|Darwin)
+        printf '%s\n' macos
+        ;;
+    *windows*|*mingw*|*msvc*|MINGW*)
+        printf '%s\n' windows
+        ;;
+    *freebsd*|FreeBSD)
+        printf '%s\n' freebsd
+        ;;
+    *netbsd*|NetBSD)
+        printf '%s\n' netbsd
+        ;;
+    *openbsd*|OpenBSD)
+        printf '%s\n' openbsd
+        ;;
+    *cygwin*|*msys*|CYGWIN*|MSYS*)
+        printf '%s\n' cygwin
+        ;;
+    *wasm*)
+        printf '%s\n' wasm
+        ;;
+    esac
+}
+
+common_cdepends_check () {
+    cdep_target=$1
+    cdep_state=$2
+    shift 2
+
+    # shellcheck disable=SC2034
+    COMMON_CDEPENDS_VERDICT=stale
+    COMMON_CDEPENDS_PENDING=""
+
+    if ! common_cdepends_resolve; then
+        return 0
+    fi
+
+    if [ -n "$cdep_state" ]; then
+        cdep_parent=$(dirname "$cdep_state")
+    else
+        cdep_parent=$(dirname "$cdep_target")
+    fi
+    mkdir -p "$cdep_parent"
+    _common_cdepends_seq=$((_common_cdepends_seq + 1))
+    cdep_pending="${cdep_parent}/.cdepends.$$.${_common_cdepends_seq}.pending"
+
+    if [ -n "$cdep_state" ]; then
+        cdep_verdict=$("$_common_cdepends_bin" check \
+            --target "$cdep_target" --pending "$cdep_pending" \
+            --state "$cdep_state" "$@")
+    else
+        cdep_verdict=$("$_common_cdepends_bin" check \
+            --target "$cdep_target" --pending "$cdep_pending" "$@")
+    fi
+
+    case "$cdep_verdict" in
+    current)
+        # shellcheck disable=SC2034
+        COMMON_CDEPENDS_VERDICT=current
+        COMMON_CDEPENDS_PENDING=""
+        ;;
+    stale)
+        # shellcheck disable=SC2034
+        COMMON_CDEPENDS_VERDICT=stale
+        COMMON_CDEPENDS_PENDING="$cdep_pending"
+        ;;
+    *)
+        error "Unexpected cdepends verdict: %s\n" "$cdep_verdict"
+        exit 1
+        ;;
+    esac
+}
+
+common_cdepends_record () {
+    cdep_target=$1
+    cdep_state=${2:-}
+
+    if [ -z "${COMMON_CDEPENDS_PENDING:-}" ] \
+            || [ -z "${_common_cdepends_bin:-}" ]; then
+        return 0
+    fi
+
+    if [ -n "$cdep_state" ]; then
+        "$_common_cdepends_bin" record \
+            --target "$cdep_target" --pending "$COMMON_CDEPENDS_PENDING" \
+            --state "$cdep_state"
+    else
+        "$_common_cdepends_bin" record \
+            --target "$cdep_target" --pending "$COMMON_CDEPENDS_PENDING"
+    fi
+    COMMON_CDEPENDS_PENDING=""
+}

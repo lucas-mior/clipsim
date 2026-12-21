@@ -79,31 +79,10 @@ allocations_unlock(void) {
 }
 #endif
 
-#define X64(FUNC)                                                 \
-void                                                              \
-CAT(FUNC, 64)(void *dest, void *source, int64 n) {                \
-    if (n == 0) {                                                 \
-        return;                                                   \
-    }                                                             \
-    if (DEBUGGING) {                                              \
-        ASSERT(dest != NULL);                                     \
-        ASSERT(source != NULL);                                   \
-        if (n < 0) {                                              \
-            error("Error: Invalid n = %lld\n", n);                \
-            fatal(EXIT_FAILURE);                                  \
-        }                                                         \
-        if ((ullong)n >= (ullong)SIZE_MAX) {                      \
-            error("Error: n (%lld) is bigger than SIZEMAX\n", n); \
-            fatal(EXIT_FAILURE);                                  \
-        }                                                         \
-    }                                                             \
-    FUNC(dest, source, (size_t)n);                                \
-    return;                                                       \
-}
-
-X64(memcpy)
-X64(memmove)
-#undef X64
+#define MEMFUN memcpy
+#include "memfun.h"
+#define MEMFUN memmove
+#include "memfun.h"
 
 void
 memset64(void *buffer, int value, int64 size) {
@@ -832,29 +811,6 @@ xmunmap(void *p, int64 size) {
     return;
 }
 #endif
-
-void *
-xmemdup(void *source, int64 size) {
-    void *p = malloc2(size);
-    memcpy64(p, source, size);
-    return p;
-}
-
-char *
-xstrdup(char *string) {
-    int64 length = strlen32(string) + 1;
-    char *p = malloc2(length);
-    memcpy64(p, string, length);
-    return p;
-}
-
-char *
-xstrndup(char *s, int64 n) {
-    char *out = malloc2(n + 1);
-    memcpy64(out, s, n);
-    out[n] = 0;
-    return out;
-}
 
 #if 0 == TESTING_memory
 static inline void

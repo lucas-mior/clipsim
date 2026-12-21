@@ -57,12 +57,9 @@ void *realloc_flex_debug(char *file, int32, char *func, void *,
                          int64 new_capacity, int64 obj_size);
 
 void *xmalloc(int64, bool);
-void *xmemdup(void *, int64);
 void *xmmap_commit(int64 *);
 void xmunmap(void *, int64);
 void *xrealloc(void *, int64);
-char *xstrdup(char *);
-char *xstrndup(char *, int64);
 
 #if DEBUGGING_MEMORY
   #define malloc2_zero(SIZE)                                                   \
