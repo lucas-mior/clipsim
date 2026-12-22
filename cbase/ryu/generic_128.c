@@ -78,10 +78,10 @@ double_to_fd128(f64 d) {
 }
 
 struct floating_decimal_128
-long_double_to_fd128(long f64 d) {
+long_double_to_fd128(ldouble d) {
     uint128 bits = 0;
 
-    memcpy(&bits, &d, SIZEOF(long f64));
+    memcpy(&bits, &d, SIZEOF(ldouble));
 #if defined(RYU_DEBUG)
     // For some odd reason, this ends up with noise in the top 48 bits. We can
     // clear out those bits with the following line; this is not required, the

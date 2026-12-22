@@ -423,8 +423,8 @@ extension semantics:
 - `%f`, `%F`, `%e`, `%E`, `%g`, `%G`, `%a`, and `%A` are supported for
   `f64`.
 - `%Lf`, `%LF`, `%Le`, `%LE`, `%Lg`, `%LG`, `%La`, and `%LA` are supported for
-  the common `long f64` ABIs decoded by cbase. This is platform specific;
-  unknown `long f64` representations fail with `-ENOSYS` instead of being
+  the common `ldouble` ABIs decoded by cbase. This is platform specific;
+  unknown `ldouble` representations fail with `-ENOSYS` instead of being
   silently narrowed to `f64`.
 - `%a` and `%La` are tied to the binary representation and are generated from
   the decoded floating-point bits.

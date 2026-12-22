@@ -48,7 +48,7 @@ struct floating_decimal_128 double_to_fd128(f64 d);
 
 // According to Wikipedia, this likely only works on x86 with specific
 // compilers. It may need a platform guard.
-struct floating_decimal_128 long_double_to_fd128(long f64 d);
+struct floating_decimal_128 long_double_to_fd128(ldouble d);
 
 // Converts the given binary floating point number to the shortest decimal
 // floating point number that still accurately represents it.
