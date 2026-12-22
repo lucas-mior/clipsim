@@ -269,6 +269,17 @@ bool UNSUPPORTED_TYPE_FOR_GENERIC_ASSERT_COMPARE(void);
     }                                                                          \
 } while (0)
 
+#define ASSERT_INFINITE(VAR) do {                                              \
+    if (isfinite(VAR)) {                                                       \
+        if (DEBUGGING) {                                                       \
+            assert_error(__FILE__, __LINE__, FUNC__,                           \
+                         "isfinite(%s = %f)\n", #VAR, VAR);                    \
+        } else {                                                               \
+            UNREACHABLE();                                                     \
+        }                                                                      \
+    }                                                                          \
+} while (0)
+
 #define ASSERT_STR(NAME) do {                                                  \
     if (NAME##_len < 0 || (!NAME && (NAME##_len > 0))) {                       \
         if (DEBUGGING) {                                                       \

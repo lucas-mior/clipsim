@@ -2218,7 +2218,70 @@ code. Some good, allowed abbreviations are:
 ### Not abbreviate:
 - color -> color (not col)
 
-## More on if conditions
+## if status negative patterns
+1. Try to fit the entire if condition with the status assignment, function call
+   and comparison in a single line, for instance:
+   ```c
+   // good
+   if ((status = some_function(arguments)) < 0) {
+       // handle error
+   }
+   ```
+2. If it does not fit, prefer to break at arguments, if possible:
+   ```c
+   // good
+   if ((status = some_function_long(argument1,
+                                    other1, other2, other3, other4)) < 0) {
+       // handle error
+   }
+   ```
+3. If the arguments or the ` < 0) {` part does not fit that way, break at the
+   assignment too:
+   ```c
+   // bad
+   if ((status = some_function_is_very_long(argument_too_long_wont_fit_here,
+                                            other1, other2, other3, other4))
+           < 0) {
+       // handle error
+   }
+
+   // good
+   if ((status =
+           some_function_is_very_long(argument_too_long_wont_fit_here,
+                                      other1, other2, other3, other4)) < 0) {
+       // handle error
+   }
+
+   // good
+   if ((status =
+           some_function_is_very_long_still(argument_too_long_wont_fit_here,
+                                            other1, other2,
+                                            other3, other4)) < 0) {
+       // handle error
+   }
+   ```
+4. As a last resource, if it still does not fit, break before the comparator:
+   ```c
+   // bad
+   if ((status =
+           some_function_is_very_long_still(argument_too_long_wont_fit_here,
+                                            other_argument_too_long,
+                                            other_argument_too_long_long)) < 0) {
+       // handle error
+   }
+
+   // good (only because argument names and function name are too long, consider
+   //       reducing their names)
+   if ((status =
+           some_function_is_very_long_still(argument_too_long_wont_fit_here,
+                                            other_argument_too_long,
+                                            other_argument_too_long_long))
+           < 0) {
+       // handle error
+   }
+   ```
+
+Note: don't wrap unnecessarly:
 ```c
 // bad (the comparison fits in the previous line but the line is wrapped):
     if ((status = CY_OPTIONS_GET_FOR_GROUP(generic, "composite", name,

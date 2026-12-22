@@ -181,7 +181,7 @@ cmd_windows_capture_file_open(Command *command,
     DWORD temp_dir_len;
 
     temp_dir_len = GetTempPathA((DWORD)SIZEOF(temp_dir), temp_dir);
-    if ((temp_dir_len == 0) || (temp_dir_len >= (DWORD)SIZEOF(temp_dir))) {
+    if ((temp_dir_len <= 0) || (temp_dir_len >= (DWORD)SIZEOF(temp_dir))) {
         cmd_windows_error_set(command, GetLastError());
         return false;
     }

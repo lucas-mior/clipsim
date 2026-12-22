@@ -140,8 +140,6 @@ static int32
 fmt_reject_star_positional(char *cursor) {
     char *scan;
 
-    ASSERT(cursor != NULL);
-
     if (!is_digit(*cursor)) {
         return 0;
     }
@@ -839,7 +837,7 @@ fmt_integer_prefix(FormatSpec *spec, FormatIntegerValue value,
         return 0;
     }
     if (spec->conversion == 'o') {
-        if (value.magnitude == 0 && digit_len == 0) {
+        if (value.magnitude == 0 && digit_len <= 0) {
             prefix[0] = '0';
             return 1;
         }
@@ -1846,9 +1844,9 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
         int32 status;
         int32 fraction_bits = FMT_LDOUBLE_BINARY128_FRACTION_BITS;
 
-        if ((status = fmt_binary_float_set_significand_bit(parts,
-                                                           fraction_bits))
-                < 0) {
+        if ((status =
+                fmt_binary_float_set_significand_bit(parts,
+                                                     fraction_bits)) < 0) {
             return status;
         }
 
@@ -1863,6 +1861,7 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
     parts->precision_bits = LDBL_MANT_DIG;
     parts->negative = negative;
     parts->zero = false;
+
     return 0;
 }
 #endif
@@ -2482,7 +2481,7 @@ fmt_ldouble_exp_exponent_small(FormatBinaryFloat *parts,
     ASSERT(value > 0.0L && value < 1.0L);
 
     estimate_float = floorl(log10l(value));
-    if (estimate_float < INT32_MIN || estimate_float > INT32_MAX) {
+    if (!BETWEEN(estimate_float, INT32_MIN, INT32_MAX)) {
         return -EOVERFLOW;
     }
 
@@ -4862,7 +4861,7 @@ fmt_strftime_l(char *buffer, int64 capacity, char *format,
         }
         return 0;
     }
-    if ((capacity < 0) || (capacity > INT32_MAX)) {
+    if (!BETWEEN(capacity, 0, INT32_MAX)) {
         return 0;
     }
     if ((capacity > 0) && (buffer == NULL)) {

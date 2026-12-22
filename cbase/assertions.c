@@ -678,7 +678,8 @@ assert_double_is_nan(double x) {
 
 static bool
 assert_double_is_infinite(double x) {
-    return (x > (double)DBL_MAX) || (x < -(double)DBL_MAX);
+    return !assert_double_is_nan(x) && !BETWEEN(x, -(double)DBL_MAX,
+                                                (double)DBL_MAX);
 }
 
 static bool

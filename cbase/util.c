@@ -203,7 +203,7 @@ cbase_memmem_fallback(void *haystack, size_t haystack_len,
     uchar *end;
     uchar *limit;
 
-    if (needle_len == 0) {
+    if (needle_len <= 0) {
         return haystack;
     }
     if ((haystack == NULL) || (needle == NULL)) {

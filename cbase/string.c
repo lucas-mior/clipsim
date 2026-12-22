@@ -159,7 +159,7 @@ remove_escape_sequences(char *data, int32 *data_len) {
             while (read_index < old_len) {
                 uchar c = (uchar)data[read_index++];
 
-                if ((c >= 0x40) && (c <= 0x7e)) {
+                if (BETWEEN(c, 0x40, 0x7e)) {
                     break;
                 }
             }
@@ -553,7 +553,7 @@ str_float64_fixed(String *str, double value, int32 precision) {
     int32 len;
     int32 reserve;
 
-    if ((precision < 0) || (precision > FMT_DOUBLE_MAX_DECIMAL_PRECISION)) {
+    if (!BETWEEN(precision, 0, FMT_DOUBLE_MAX_DECIMAL_PRECISION)) {
         error("Invalid float precision %d.\n", precision);
         fatal(EXIT_FAILURE);
     }
@@ -573,7 +573,7 @@ str_float64_exp(String *str, double value, int32 precision) {
     int32 len;
     int32 reserve;
 
-    if ((precision < 0) || (precision > FMT_DOUBLE_MAX_DECIMAL_PRECISION)) {
+    if (!BETWEEN(precision, 0, FMT_DOUBLE_MAX_DECIMAL_PRECISION)) {
         error("Invalid float precision %d.\n", precision);
         fatal(EXIT_FAILURE);
     }
