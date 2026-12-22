@@ -213,8 +213,21 @@ array_test_reserve_and_counts(void) {
     ASSERT_EQ(ARRAY_LEN(other), 4);
     ASSERT_EQ(ARRAY_CAPACITY(other), 4);
 
+    for (int32 i = 0; i < ARRAY_CAPACITY(other); i += 1) {
+        other[i] = 7;
+    }
+    ARRAY_SET_COUNT(other, 3);
+    ARRAY_ZERO(other);
+    ASSERT_EQ(ARRAY_LEN(other), 3);
+    for (int32 i = 0; i < ARRAY_LEN(other); i += 1) {
+        ASSERT_EQ(other[i], 0);
+    }
+    ASSERT_EQ(other[3], 7);
+
     ARRAY_FREE(items);
     ARRAY_FREE(other);
+    ARRAY_ZERO(other);
+    ASSERT(other == NULL);
 
     return;
 }

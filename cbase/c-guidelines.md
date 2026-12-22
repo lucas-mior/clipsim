@@ -612,8 +612,8 @@ parameters or arguments on the same line. If they span lines, put each one
 alone on its line. This includes a string and its `<string>_len`, a value and
 `LENGTH(value)`, and a string with `opt_strlen32(string)` or
 `strlen32(string)`. The same layout rule applies to other related names, such
-as `items`/`nitems`, `axis_x`/`axis_y`, `box_width`/`box_height`, `upper` and
-`lower`, etc.
+as `items`/`nitems`, `axis_x`/`axis_y`, `box_width`/`box_height`,
+`start`/`stop`, `start`/`end`, `upper` and `lower`, etc.
 
 ### Public name/path APIs with optional explicit lengths
 
@@ -1841,6 +1841,9 @@ static struct TestCase tests[] = {
 - To initialize a heap struct to zero, use `*my_struct = (MyStruct){0};`
   * Don't use `memset(my_struct, 0, SIZEOF(*my_struct));`
 - To initialize a heap array to zero, use `memset64`.
+- To zero the elements of a generic array (`ARRAY_PUSH`, `ARRAY_INIT_COUNT`,
+  ...), use `ARRAY_ZERO(array)`.
+  * Don't use `memset64(array, 0, ARRAY_LEN(array)*SIZEOF(*array));`
 - Try to keep the scope of variables reduced. Use of artificial blocks is
   sometimes useful:
   ```c

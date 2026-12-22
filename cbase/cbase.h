@@ -1031,6 +1031,8 @@ void generic_array_set_count(void *, int32);
     ARRAY_INIT((ARRAY), (COUNT));                                \
     ARRAY_SET_COUNT((ARRAY), (COUNT));                           \
 } while (0)
+#define ARRAY_ZERO(ARRAY)                                        \
+    memset64((ARRAY), 0, ARRAY_LEN(ARRAY)*SIZEOF(*(ARRAY)))
 #define ARRAY_CLEAR(ARRAY) do {                                  \
     if (ARRAY) {                                                 \
         ARRAY_HEADER(ARRAY)->count = 0;                          \
