@@ -136,7 +136,7 @@ float_to_bits(float f) {
 }
 
 static inline uint64
-double_to_bits(double d) {
+double_to_bits(f64 d) {
     uint64 bits = 0;
 
     memcpy(&bits, &d, SIZEOF(bits));

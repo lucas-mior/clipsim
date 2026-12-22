@@ -37,6 +37,7 @@ cbase_mkdir(char *path) {
     if (CreateDirectoryA(path, NULL)) {
         return 0;
     }
+
     windows_set_errno(GetLastError());
     return -1;
 #elif HAS_POSIX_WIN_SUBSET
@@ -54,6 +55,7 @@ cbase_rmdir(char *path) {
     if (RemoveDirectoryA(path)) {
         return 0;
     }
+
     windows_set_errno(GetLastError());
     return -1;
 #elif HAS_POSIX_WIN_SUBSET
@@ -71,6 +73,7 @@ cbase_unlink(char *path) {
     if (DeleteFileA(path)) {
         return 0;
     }
+
     windows_set_errno(GetLastError());
     return -1;
 #elif HAS_POSIX_WIN_SUBSET
@@ -172,6 +175,7 @@ cbase_make_temp_file(
         errno = EINVAL;
         return -1;
     }
+
     if (suffix == NULL) {
         suffix = "";
     }
@@ -186,6 +190,7 @@ cbase_make_temp_file(
             windows_set_errno(GetLastError());
             return -1;
         }
+
         prefix_len = (int32)temp_len;
         len = fmt_sprintf(buffer + prefix_len, capacity - prefix_len,
                         "%s_XXXXXX%s", prefix, suffix);
@@ -232,8 +237,7 @@ cbase_getcwd(char *buffer, int64 size) {
             return NULL;
         }
 
-        len = GetCurrentDirectoryA((DWORD)size, buffer);
-        if (len == 0) {
+        if ((len = GetCurrentDirectoryA((DWORD)size, buffer)) == 0) {
             windows_set_errno(GetLastError());
             return NULL;
         }
@@ -261,6 +265,7 @@ xregular_file_exists(char *path) {
         if (errno == ENOENT) {
             return false;
         }
+
         error("stat(%s) failed: %s", path, strerror(errno));
         fatal(EXIT_FAILURE);
     }
@@ -322,6 +327,7 @@ util_filename_from(char *buffer, int64 size, int fd) {
         if (len >= size) {
             return -ENAMETOOLONG;
         }
+
         buffer[len] = '\0';
         return (int32)len;
     }
@@ -333,6 +339,7 @@ util_filename_from(char *buffer, int64 size, int fd) {
         if (fcntl(fd, F_GETPATH, buffer2) < 0) {
             return -errno;
         }
+
         len = MIN(strlen32(buffer2), size - 1);
         memcpy64(buffer, buffer2, len + 1);
         buffer[len] = '\0';
@@ -475,6 +482,7 @@ xclose(char *file, int line, int *fd, char *fd_var_name, char *filename) {
         *fd = -1;
         return -1;
     }
+
     *fd = -1;
     return 0;
 }
@@ -595,6 +603,7 @@ fs_copy_file_sync(char *destination, char *source) {
                 XCLOSE(&destination_fd, destination);
                 return -1;
             }
+
             written += w;
         }
     }
@@ -943,6 +952,7 @@ basename2(char *path, int32 *full_length, int32 *base_len) {
             }
             return p;
         }
+
         if ((uintptr)fslash > (uintptr)bslash) {
             length = fslash - p + 1;
             p = fslash + 1;
@@ -1126,6 +1136,7 @@ read_entire_file(char *path, char **file_bytes) {
         ASSERT_GT(err, 0);
         return -err;
     }
+
     bytes[read_len] = '\0';
     if ((err = XFCLOSE(file, path)) < 0) {
         free2(bytes, (len + 1)*SIZEOF(*bytes));
@@ -1321,6 +1332,7 @@ test_remove_tree(char *path) {
         if (errno == ENOENT) {
             return;
         }
+
         error("Error checking test path %s: %s.\n", path, strerror(errno));
         return;
     }
@@ -1462,6 +1474,7 @@ test_hardlink_supported(char *dir) {
     if ((fd = open(src_path, O_CREAT | O_WRONLY | O_TRUNC, 0644)) < 0) {
         return false;
     }
+
     write64(fd, "x", 1);
     XCLOSE(&fd, src_path);
 

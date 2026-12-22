@@ -44,6 +44,7 @@ generic_array_grow(void *array, int64 item_size) {
         if (header->count < header->cap) {
             return array;
         }
+
         old_cap = header->cap;
         if (old_cap == 0) {
             new_cap = 8;

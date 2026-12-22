@@ -606,6 +606,7 @@ cmd_result_process_stdin_event(Command *command,
             cmd_result_close_poll_fd(pipe, &command->result.stdin_fd, left);
             return;
         }
+
         cmd_error_set(command, errno);
         error("Error writing child stdin: %s.\n", strerror(errno));
         fatal(EXIT_FAILURE);
@@ -638,11 +639,13 @@ cmd_result_process_output_event(Command *command,
         pipe->revents = 0;
         return;
     }
+
     if (read_bytes < 0) {
         if (errno == EINTR) {
             pipe->revents = 0;
             return;
         }
+
         cmd_error_set(command, errno);
         error("Error reading child output: %s.\n", strerror(errno));
         fatal(EXIT_FAILURE);
@@ -1046,6 +1049,7 @@ cmd_run(Command *command, enum CommandFlag flags) {
     if (flags & CMD_ASYNC) {
         return cmd_run_finish(command, start_ns, 0);
     }
+
     if (cmd_flags_capture(flags) || (command->stdin_buffer != NULL)) {
         cmd_result_process_io(command, flags);
         if (command->error_status) {
@@ -1067,10 +1071,12 @@ cmd_run(Command *command, enum CommandFlag flags) {
         cmd_error_set(command, ENOSYS);
         return cmd_run_finish(command, start_ns, -ENOSYS);
     }
+
     command->result.status = cmd_windows_run_process(command, flags);
     if (command->error_status) {
         return cmd_run_finish(command, start_ns, cmd_error_return(command));
     }
+
     command->result.exit_status = command->result.status;
     command->result.exited = true;
     return cmd_run_finish(command, start_ns, 0);
@@ -1227,6 +1233,7 @@ cmd_push_array(Command *command, int32 argc, char **argv) {
     if (argv == NULL) {
         return;
     }
+
     for (int32 i = 0; (i < argc) && argv[i]; i += 1) {
         cmd_push(command, argv[i]);
     }

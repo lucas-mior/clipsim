@@ -50,6 +50,7 @@ MEM_LITERAL_SHORT_FUNCTION(char *haystack, int64 haystack_len,
         if (memcmp(p - preceding_len, literal, (size_t)preceding_len) == 0) {
             return p - preceding_len;
         }
+
         candidate = p + 1;
     }
 

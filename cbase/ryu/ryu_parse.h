@@ -39,7 +39,7 @@ enum Status {
     FLOAT_UNDERFLOW,
 };
 
-// Parses a double prefix. Decimal input and hexadecimal %a/%A input are
+// Parses a f64 prefix. Decimal input and hexadecimal %a/%A input are
 // supported, along with inf, infinity, and nan. A leading + or - is accepted.
 // Hexadecimal input requires a 0x/0X prefix and p/P binary exponent. On
 // success, returns the number of input bytes consumed and stores the converted
@@ -48,20 +48,20 @@ enum Status {
 // is a successful conversion: it stores signed infinity and returns the number
 // of bytes consumed. Explicit inf/infinity and nan tokens are also successful.
 // Numeric underflow is reported when a nonzero input rounds to signed zero or
-// a subnormal double. An input below the normal range that rounds to the
-// smallest normal double is successful.
+// a subnormal f64. An input below the normal range that rounds to the
+// smallest normal f64 is successful.
 //
 // s2d_n reads at most len bytes and does not require a nul terminator. Parsing
 // stops before the first byte that is not part of a valid floating-point
 // token. s2d parses a nul-terminated string with the same prefix semantics.
-int32 s2d_n(const char *buffer, int32 len, double *result);
-int32 s2d(const char *buffer, double *result);
+int32 s2d_n(const char *buffer, int32 len, f64 *result);
+int32 s2d(const char *buffer, f64 *result);
 
 // Like s2d_n, but optimized for a readable, nul-terminated buffer. Ordinary
 // decimal input is scanned without checking a length on each character.
 // The caller must ensure a terminating nul byte is accessible. This function
 // has the same prefix, rounding, and error semantics as s2d_n.
-int32 s2d_fast(const char *buffer, double *result);
+int32 s2d_fast(const char *buffer, f64 *result);
 
 enum Status s2f_n(const char *buffer, int32 len, float *result);
 enum Status s2f(const char *buffer, float *result);

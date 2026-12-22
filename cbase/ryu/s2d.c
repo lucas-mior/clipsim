@@ -94,9 +94,9 @@ s2d_round_shift(uint64 value, int32 shift, bool trailing_zeros,
     return truncated + (uint64)*round_up;
 }
 
-static inline double
+static inline f64
 int64_bits_to_double(uint64 bits) {
-    double result;
+    f64 result;
 
     memcpy(&result, &bits, SIZEOF(result));
     return result;
@@ -267,12 +267,12 @@ ryu_decimal_midpoint(RyuBig *prefix, int64 exponent, bool sticky,
 // No large-integer calculation is needed in that case.
 static bool
 ryu_decimal_interval(const char *buffer, int32 parsed_len, int64 order,
-                     bool negative, double *result) {
+                     bool negative, f64 *result) {
     uint64 prefix = 0;
     int32 digits = 0;
     int64 exponent = order - 16;
-    double lower;
-    double upper;
+    f64 lower;
+    f64 upper;
     char text[40];
     int32 len;
     int32 status;
@@ -359,7 +359,7 @@ ryu_decimal_interval(const char *buffer, int32 parsed_len, int64 order,
 static int32
 ryu_decimal_extended(const char *buffer, int32 parsed_len,
                      int64 decimal_exponent, int64 significant_digits,
-                     bool negative, double *result) {
+                     bool negative, f64 *result) {
     int64 order = decimal_exponent + significant_digits - 1;
     uint64 bits = 0;
     int32 kept = 0;
@@ -369,7 +369,7 @@ ryu_decimal_extended(const char *buffer, int32 parsed_len,
     char approximate[40];
     int32 approximate_len = 0;
     int64 approximate_exponent;
-    double estimate;
+    f64 estimate;
 
     if (order >= 309) {
         bits = 0x7ff0000000000000ull;
@@ -496,7 +496,7 @@ typedef struct RyuDecimalParts {
 
 static int32
 ryu_decimal_finish(const char *buffer, int32 parsed_len,
-                   RyuDecimalParts parts, double *result) {
+                   RyuDecimalParts parts, f64 *result) {
     int32 m10digits = parts.m10digits;
     int64 significant_digits = parts.significant_digits;
     int64 parsed_exponent = parts.parsed_exponent;
@@ -692,7 +692,7 @@ ryu_decimal_finish(const char *buffer, int32 parsed_len,
 
 static int32
 ryu_parse_special_double(const char *buffer, int32 len,
-                         int32 index, bool negative, double *result) {
+                         int32 index, bool negative, f64 *result) {
     char c0;
     char c1;
     char c2;
@@ -814,7 +814,7 @@ ryu_hex_round(uint64 prefix, int32 prefix_bits, int32 kept_bits, bool sticky) {
 
 static int32
 ryu_parse_hex_double(const char *buffer, int32 len, int32 index,
-                     bool negative, double *result) {
+                     bool negative, f64 *result) {
     uint64 prefix = 0;
     int32 prefix_bits = 0;
     int64 bit_len = 0;
@@ -1032,7 +1032,7 @@ ryu_parse_hex_double(const char *buffer, int32 len, int32 index,
 }
 
 static int32
-ryu_parse_nondecimal_double(const char *buffer, int32 len, double *result) {
+ryu_parse_nondecimal_double(const char *buffer, int32 len, f64 *result) {
     int32 index = 0;
     bool negative = false;
     int32 status;
@@ -1050,7 +1050,7 @@ ryu_parse_nondecimal_double(const char *buffer, int32 len, double *result) {
 }
 
 int32
-s2d_n(const char *buffer, int32 len, double *result) {
+s2d_n(const char *buffer, int32 len, f64 *result) {
     RyuDecimalParts parts = {
         .dot_index = -1,
         .e_index = -1,
@@ -1264,7 +1264,7 @@ ryu_fast_scan_exponent(RyuDecimalParts *parts, const char *buffer,
 // Parses a nul-terminated floating-point prefix without length checks in
 // the ordinary decimal scanner. Exotic spellings use the bounded parser.
 int32
-s2d_fast(const char *buffer, double *result) {
+s2d_fast(const char *buffer, f64 *result) {
     const char *cursor = buffer;
     RyuDecimalParts parts = {
         .dot_index = -1,
@@ -1300,7 +1300,7 @@ s2d_fast(const char *buffer, double *result) {
 }
 
 int32
-s2d(const char *buffer, double *result) {
+s2d(const char *buffer, f64 *result) {
     return s2d_n(buffer, strlen32((char *)buffer), result);
 }
 #endif /* RYU_S2D_C */

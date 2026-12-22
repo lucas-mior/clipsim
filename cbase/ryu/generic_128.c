@@ -69,19 +69,19 @@ float_to_fd128(float f) {
 }
 
 struct floating_decimal_128
-double_to_fd128(double d) {
+double_to_fd128(f64 d) {
     uint64 bits = 0;
 
-    memcpy(&bits, &d, SIZEOF(double));
+    memcpy(&bits, &d, SIZEOF(f64));
     return generic_binary_to_decimal(bits, RYU_DOUBLE_MANTISSA_BITS,
                                      RYU_DOUBLE_EXPONENT_BITS, false);
 }
 
 struct floating_decimal_128
-long_double_to_fd128(long double d) {
+long_double_to_fd128(long f64 d) {
     uint128 bits = 0;
 
-    memcpy(&bits, &d, SIZEOF(long double));
+    memcpy(&bits, &d, SIZEOF(long f64));
 #if defined(RYU_DEBUG)
     // For some odd reason, this ends up with noise in the top 48 bits. We can
     // clear out those bits with the following line; this is not required, the

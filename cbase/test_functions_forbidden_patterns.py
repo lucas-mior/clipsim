@@ -252,7 +252,7 @@ class ForbiddenPatternsTests(unittest.TestCase):
         output = self.run_perl(
             "src/sample.c",
             "int32 a, b;\n"
-            "double x = foo(1, 2), y = 3;\n"
+            "f64 x = foo(1, 2), y = 3;\n"
             "char *one, *two;\n"
             "int32 i[2], j[2];\n"
             "int32 (*first)(void), (*second)(void);\n"

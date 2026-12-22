@@ -185,6 +185,7 @@ clipboard_get_clipboard(char **save, ulong *length, bool *incr) {
             if ((*length <= 0) || (*length >= ENTRY_MAX_LENGTH)) {
                 return CLIPBOARD_LARGE;
             }
+
             *incr = true;
             return CLIPBOARD_TEXT;
         }
@@ -203,6 +204,7 @@ clipboard_get_clipboard(char **save, ulong *length, bool *incr) {
             if ((*length <= 0) || (*length >= ENTRY_MAX_LENGTH)) {
                 return CLIPBOARD_LARGE;
             }
+
             *incr = true;
             return CLIPBOARD_IMAGE;
         }
@@ -221,6 +223,7 @@ clipboard_get_clipboard(char **save, ulong *length, bool *incr) {
             if ((*length <= 0) || (*length >= ENTRY_MAX_LENGTH)) {
                 return CLIPBOARD_LARGE;
             }
+
             *incr = true;
             return CLIPBOARD_TEXT;
         }
@@ -239,6 +242,7 @@ clipboard_get_clipboard(char **save, ulong *length, bool *incr) {
             if ((*length <= 0) || (*length >= ENTRY_MAX_LENGTH)) {
                 return CLIPBOARD_LARGE;
             }
+
             *incr = true;
             return CLIPBOARD_TEXT;
         }

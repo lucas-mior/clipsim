@@ -226,6 +226,7 @@ cbase_memmem_fallback(void *haystack, size_t haystack_len,
         if (memcmp64(p, n, (int64)needle_len) == 0) {
             return (void *)p;
         }
+
         h = p + 1;
     }
 
@@ -312,6 +313,7 @@ getopt_long(
         if ((opt == NULL) || (*opt == ':')) {
             return '?';
         }
+
         if (opt[1] == ':') {
             if (*short_position) {
                 optarg = short_position;
@@ -335,6 +337,7 @@ getopt_long(
     if (optind >= argc) {
         return -1;
     }
+
     arg = argv[optind];
     if ((arg[0] != '-') || (arg[1] == '\0')) {
         return -1;
@@ -423,6 +426,7 @@ memcmp64(void *left, void *right, int64 size) {
     if (size == 0) {
         return 0;
     }
+
     if (DEBUGGING) {
         if ((left == NULL) || (right == NULL)) {
             TRAP();
@@ -597,6 +601,7 @@ qsort64(void *base, int64 n, int64 size, int (*compar)(void *, void *)) {
     if (n == 0) {
         return;
     }
+
     if (DEBUGGING) {
         if (size <= 0) {
             error("Error: invalid object size = %lld.\n", size);
@@ -919,6 +924,7 @@ parse_option(char **parsed, char *arg, char *option_name) {
     if (arg == NULL) {
         return -1;
     }
+
     arg_len = strlen32(arg);
 
     if ((tmp = BEGINS_WITH(arg, arg_len, name_equal, length))) {
@@ -926,6 +932,14 @@ parse_option(char **parsed, char *arg, char *option_name) {
         return 0;
     }
     return -1;
+}
+
+int32
+compare_double(void *left, void *right) {
+    double a = *(double *)left;
+    double b = *(double *)right;
+
+    return (a > b) - (a < b);
 }
 
 #if 0 == TESTING_util

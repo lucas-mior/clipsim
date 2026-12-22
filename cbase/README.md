@@ -421,11 +421,11 @@ extension semantics:
   first `'\0'`.
 - `%c` and `%s` do not support length modifiers; `%lc` and `%ls` are rejected.
 - `%f`, `%F`, `%e`, `%E`, `%g`, `%G`, `%a`, and `%A` are supported for
-  `double`.
+  `f64`.
 - `%Lf`, `%LF`, `%Le`, `%LE`, `%Lg`, `%LG`, `%La`, and `%LA` are supported for
-  the common `long double` ABIs decoded by cbase. This is platform specific;
-  unknown `long double` representations fail with `-ENOSYS` instead of being
-  silently narrowed to `double`.
+  the common `long f64` ABIs decoded by cbase. This is platform specific;
+  unknown `long f64` representations fail with `-ENOSYS` instead of being
+  silently narrowed to `f64`.
 - `%a` and `%La` are tied to the binary representation and are generated from
   the decoded floating-point bits.
 - floating-point precision is bounded by the exact fixed-decimal limit of the

@@ -9,6 +9,7 @@ CAT(MEMFUN, 64)(void *dest, void *source, int64 n) {
     if (n == 0) {
         return;
     }
+
     if (DEBUGGING) {
         if (n < 0) {
             error("Error: Invalid n = %lld\n", n);

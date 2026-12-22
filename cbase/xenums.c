@@ -664,6 +664,7 @@ CAT(ENUM_PREFIX_, parse_loose)(char *string, int32 string_len) {
         if (!matched) {
             return XENUM_INVALID_PARSE_RESULT;
         }
+
         matched_any = true;
     }
 
@@ -758,7 +759,8 @@ CAT(ENUM_PREFIX_, assert_failure)(char *file, int32 line, char *func,
                                   AssertCompareValue actual,
                                   enum ENUM_NAME expected) {
     ullong value = actual.kind == ASSERT_COMPARE_VALUE_UNSIGNED
-                   ? actual.unsigned_integer : (ullong)actual.integer;
+                   ? actual.unsigned_integer
+                   : (ullong)actual.integer;
     char *actual_name = "Invalid enum value";
     char *expected_name = CAT(ENUM_PREFIX_, str)(expected);
     char *op = mode == ASSERT_COMPARE_MODE_EQUAL ? "==" : "!=";

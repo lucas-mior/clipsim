@@ -448,7 +448,7 @@ copy_special_str_printf(char *result, bool sign, uint64 mantissa) {
 }
 
 int
-d2fixed_buffered_n(double d, uint32 precision, char *result) {
+d2fixed_buffered_n(f64 d, uint32 precision, char *result) {
     uint64 bits;
     bool ieee_sign;
     uint64 ieee_mantissa;
@@ -697,7 +697,7 @@ d2fixed_buffered_n(double d, uint32 precision, char *result) {
 }
 
 void
-d2fixed_buffered(double d, uint32 precision, char *result) {
+d2fixed_buffered(f64 d, uint32 precision, char *result) {
     int len;
 
     len = d2fixed_buffered_n(d, precision, result);
@@ -706,7 +706,7 @@ d2fixed_buffered(double d, uint32 precision, char *result) {
 }
 
 char *
-d2fixed(double d, uint32 precision) {
+d2fixed(f64 d, uint32 precision) {
     char *buffer;
     int index;
 
@@ -717,7 +717,7 @@ d2fixed(double d, uint32 precision) {
 }
 
 int
-d2exp_buffered_n(double d, uint32 precision, char *result) {
+d2exp_buffered_n(f64 d, uint32 precision, char *result) {
     uint64 bits;
     bool ieee_sign;
     uint64 ieee_mantissa;
@@ -1016,7 +1016,7 @@ d2exp_buffered_n(double d, uint32 precision, char *result) {
 }
 
 void
-d2exp_buffered(double d, uint32 precision, char *result) {
+d2exp_buffered(f64 d, uint32 precision, char *result) {
     int len;
 
     len = d2exp_buffered_n(d, precision, result);
@@ -1025,7 +1025,7 @@ d2exp_buffered(double d, uint32 precision, char *result) {
 }
 
 char *
-d2exp(double d, uint32 precision) {
+d2exp(f64 d, uint32 precision) {
     char *buffer;
     int index;
 

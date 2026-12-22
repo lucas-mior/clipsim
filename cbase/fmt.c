@@ -252,6 +252,7 @@ fmt_parse_spec(char *cursor, char **next, FormatSpec *spec) {
         if ((status = fmt_reject_star_positional(cursor)) < 0) {
             return status;
         }
+
         spec->width_kind = FMT_WIDTH_ARG;
     } else if (is_digit(*cursor)) {
         int32 width;
@@ -260,6 +261,7 @@ fmt_parse_spec(char *cursor, char **next, FormatSpec *spec) {
         if ((status = fmt_parse_uint(&cursor, &width)) < 0) {
             return status;
         }
+
         spec->width = width;
     }
 
@@ -270,6 +272,7 @@ fmt_parse_spec(char *cursor, char **next, FormatSpec *spec) {
             if ((status = fmt_reject_star_positional(cursor)) < 0) {
                 return status;
             }
+
             spec->precision_kind = FMT_PRECISION_ARG;
         } else {
             spec->precision_kind = FMT_PRECISION_LITERAL;
@@ -287,6 +290,7 @@ fmt_parse_spec(char *cursor, char **next, FormatSpec *spec) {
                 if ((status = fmt_parse_uint(&cursor, &precision)) < 0) {
                     return status;
                 }
+
                 spec->precision = precision;
             }
         }
@@ -493,6 +497,7 @@ fmt_sink_write(FormatSink *sink, char *data, int64 len) {
         if (sink->status < 0) {
             return;
         }
+
         if (DEBUGGING) {
             ASSERT(sink->buffer != NULL);
             ASSERT_LT_VAR(sink->written + len, sink->capacity);
@@ -560,6 +565,7 @@ fmt_sink_write_repeat(FormatSink *sink, char byte, int64 len) {
         if (sink->status < 0) {
             return;
         }
+
         if (DEBUGGING) {
             ASSERT(sink->buffer != NULL);
             ASSERT_LT_VAR(sink->written + len, sink->capacity);
@@ -614,6 +620,7 @@ fmt_load_dynamic_width(FormatSpec *spec, FormatArgs *args) {
             if (width == INT32_MIN) {
                 return -EOVERFLOW;
             }
+
             spec->flags |= FMT_FLAG_LEFT;
             spec->width = -width;
         } else {
@@ -988,6 +995,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = (int8)count;
         }
@@ -999,6 +1007,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = (int16)count;
         }
@@ -1010,6 +1019,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = count;
         }
@@ -1021,6 +1031,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = (int8)count;
         }
@@ -1032,6 +1043,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = (int16)count;
         }
@@ -1043,6 +1055,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = (int32)count;
         }
@@ -1054,6 +1067,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = count;
         }
@@ -1067,6 +1081,7 @@ fmt_store_count(FormatSpec *spec, FormatArgs *args, int64 count,
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         if (write_count) {
             *pointer = (int32)count;
         }
@@ -1231,6 +1246,7 @@ fmt_big_uint_ensure_word(FormatBigUInt *value, int32 index) {
     if (index >= FMT_BIG_UINT_MAX_WORDS) {
         return -EOVERFLOW;
     }
+
     while (value->len <= index) {
         value->words[value->len] = 0;
         value->len += 1;
@@ -1260,6 +1276,7 @@ fmt_big_uint_add_one(FormatBigUInt *value) {
         if ((status = fmt_big_uint_ensure_word(value, value->len)) < 0) {
             return status;
         }
+
         value->words[value->len - 1] = (uint32)carry;
     }
     return 0;
@@ -1508,6 +1525,7 @@ fmt_big_uint_mul_small(FormatBigUInt *value, uint32 factor) {
         if ((status = fmt_big_uint_ensure_word(value, value->len)) < 0) {
             return status;
         }
+
         value->words[value->len - 1] = (uint32)carry;
     }
     return 0;
@@ -1546,6 +1564,7 @@ fmt_big_uint_to_decimal(FormatBigUInt *value, char *buffer, int32 capacity) {
         if (capacity < 2) {
             return -EOVERFLOW;
         }
+
         buffer[0] = '0';
         buffer[1] = '\0';
         return 1;
@@ -1562,6 +1581,7 @@ fmt_big_uint_to_decimal(FormatBigUInt *value, char *buffer, int32 capacity) {
                 if (write_index == 0) {
                     return -EOVERFLOW;
                 }
+
                 write_index -= 1;
                 buffer[write_index] = (char)('0' + group%10);
                 group /= 10;
@@ -1571,6 +1591,7 @@ fmt_big_uint_to_decimal(FormatBigUInt *value, char *buffer, int32 capacity) {
                 if (write_index == 0) {
                     return -EOVERFLOW;
                 }
+
                 write_index -= 1;
                 buffer[write_index] = (char)('0' + group%10);
                 group /= 10;
@@ -1631,6 +1652,7 @@ fmt_binary_float_to_exact_integer(FormatBinaryFloat *parts,
     if (fmt_big_uint_has_low_bits(integer, shift)) {
         return -ERANGE;
     }
+
     fmt_big_uint_shift_right(integer, shift);
     return 0;
 }
@@ -1829,6 +1851,7 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
                 < 0) {
             return status;
         }
+
         parts->binary_exponent = (int32)exponent_bits
             - FMT_LDOUBLE_BINARY128_EXPONENT_BIAS
             - FMT_LDOUBLE_BINARY128_FRACTION_BITS;
@@ -1851,6 +1874,7 @@ fmt_decompose_ldouble(ldouble value, FormatBinaryFloat *parts) {
     if (!isfinite(value)) {
         return -EINVAL;
     }
+
     fmt_binary_float_zero_significand(parts);
     parts->binary_exponent = 0;
     parts->precision_bits = 0;
@@ -1912,6 +1936,7 @@ fmt_load_float_width_precision(FormatSpec *spec, FormatArgs *args) {
     if ((status = fmt_load_dynamic_width_precision(spec, args)) < 0) {
         return status;
     }
+
     if (!fmt_has_precision(spec)) {
         if (fmt_float_is_hex(spec->conversion)) {
             spec->precision = -1;
@@ -2015,6 +2040,7 @@ fmt_hex_digit_value(char digit) {
     if (digit >= 'a' && digit <= 'f') {
         return digit - 'a' + 10;
     }
+
     ASSERT_BETWEEN(digit, 'A', 'F');
     return digit - 'A' + 10;
 }
@@ -2101,6 +2127,7 @@ fmt_float_hex_round(char *first_digit, char *digits, int32 precision,
             digits[i] = fmt_hex_digit_char(digit + 1, upper);
             return;
         }
+
         digits[i] = '0';
     }
 
@@ -2131,6 +2158,7 @@ fmt_buffer_put(char *buffer, int32 capacity, int32 len, char byte) {
     if (len >= capacity) {
         return -EOVERFLOW;
     }
+
     buffer[len] = byte;
     return len + 1;
 }
@@ -2147,6 +2175,7 @@ fmt_buffer_write(char *buffer, int32 capacity, int32 len,
     if (source_len > capacity - len) {
         return -EOVERFLOW;
     }
+
     memcpy64(buffer + len, source, source_len);
     return len + source_len;
 }
@@ -2232,6 +2261,7 @@ fmt_float_decimal_append_exponent(char *buffer, int32 capacity,
         if ((status = fmt_buffer_put(buffer, capacity, len, '0')) < 0) {
             return status;
         }
+
         len = status;
     }
 
@@ -2341,6 +2371,7 @@ fmt_ldouble_format_fixed_digits(char *buffer, int32 capacity,
         if (len > capacity) {
             return -EOVERFLOW;
         }
+
         memmove64(buffer + integer_len + 1, buffer + integer_len,
                   digit_len - integer_len);
         buffer[integer_len] = '.';
@@ -2421,12 +2452,14 @@ fmt_decimal_round_digits(char *digits, int32 *len, int32 keep, bool round_up) {
             digits[i] += 1;
             return 0;
         }
+
         digits[i] = '0';
     }
 
     if (keep >= INT32_MAX) {
         return -EOVERFLOW;
     }
+
     memmove64(digits + 1, digits, keep);
     digits[0] = '1';
     *len = keep + 1;
@@ -2452,6 +2485,7 @@ fmt_ldouble_exp_exponent_small(FormatBinaryFloat *parts,
     if (estimate_float < INT32_MIN || estimate_float > INT32_MAX) {
         return -EOVERFLOW;
     }
+
     estimate = (int32)estimate_float;
     for (int32 i = 0; i < 16; i += 1) {
         if (estimate >= 0) {
@@ -2462,6 +2496,7 @@ fmt_ldouble_exp_exponent_small(FormatBinaryFloat *parts,
                                                       &remainder)) < 0) {
             return status;
         }
+
         if (integer->len == 0) {
             estimate -= 1;
             continue;
@@ -2503,6 +2538,7 @@ fmt_ldouble_exp_exponent(FormatBinaryFloat *parts,
                                                   integer, &remainder)) < 0) {
         return status;
     }
+
     digit_len = fmt_big_uint_decimal_digit_count(integer);
     *exponent = digit_len - 1;
     return 0;
@@ -2541,6 +2577,7 @@ fmt_ldouble_exp_digits(FormatBinaryFloat *parts, ldouble value,
                                                       &remainder)) < 0) {
             return status;
         }
+
         integer_digit_len = fmt_big_uint_to_decimal(integer, digits, capacity);
         if (integer_digit_len < 0) {
             return integer_digit_len;
@@ -2575,6 +2612,7 @@ fmt_ldouble_exp_digits(FormatBinaryFloat *parts, ldouble value,
                                                    round_up)) < 0) {
                 return status;
             }
+
             if (integer_digit_len > significant_len) {
                 *decimal_exponent += 1;
                 integer_digit_len = significant_len;
@@ -2592,6 +2630,7 @@ fmt_ldouble_exp_digits(FormatBinaryFloat *parts, ldouble value,
                                                    round_up)) < 0) {
                 return status;
             }
+
             if (integer_digit_len > significant_len) {
                 *decimal_exponent += 1;
                 integer_digit_len = significant_len;
@@ -2620,6 +2659,7 @@ fmt_ldouble_exp_digits(FormatBinaryFloat *parts, ldouble value,
     if (integer_digit_len < 0) {
         return integer_digit_len;
     }
+
     while (integer_digit_len < significant_len) {
         memmove64(digits + 1, digits, integer_digit_len);
         digits[0] = '0';
@@ -2650,6 +2690,7 @@ fmt_ldouble_format_exp_digits(char *buffer, int32 capacity,
         if (len > capacity) {
             return -EOVERFLOW;
         }
+
         if (digit_len > 1) {
             memmove64(buffer + 2, buffer + 1, digit_len - 1);
         }
@@ -2753,10 +2794,12 @@ fmt_ldouble_parse_decimal_exponent(char *body, int32 body_len,
         if (!is_digit(body[index])) {
             return -EINVAL;
         }
+
         digit = fmt_digit_value(body[index]);
         if (value > (INT32_MAX - digit)/10) {
             return -EOVERFLOW;
         }
+
         value = value*10 + digit;
         index += 1;
     }
@@ -2965,6 +3008,7 @@ fmt_ldouble_hex_round(char *first_digit, char *digits,
             digits[i] = fmt_hex_digit_char(digit + 1, upper);
             return;
         }
+
         digits[i] = '0';
     }
 
@@ -3017,12 +3061,14 @@ fmt_ldouble_write_hex_body(FormatSpec *spec, char *buffer,
     if ((status = fmt_buffer_put(buffer, capacity, len, first_digit)) < 0) {
         return status;
     }
+
     len = status;
 
     if ((output_digit_len > 0) || (spec->flags & FMT_FLAG_ALTERNATE)) {
         if ((status = fmt_buffer_put(buffer, capacity, len, '.')) < 0) {
             return status;
         }
+
         len = status;
     }
 
@@ -3037,6 +3083,7 @@ fmt_ldouble_write_hex_body(FormatSpec *spec, char *buffer,
         if ((status = fmt_buffer_put(buffer, capacity, len, digit)) < 0) {
             return status;
         }
+
         len = status;
     }
 
@@ -3070,6 +3117,7 @@ fmt_ldouble_generate_hex_body(FormatSpec *spec, ldouble value,
     if (available_digits > SIZEOF(digits)) {
         return -EOVERFLOW;
     }
+
     memset64(digits, '0', SIZEOF(digits));
 
     if (parts.zero) {
@@ -3292,12 +3340,14 @@ fmt_float_generate_hex_body(FormatSpec *spec, double value,
     if ((status = fmt_buffer_put(buffer, capacity, len, first_digit)) < 0) {
         return status;
     }
+
     len = status;
 
     if ((digit_len > 0) || (spec->flags & FMT_FLAG_ALTERNATE)) {
         if ((status = fmt_buffer_put(buffer, capacity, len, '.')) < 0) {
             return status;
         }
+
         len = status;
     }
 
@@ -3312,6 +3362,7 @@ fmt_float_generate_hex_body(FormatSpec *spec, double value,
         if ((status = fmt_buffer_put(buffer, capacity, len, digit)) < 0) {
             return status;
         }
+
         len = status;
     }
 
@@ -3363,10 +3414,12 @@ fmt_float_parse_exponent(char *body, int32 body_len, int32 *exponent) {
         if (!is_digit(body[index])) {
             return -EINVAL;
         }
+
         digit = fmt_digit_value(body[index]);
         if (value > (INT32_MAX - digit)/10) {
             return -EOVERFLOW;
         }
+
         value = value*10 + digit;
         index += 1;
     }
@@ -3529,6 +3582,7 @@ fmt_estimate_add(int64 *total, int64 len) {
     if (len > (INT32_MAX - *total)) {
         return -EOVERFLOW;
     }
+
     *total += len;
     if (*total > INT32_MAX) {
         return -EOVERFLOW;
@@ -3647,6 +3701,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         if ((status = fmt_load_dynamic_width(spec, fmt_args)) < 0) {
             return status;
         }
+
         (void)va_arg(fmt_args->args, int32);
         *estimate = fmt_estimate_apply_width(spec, 1);
         return 0;
@@ -3659,6 +3714,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         if ((status = fmt_load_dynamic_width(spec, fmt_args)) < 0) {
             return status;
         }
+
         exact_span = false;
         if (spec->precision_kind == FMT_PRECISION_ARG) {
             int32 precision = va_arg(fmt_args->args, int32);
@@ -3666,6 +3722,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
             if (precision < 0) {
                 return -EINVAL;
             }
+
             exact_span = true;
             spec->precision = precision;
             spec->precision_kind = FMT_PRECISION_LITERAL;
@@ -3692,6 +3749,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         if ((status = fmt_load_dynamic_width(spec, fmt_args)) < 0) {
             return status;
         }
+
         (void)va_arg(fmt_args->args, void *);
         *estimate = 2 + 2*SIZEOF(uintptr);
         *estimate = fmt_estimate_apply_width(spec, *estimate);
@@ -3718,6 +3776,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         if (pointer == NULL) {
             return -EINVAL;
         }
+
         *estimate = 0;
         return 0;
     }
@@ -3730,6 +3789,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         if ((status = fmt_load_float_width_precision(spec, fmt_args)) < 0) {
             return status;
         }
+
         if (fmt_float_is_general(spec->conversion) && spec->precision == 0) {
             spec->precision = 1;
         }
@@ -3794,6 +3854,7 @@ fmt_vsnprintf_estimate_plan(FmtPlan *plan, char *format, va_list args) {
     if (plan == NULL) {
         return -EINVAL;
     }
+
     plan->valid = false;
     if (format == NULL) {
         return -EINVAL;
@@ -3895,6 +3956,7 @@ fmt_vsnprintf_estimate(char *format, va_list args) {
     if (format == NULL) {
         return -EINVAL;
     }
+
     ASSERT_LT(strlen32(format), FMT_MAX_FORMAT_LEN);
 
     va_copy(fmt_args.args, args);
@@ -4068,6 +4130,7 @@ fmt_execute_spec(FormatSink *sink, FormatSpec *spec, FormatArgs *fmt_args) {
         }
         return fmt_store_count(spec, fmt_args, sink->total, sink->write_count);
     }
+
     if (fmt_is_float_conversion(spec->conversion)) {
         if (!fmt_float_is_fixed(spec->conversion)
             && !fmt_float_is_exp(spec->conversion)
@@ -4079,6 +4142,7 @@ fmt_execute_spec(FormatSink *sink, FormatSpec *spec, FormatArgs *fmt_args) {
         if ((status = fmt_load_float_width_precision(spec, fmt_args)) < 0) {
             return status;
         }
+
         if (fmt_float_is_general(spec->conversion) && spec->precision == 0) {
             spec->precision = 1;
         }
@@ -4145,6 +4209,7 @@ fmt_vsnprintf_sink(FormatSink *sink, char *format, va_list args) {
     if (format == NULL) {
         return -EINVAL;
     }
+
     ASSERT_LT(strlen32(format), FMT_MAX_FORMAT_LEN);
 
     va_copy(fmt_args.args, args);
@@ -4265,6 +4330,7 @@ fmt_vsprintf(char *buffer, int64 capacity, char *format, va_list args) {
         if ((status = fmt_sink_init(&check_sink, NULL, 0)) < 0) {
             return status;
         }
+
         check_sink.write_count = false;
         va_copy(check_args, args);
         len = fmt_vsnprintf_sink(&check_sink, format, check_args);
@@ -4280,6 +4346,7 @@ fmt_vsprintf(char *buffer, int64 capacity, char *format, va_list args) {
     if ((status = fmt_sink_init(&sink, buffer, capacity)) < 0) {
         return status;
     }
+
     sink.unchecked = true;
     return fmt_vsnprintf_sink(&sink, format, args);
 }
@@ -4308,6 +4375,7 @@ fmt_vsnprintf_planned(FmtPlan *plan,
         if ((status = fmt_sink_init(&check_sink, NULL, 0)) < 0) {
             return status;
         }
+
         check_sink.write_count = false;
         va_copy(check_args, args);
         len = fmt_vsnprintf_plan_sink(&check_sink, plan, check_args);
@@ -4323,6 +4391,7 @@ fmt_vsnprintf_planned(FmtPlan *plan,
     if ((status = fmt_sink_init(&sink, buffer, capacity)) < 0) {
         return status;
     }
+
     sink.unchecked = true;
     return fmt_vsnprintf_plan_sink(&sink, plan, args);
 }
@@ -5597,6 +5666,7 @@ fmt_test_ldouble_supported(void) {
     if (status == -ENOSYS) {
         return false;
     }
+
     ASSERT_EQ(status, 0);
     return true;
 }

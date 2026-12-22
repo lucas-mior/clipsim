@@ -38,6 +38,9 @@ typedef unsigned long long ullong;
 
 typedef signed char schar;
 typedef long long   llong;
+
+typedef double f64;
+typedef float f32;
 typedef long double ldouble;
 
 typedef schar  int8;

@@ -615,8 +615,10 @@ _Generic((VAR2),                                                               \
     ((enum AssertCompareValueKind)(KIND) == ASSERT_COMPARE_VALUE_##NAME)
 
 #define ASSERT_COMPARE_NORMAL_KIND(KIND)                                       \
-    (ASSERT_COMPARE_KIND_IS(KIND, UNSIGNED) ? ASSERT_COMPARE_VALUE_INTEGER     \
-     : ASSERT_COMPARE_KIND_IS(KIND, FLOAT) ? ASSERT_COMPARE_VALUE_DOUBLE       \
+    (ASSERT_COMPARE_KIND_IS(KIND, UNSIGNED)                                    \
+     ? ASSERT_COMPARE_VALUE_INTEGER                                            \
+     : ASSERT_COMPARE_KIND_IS(KIND, FLOAT)                                     \
+     ? ASSERT_COMPARE_VALUE_DOUBLE                                             \
      : (enum AssertCompareValueKind)(KIND))
 
 #define ASSERT_COMPARE_NORMALIZE(VALUE, VAR, RAW_KIND, KIND) do {              \
@@ -647,11 +649,13 @@ _Generic((VAR2),                                                               \
 
 #define ASSERT_COMPARE_AS_DOUBLE(VALUE, KIND)                                  \
     (ASSERT_COMPARE_KIND_IS(KIND, INTEGER)                                     \
-     ? (double)(VALUE).integer : (VALUE).adouble)
+     ? (double)(VALUE).integer                                                 \
+     : (VALUE).adouble)
 
 #define ASSERT_COMPARE_AS_POINTER(VALUE, KIND)                                 \
     (ASSERT_COMPARE_KIND_IS(KIND, STRING)                                      \
-     ? (void *)(VALUE).string : (VALUE).pointer)
+     ? (void *)(VALUE).string                                                  \
+     : (VALUE).pointer)
 
 #define ASSERT_COMPARE_OP_LESS <
 #define ASSERT_COMPARE_OP_LESS_EQUAL <=
@@ -794,7 +798,8 @@ _Generic((VAR2),                                                               \
     ASSERT_COMPARE_MEMBER(ASSERT_ACTUAL, VAR) = (VAR);                        \
     ASSERT_ENUM_VALUE =                                                       \
         ASSERT_COMPARE_KIND_IS(ASSERT_ENUM_KIND, UNSIGNED)                    \
-        ? ASSERT_ACTUAL.unsigned_integer : (ullong)ASSERT_ACTUAL.integer;     \
+        ? ASSERT_ACTUAL.unsigned_integer                                      \
+        : (ullong)ASSERT_ACTUAL.integer;                                      \
     if (!(ASSERT_ENUM_VALUE ASSERT_COMPARE_OP_##MODE (ullong)(EXPECTED))) {   \
         if (DEBUGGING) {                                                      \
             CAT(EXPECTED, _assert_failure)(__FILE__, __LINE__, FUNC__,        \

@@ -89,6 +89,7 @@ memset64(void *buffer, int value, int64 size) {
     if (size == 0) {
         return;
     }
+
     if (DEBUGGING) {
         if (size < 0) {
             error("Error: Invalid size = %lld\n", size);
@@ -790,6 +791,7 @@ xmunmap(void *p, int64 size) {
         free(p);
         return;
     }
+
     if (!VirtualFree(p, 0, MEM_RELEASE)) {
         fprintf(stderr, "Error in VirtualFree(%p): %lu.\n", p, GetLastError());
     }

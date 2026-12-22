@@ -313,6 +313,7 @@ history_read(void) {
             util_close(&history);
             return;
         }
+
         history_size = history_stat.st_size;
         if (history_size <= 0) {
             error("history_size: %lld\n", history_size);
@@ -520,6 +521,7 @@ history_append(char *content, int32 length, bool incr_buffer) {
             }
             return;
         }
+
         break;
     default:
         if (incr_buffer) {
@@ -639,6 +641,7 @@ history_recover(int32 id) {
         error("Clipboard history empty. Start copying text.\n");
         return;
     }
+
     if (id < 0) {
         id = history_length + id;
     }

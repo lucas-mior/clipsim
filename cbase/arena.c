@@ -235,6 +235,7 @@ arena_push_index32(Arena *arena, uint32 size) {
         errno = EARENA_MORE_THAN_4GB;
         return UINT32_MAX;
     }
+
     before = arena->pos;
     arena->pos = (char *)arena->pos + size;
     arena->npushed += 1;

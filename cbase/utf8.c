@@ -80,6 +80,7 @@ utf8_decode_raw(char *c, uint32 *u, int32 clen) {
     if (clen <= 0) {
         return 0;
     }
+
     rune_decoded = (uint8)c[0];
     if (rune_decoded < 0x80) {
         *u = rune_decoded;
@@ -88,6 +89,7 @@ utf8_decode_raw(char *c, uint32 *u, int32 clen) {
     if (rune_decoded < 0xC0) {
         return 1;
     }
+
     if (rune_decoded < 0xE0) {
         len = 2;
         rune_decoded &= 0x1F;
@@ -106,10 +108,12 @@ utf8_decode_raw(char *c, uint32 *u, int32 clen) {
         if (i >= clen) {
             return 0;
         }
+
         byte = (uint8)c[i];
         if ((byte & 0xC0) != 0x80) {
             return i;
         }
+
         rune_decoded = (rune_decoded << 6) | (byte & 0x3F);
     }
     if (BETWEEN(rune_decoded, utf8_min[len], utf8_max[len])
@@ -157,6 +161,7 @@ utf8_valid(char *text, int32 text_len, int32 *bad_offset) {
             }
             return false;
         }
+
         i += step;
     }
 
@@ -207,6 +212,7 @@ utf8_encode(uint32 rune, char *buffer, int32 buffer_capacity) {
     if (result > buffer_capacity) {
         return 0;
     }
+
     if (result > 0) {
         for (int32 i = 0; i < result; i += 1) {
             buffer[i] = encoded[i];

@@ -24,7 +24,7 @@
 // -DRYU_OPTIMIZE_SIZE Use smaller lookup tables. Instead of storing every
 //     required power of 5, only store every 26th entry, and compute
 //     intermediate values with a multiplication. This reduces the lookup table
-//     size by about 10x (only one case, and only double) at the cost of some
+//     size by about 10x (only one case, and only f64) at the cost of some
 //     performance. Currently requires MSVC intrinsics.
 
 #if !defined(RYU_D2S_C)
@@ -559,7 +559,7 @@ d2s_small_int(uint64 ieee_mantissa, uint32 ieee_exponent,
 }
 
 int
-d2s_buffered_n(double f, char *result) {
+d2s_buffered_n(f64 f, char *result) {
     // Step 1: Decode the floating-point number, and unify normalized and
     // subnormal cases.
     uint64 bits;
@@ -621,7 +621,7 @@ d2s_buffered_n(double f, char *result) {
 }
 
 void
-d2s_buffered(double f, char *result) {
+d2s_buffered(f64 f, char *result) {
     int index;
 
     index = d2s_buffered_n(f, result);
@@ -632,7 +632,7 @@ d2s_buffered(double f, char *result) {
 }
 
 char *
-d2s(double f) {
+d2s(f64 f) {
     char *result;
 
     result = (char *)malloc(RYU_D2S_BUFFER_SIZE);

@@ -76,6 +76,7 @@ striqual2(char *a, int32 a_len, char *b, int32 b_len) {
     if (a_len != b_len) {
         return 0;
     }
+
     for (int32 i = 0; i < a_len; i += 1) {
         if (striqual_ascii_lower(a[i]) != striqual_ascii_lower(b[i])) {
             return 0;
@@ -96,6 +97,7 @@ strncmp32(char *left, char *right, int64 size) {
     if (size == 0) {
         return 0;
     }
+
     if (DEBUGGING) {
         if ((ullong)size >= (ullong)SIZE_MAX) {
             error("Error: Size (%lld) is bigger than SIZEMAX\n", size);
@@ -111,6 +113,7 @@ begins_with(char *string, int32 string_len, char *prefix, int32 prefix_len) {
     if (string_len < prefix_len) {
         return NULL;
     }
+
     if (!memcmp64(string, prefix, prefix_len)) {
         return string + prefix_len;
     } else {
@@ -123,6 +126,7 @@ ends_with(char *string, int32 string_len, char *suffix, int32 suffix_len) {
     if (string_len < suffix_len) {
         return NULL;
     }
+
     string += (string_len - suffix_len);
     if (!memcmp64(string, suffix, suffix_len)) {
         return string;
@@ -388,6 +392,7 @@ str_set(String *str, char *data, int32 data_len) {
         if (data_len > str->len) {
             return -EINVAL;
         }
+
         str->len = data_len;
         str->data[data_len] = '\0';
         return str->len;
@@ -407,6 +412,7 @@ str_reserve(String *str, int64 extra) {
     if (UNLIKELY(extra <= 0)) {
         return;
     }
+
     ASSERT(str != NULL);
 
     if (UNLIKELY(extra >= MAXOF(str->cap))) {
@@ -418,6 +424,7 @@ str_reserve(String *str, int64 extra) {
     if (needed <= str->cap) {
         return;
     }
+
     if (UNLIKELY(needed >= MAXOF(str->cap))) {
         error("String only supports strings shorter than 2GB.\n");
         fatal(EXIT_FAILURE);
@@ -488,6 +495,7 @@ str_append_byte(String *str, char byte) {
     if (byte == '\0') {
         return;
     }
+
     str_reserve(str, 1);
     str->data[str->len] = byte;
     str->len += 1;
@@ -501,6 +509,7 @@ str_append_byte_if_not(String *str, char byte) {
         && (str->data[str->len - 1] == byte)) {
         return;
     }
+
     str_append_byte(str, byte);
     return;
 }
@@ -684,6 +693,7 @@ string_array_copy(StringArray *dest, StringArray *source) {
             string_array_destroy(&replacement);
             return err;
         }
+
         for (int32 i = 0; i < source->len; i += 1) {
             if ((err = string_array_append_copy(&replacement,
                                                 &source->items[i])) < 0) {
@@ -712,6 +722,7 @@ string_array_move(StringArray *dest, StringArray *source) {
         *dest = (StringArray){0};
         return;
     }
+
     *dest = *source;
     *source = (StringArray){0};
     return;
@@ -754,6 +765,7 @@ string_array_reserve(StringArray *array, int32 extra) {
     if (needed <= array->cap) {
         return array->cap;
     }
+
     if (needed >= MAXOF(array->cap)) {
         error("StringArray only supports fewer than 2GB items.\n");
         fatal(EXIT_FAILURE);

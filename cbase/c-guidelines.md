@@ -108,13 +108,13 @@ preconditions; assert those instead.
   ```c
   // bad
   static void
-  function(double *array, int32 i) {
+  function(f64 *array, int32 i) {
       return;
   }
 
   // good
   static void
-  function(double *array, int32 idx) {
+  function(f64 *array, int32 idx) {
       return;
   }
   ```
@@ -149,8 +149,8 @@ preconditions; assert those instead.
 - If a boolean variable is used in a very hot loop, `int32` may be preferable.
 - Do not confuse booleans with bits in bit flags. Use `#define ENUM_BITFLAGS 1` in
   `xenums.c` for related flags that occupy 1 bit each.
-- When casting to a smaller integer type, or when casting double to integer, or
-  double to float, and we are not sure if it fits, check first using the `MAXOF`
+- When casting to a smaller integer type, or when casting f64 to integer, or
+  f64 to float, and we are not sure if it fits, check first using the `MAXOF`
   and `MINOF` macros. `MINOF` is usually not needed because we know that the
   number is positive. Be conservative, disallowing values at the extreme because
   they can introduce edge case bugs (use <= instead of < and >= instead of >):
@@ -327,7 +327,7 @@ Avoid using `SIZEOF(TypePointedTo)`. Prefer to use `SIZEOF(*pointer)`.
   * Use traditional `malloc2`, `realloc2`, and `free2` when more appropriate.
   * Use the stack for small capped allocations.
 - Never use VLAs.
-- Some guidelines to avoid memory errors (use after free, double free, invalid
+- Some guidelines to avoid memory errors (use after free, f64 free, invalid
   free, leak):
   * Use the arena allocator from `cbase/arena.c` as much as possible. 
     Only use `malloc2`, `realloc2`, and `free2` if you
@@ -366,7 +366,7 @@ Avoid using `SIZEOF(TypePointedTo)`. Prefer to use `SIZEOF(*pointer)`.
   ```c
   typedef struct MyStruct {
       int64 number;
-      double value;
+      f64 value;
       struct {
           int32 x;
           int32 y;
@@ -642,10 +642,10 @@ For example, in the public header:
 
 ```c
 CY_PUBLIC int32 cy_fit_add_input_wlen(CyFitProblem *fit, char *name,
-                                     int32 name_len, double interval);
+                                     int32 name_len, f64 interval);
 
 static inline int32
-cy_fit_add_input(CyFitProblem *fit, char *name, double interval) {
+cy_fit_add_input(CyFitProblem *fit, char *name, f64 interval) {
     return cy_fit_add_input_wlen(fit, name, opt_strlen32(name), interval);
 }
 ```
@@ -890,7 +890,7 @@ smell.
        representations above.
 - `char **string` without length: sometimes, we have a trusted string which we
   want to parse and advance without worrying about length. This is very very
-  very rare. In this case, we pass the string as double pointer. As of now, only
+  very rare. In this case, we pass the string as f64 pointer. As of now, only
   allowed in `cbase/fmt.c` and `cbase/xenums.c`.
 - Never create other string representations: the 5 above are all ever needed.
 
@@ -1914,7 +1914,7 @@ static struct TestCase tests[] = {
     static uint32
     function(void *params) {
         uint32 mask = 0;
-        double other_var;
+        f64 other_var;
 
         for (int32 i = 0; i < N; i += 1) {
             mask |= some_function(params, i);
@@ -1926,7 +1926,7 @@ static struct TestCase tests[] = {
     //          while also keeping conciseness)
     static uint32
     function(void *params) {
-        double other_var;
+        f64 other_var;
         uint32 mask = 0;
 
         for (int32 i = 0; i < N; i += 1) {
@@ -2167,19 +2167,19 @@ still do not know, use common sense.
 2. Align according to precedence:
 ```c
 // bad
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
    + (some_other_variable*(xyz + 4.0)) / SQUARE(varibale);
 
 // bad
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
                + (some_other_variable*(xyz + 4.0)) / SQUARE(varibale);
 
 // good
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
            + (some_other_variable*(xyz + 4.0)) / SQUARE(varibale);
 
 // also good. Note how they nest according to precedence.
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
            + (some_other_variable*(xyz + 4.0))
              / SQUARE(varibale);
 ```
@@ -2232,4 +2232,36 @@ code. Some good, allowed abbreviations are:
                                            &integer)) < 0) {
         work();
     }
+```
+
+## Space after early returns
+After an early return if statement, if not followed by another one, add an empty
+line:
+```c
+// bad
+static void
+function(void *arg, int32 *value) {
+    if (arg == NULL) {
+        return;
+    }
+    if (value == NULL) {
+        return;
+    }
+    do_stuff(arg);
+    return;
+}
+
+// good
+static void
+function(void *arg, int32 *value) {
+    if (arg == NULL) {
+        return;
+    }
+    if (value == NULL) {
+        return;
+    }
+
+    do_stuff(arg);
+    return;
+}
 ```

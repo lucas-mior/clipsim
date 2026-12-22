@@ -51,7 +51,7 @@ umul128(uint64 a, uint64 b, uint64 *product_hi) {
 static inline uint64
 shift_right128(uint64 lo, uint64 hi, uint32 dist) {
     // For the __shiftright128 intrinsic, the shift value is always modulo 64.
-    // In the current implementation of the double-precision version of Ryu,
+    // In the current implementation of the f64-precision version of Ryu,
     // the shift value is always < 64. In the case RYU_OPTIMIZE_SIZE == 0, the
     // shift value is in the range [49, 58]. Otherwise in the range [2, 59].
     //

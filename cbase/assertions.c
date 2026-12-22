@@ -135,6 +135,7 @@ assert_compare_strings(enum AssertCompareMode mode, char *var1, char *var2) {
     if (mode == ASSERT_COMPARE_MODE_NOT_EQUAL) {
         return !strequal(var1, var2);
     }
+
     comparison = strcmp(var1, var2);
     switch (mode) {
     case ASSERT_COMPARE_MODE_LESS:
@@ -220,6 +221,7 @@ assert_file_contains(char *file, int32 line, char *func,
         }
         return false;
     }
+
     free2(buffer, buffer_len + 1);
     return true;
 }
@@ -342,6 +344,7 @@ assert_not_equal_3(char *file, int32 line, char *func,
         if (var1 != var2) {
             return true;
         }
+
         if (DEBUGGING) {
             assert_error(file, line, func,
                          "%s = NULL != NULL = %s\n", name1, name2);
@@ -376,6 +379,7 @@ assert_not_equal_4(char *file, int32 line, char *func,
         if (var1_len != var2_len) {
             return true;
         }
+
         if (DEBUGGING) {
             assert_error(file, line, func,
                          "%s = NULL != NULL = %s\n", name1, name2);
@@ -564,6 +568,7 @@ compare_sign_with_unsign(llong s, ullong u) {
     if (s < 0) {
         return -1;
     }
+
     saux = (ullong)s;
     if (saux < u) {
         return -1;
@@ -793,6 +798,7 @@ assert_double_special_close(double var1, double var2,
         if (var1 == var2) {
             return true;
         }
+
         if (diff_out) {
             *diff_out = assert_double_abs(var1 - var2);
         }
@@ -816,6 +822,7 @@ assert_double_special_close(double var1, double var2,
             *handled_out = false;
             return false;
         }
+
         if (diff_out) {
             *diff_out = assert_double_abs(var1 - var2);
         }

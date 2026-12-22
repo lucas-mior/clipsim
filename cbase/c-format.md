@@ -304,18 +304,18 @@ than lower-precedence operations:
 ```c
 // bad: continuation is not aligned with the right-hand expression
 // and the next operator is not aligned with its precedence group.
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
    + (some_other_variable*(xyz + 4.0)) / SQUARE(variable);
 
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
                + (some_other_variable*(xyz + 4.0)) / SQUARE(variable);
 
 // good: + aligns with the first token after =
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
            + (some_other_variable*(xyz + 4.0)) / SQUARE(variable);
 
 // also good: / aligns with the parenthesized right-hand term
-double x = 2.0*a_long_variable
+f64 x = 2.0*a_long_variable
            + (some_other_variable*(xyz + 4.0))
              / SQUARE(variable);
 ```
@@ -351,10 +351,10 @@ assignments, macro definitions, array declarations, string literals, etc:
 1. Arithmetic expressions: break lines before one (or more) of the operators, if
    needed and align accordingly to the arithmetic precence:
    ```
-   double result = variable_x
+   f64 result = variable_x
                    *(variable_y + width)
                    *function_call(arguments);
-   double other = variable_x + variable_y
+   f64 other = variable_x + variable_y
                                *(width + var_much + more + stuff + many);
    ```
 2. Simple assignments: Break after the `=` sign
@@ -879,12 +879,12 @@ of the parameter, even if it adds more lines:
 ```c
 // bad
 static void function_with_multiple_arguments(MyStruct *handle, int32 x,
-                                             int32 y, double a, double b);
+                                             int32 y, f64 a, f64 b);
 
 // good
 static void function_with_multiple_arguments(MyStruct *handle,
                                              int32 x, int32 y,
-                                             double a, double b);
+                                             f64 a, f64 b);
 ```
 
 In calls/definitions/headers, keep a variable with its `_len`, an array with
@@ -1085,4 +1085,21 @@ MyStruct my_struct = {
     },
 };
 
+```
+
+## Ternary operator usage
+Align '?' and ':', unless it fits entirely in a single line.
+```c
+// bad
+int32 var = this_is_a_condition_very_long ? if_condition_is_true
+                 : if_condition_is_false;
+// good
+int32 var = this_is_a_condition_very_long ? if_condition_is_true
+                                          : if_condition_is_false;
+
+// bad (it fits in a single line, but its broken)
+int32 var = this_is_a_condition_fits ? if_is_true
+                                     : if_is_false;
+// good
+int32 var = this_is_a_condition_fits ? if_is_true : if_is_false;
 ```

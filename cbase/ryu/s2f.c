@@ -111,7 +111,7 @@ s2f_n(const char *buffer, int32 len, float *result) {
     uint32 ieee_m2;
     uint32 ieee;
 
-    if (len == 0) {
+    if (len <= 0) {
         return INPUT_TOO_SHORT;
     }
 

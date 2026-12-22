@@ -124,7 +124,7 @@ mul_pow5_inv_div_pow2(uint32 m, uint32 q, int32 j) {
     return mul_shift32(m, float_pow5_inv_split[q], j);
 #elif defined(RYU_OPTIMIZE_SIZE)
     // The inverse multipliers are defined as [2^x / 5^y] + 1; the upper
-    // 64 bits from the double lookup table are the correct bits for [2^x /
+    // 64 bits from the f64 lookup table are the correct bits for [2^x /
     // 5^y], so we have to add 1 here. Note that we rely on the fact that the
     // added 1 that's already stored in the table never overflows into the upper
     // 64 bits.

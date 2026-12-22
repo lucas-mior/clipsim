@@ -11,18 +11,36 @@ case "${CBASE_FORBIDDEN_PROFILE:-}" in
     ;;
 esac
 
+common_time_now_ns () {
+    _common_time_ts=$(date +%s%N)
+    case "$_common_time_ts" in
+    *[!0-9]*|'')
+        perl -MTime::HiRes=time -e \
+            'printf "%.0f\n", time() * 1000000000'
+        ;;
+    *)
+        printf '%s\n' "$_common_time_ts"
+        ;;
+    esac
+}
+
+common_time_print () {
+    _common_time_label=$1
+    _common_time_start=$2
+    _common_time_end=$3
+    _common_time_elapsed=$((_common_time_end - _common_time_start))
+    if [ "$_common_time_elapsed" -lt 0 ]; then
+        _common_time_elapsed=0
+    fi
+    printf '[timing] %s: %d.%03d ms\n' \
+        "$_common_time_label" \
+        "$((_common_time_elapsed / 1000000))" \
+        "$((_common_time_elapsed % 1000000 / 1000))" >&2
+}
+
 if [ -n "$common_profile_enabled" ]; then
     common_profile_now () {
-        common_profile_timestamp=$(date +%s%N)
-        case "$common_profile_timestamp" in
-        *[!0-9]*|'')
-            perl -MTime::HiRes=time -e \
-                'printf "%.0f\n", time() * 1000000000'
-            ;;
-        *)
-            printf '%s\n' "$common_profile_timestamp"
-            ;;
-        esac
+        common_time_now_ns
     }
 
     common_profile_report () {
@@ -165,10 +183,14 @@ if [ -n "$common_status_temporary_patterns" ] || [ -x cbase/csanecheck ]; then
     fi
 
     if [ -x cbase/csanecheck ]; then
+        _common_csanecheck_t0=$(common_time_now_ns)
         cbase/csanecheck \
             --no-column-limit "$common_no_column_limit" \
             >> "$common_libc_matches4" \
             || common_csanecheck_status=$?
+        _common_csanecheck_t1=$(common_time_now_ns)
+        common_time_print 'csanecheck' \
+            "$_common_csanecheck_t0" "$_common_csanecheck_t1"
     fi
 
     if [ -n "$common_profile_enabled" ]; then

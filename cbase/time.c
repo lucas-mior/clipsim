@@ -116,6 +116,7 @@ sleep_us(int64 microseconds) {
     if (microseconds <= 0) {
         return;
     }
+
     if (microseconds > (INT64_MAX / 1000)) {
         sleep_ns(INT64_MAX);
     } else {
@@ -129,6 +130,7 @@ sleep_ms(int64 milliseconds) {
     if (milliseconds <= 0) {
         return;
     }
+
     if (milliseconds > (INT64_MAX / 1000000)) {
         sleep_ns(INT64_MAX);
     } else {

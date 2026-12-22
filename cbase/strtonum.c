@@ -92,6 +92,7 @@ parse_integer(char *str, int32 str_len, llong *result) {
         if (value < (limit + digit)/base) {
             return -ERANGE;
         }
+
         value = value*base - digit;
         i += 1;
     }
@@ -309,6 +310,7 @@ util_is_integer(char *string) {
         if (!is_digit(c)) {
             return false;
         }
+
         string += 1;
     }
 

@@ -30,6 +30,7 @@ CAT(f, RW_FUNCTION, 64)(void *buffer, int64 size, int64 n, FILE *file) {
     if (n == 0) {
         return 0;
     }
+
     if (size >= (MAXOF(size)/n)) {
         error("Error: Overflow (%lld*%lld)\n", size, n);
         fatal(EXIT_FAILURE);
@@ -57,6 +58,7 @@ CAT(RW_FUNCTION, 64)(int fd, void *buffer, int64 size) {
     if (size == 0) {
         return 0;
     }
+
     if (size < 0) {
         error("Error: Invalid size = %lld\n", size);
         fatal(EXIT_FAILURE);

@@ -134,6 +134,7 @@ get_directory_entries(char *directory, DirEntry **directory_list) {
         windows_set_errno(error_code);
         return -1;
     }
+
     free2(wide_pattern, pattern_capacity*SIZEOF(*wide_pattern));
 
     length = 0;
@@ -181,6 +182,7 @@ get_directory_entries(char *directory, DirEntry **directory_list) {
                 windows_set_errno(error_code);
                 return -1;
             }
+
             length += 1;
         }
 
