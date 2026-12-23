@@ -303,10 +303,43 @@ Avoid using `SIZEOF(TypePointedTo)`. Prefer to use `SIZEOF(*pointer)`.
   * The wrappers above never fail: if out of memory, they exit the program. No
     need to check if they succeded or not.
   * `realloc2` does overflow check internally.
-  * `free2` already checks if the passed pointer is NULL. Never guard a call to
-    free2 solely with a NULL check.
+  * `free2` already checks internally if the passed pointer is NULL. Never guard
+    a call to free2 solely with a NULL check.
     + Note: the same applies to memcpy64/memset64/memmove64. If size (3rd
       argument) is zero, the function simply returns.
+    + Note: free2 is defined as:
+      ```c
+      #define free2(POINTER, SIZE_EXPR) free2_(POINTER, (int64)SIZE_EXPR)
+      ```
+      which means we don't need to cast the size expression to int64 at the call
+      site, unless for some weird reason the expression consists of 3 or more
+      terms which are int32 or other non-int64 integer. I can't imagine this
+      ever happening, because most free2 calls are like:
+      ```c
+      free2(pointer, count*SIZEOF(*pointer));
+      free2(pointer, nrows*ncols*SIZEOF(*pointer));
+      ```
+      and `SIZEOF` already returns a int64. So even in the second case, even if
+      nrows and ncols are int32, they can never overflow as int32 because the
+      (int64) cast at the macro expansion makes sure all the terms in the
+      multiplication get promoted to int64 before the multiplication happens.
+      In short:
+      ```c
+      // bad
+      free2(pointer, (int64)count*SIZEOF(*pointer));
+      // good
+      free2(pointer, count*SIZEOF(*pointer));
+
+      // bad
+      free2(pointer, (int64)nrows*ncols*SIZEOF(*pointer));
+      // good
+      free2(pointer, nrows*ncols*SIZEOF(*pointer));
+
+      // allowed if all 3 or more terms are int32. Never happened in my life.
+      free2(pointer, term*nrows*ncols);
+      ```
+      The checker reports `STYLE-FREE2-INT64-CAST`, or `STYLE-SIZEOF-INT64-CAST`
+      if a single name is cast right before `*SIZEOF`.
   * When freeing a null-terminated string whose length is not tracked, use
     `free2(pointer, opt_strlen32(pointer) + 1)`, not
     `free2(pointer, strlen32(pointer) + 1)`. `strlen32` requires a non-NULL
@@ -614,8 +647,8 @@ alone on its line. This includes a string and its `<string>_len`, a value and
 `strlen32(string)`. The same layout rule applies to other related names, such
 as `items`/`nitems`, `axis_x`/`axis_y`, `box_width`/`box_height`,
 `start`/`stop`, `start`/`end`, `num`/`den`, `numerator`/`denominator`,
-`rtol`/`atol`, `upper` and `lower`, etc. These words may be part of longer
-names, such as `num_scale` and `den_scale`.
+`rtol`/`atol`, `nrows`/`ncols`, `upper` and `lower`, etc. These words may be
+part of longer names, such as `num_scale` and `den_scale`.
 
 ### Public name/path APIs with optional explicit lengths
 
@@ -2219,6 +2252,7 @@ code. Some good, allowed abbreviations are:
 - configuration -> config
 - source -> src
 - destination -> dst
+- documentation -> docs
 
 ### Not abbreviate:
 - color -> color (not col)
