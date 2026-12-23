@@ -27,7 +27,7 @@
   #if defined(ENUM_NAME) || defined(ENUM_PREFIX_)                              \
       || defined(ENUM_FIELDS) || defined(ENUM_BITFLAGS)                        \
       || defined(EnumUnderlyingType) || defined(ENUM_CHAR_REPR)              \
-      || defined(ENUM_PARSE_STRICT)
+      || defined(ENUM_PARSE_STRICT) || defined(ENUM_ERROR_BASE)
     #error "include cbase.h before configuring xenums.c"
   #endif
 #include "cbase.h"
@@ -172,6 +172,25 @@ enum ENUM_NAME EnumUnderlyingType_SPEC {
 #endif
 };
 typedef enum ENUM_NAME ENUM_PREFIX_;
+
+// Define ENUM_ERROR_BASE to generate a negative error code constant named
+// <enumerator>_CODE for each enumerator, equal to -(ENUM_ERROR_BASE + value).
+#if defined(ENUM_ERROR_BASE)
+#if ENUM_BITFLAGS
+  #error "ENUM_ERROR_BASE does not support bit flag enums"
+#endif
+enum CAT(ENUM_NAME, _ErrorCodes) {
+    #define XX_1(e)        CAT(e, _CODE) = -(ENUM_ERROR_BASE + (int32)e),
+    #define XX_2(e, alias) CAT(e, _CODE) = -(ENUM_ERROR_BASE + (int32)e),
+    #define XX(...) SELECT_ON_NUM_ARGS(XX_, __VA_ARGS__)
+
+    ENUM_FIELDS
+
+    #undef XX
+    #undef XX_1
+    #undef XX_2
+};
+#endif
 
 #endif
 
@@ -813,6 +832,7 @@ XX_1(CAT(ENUM_PREFIX_, COUNT))
 #undef ENUM_BITFLAGS
 #undef ENUM_CHAR_REPR
 #undef ENUM_PARSE_STRICT
+#undef ENUM_ERROR_BASE
 #undef EnumUnderlyingType
 #undef EnumUnderlyingType_SPEC
 
@@ -824,6 +844,7 @@ XX_1(CAT(ENUM_PREFIX_, COUNT))
 #define ENUM_NAME TestNormal
 #define ENUM_PREFIX_ TEST_NORMAL_
 #define ENUM_BITFLAGS 0
+#define ENUM_ERROR_BASE 9000
 #define ENUM_FIELDS                                 \
     XX(TEST_NORMAL_APPLE)                           \
     XX(TEST_NORMAL_BANANA, "banana")                \
@@ -961,6 +982,9 @@ main(void) {
     ASSERT_EQ(TEST_NORMAL_BANANA, 2);
     ASSERT_EQ(TEST_NORMAL_CHERRY, 3);
     ASSERT_EQ(TEST_NORMAL_COUNT, 5);
+
+    ASSERT_EQ(TEST_NORMAL_APPLE_CODE, -9001);
+    ASSERT_EQ(TEST_NORMAL_PEANUT_BUTTER_CODE, -9004);
 
     s = TEST_NORMAL_str(TEST_NORMAL_APPLE);
     ASSERT_EQ(s, "TEST_NORMAL_APPLE");

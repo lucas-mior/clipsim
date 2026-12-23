@@ -72,6 +72,9 @@
 #define BBLUE(S)   "\x1b[1;34m" S RESET
 #define BCYAN(S)   "\x1b[1;35m" S RESET
 
+#define BOLD(S)    "\x1b[1m"        S RESET
+#define ORANGE(S)  "\x1b[38;5;208m" S RESET
+
 #define SECONDS_AS_NANOS(X) ((X)*1000ll*1000ll*1000ll)
 #define MILLIS_AS_NANOS(X)  ((X)*1000ll*1000ll)
 #define MICROS_AS_NANOS(X)  ((X)*1000ll)
