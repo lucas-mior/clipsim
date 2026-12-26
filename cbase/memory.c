@@ -927,7 +927,7 @@ int main(void) {
         flex = realloc_flex(flex, grow, shrink, SIZEOF(int64));
         flex->count = (int32)shrink;
         for (int32 i = 0; i < shrink; i += 1) {
-            ASSERT_EQ(flex->items[i] == i*10);
+            ASSERT_EQ(flex->items[i], i*10);
         }
         fmt_printf("realloc_flex (shrink) successful.\n");
 
