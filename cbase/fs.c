@@ -1588,6 +1588,7 @@ main(void) {
             char *base = bases[i];
             int32 path_len = strlen32(path);
             ASSERT_EQ(basename2(path, &path_len, NULL), base);
+
             free2(path, path_len0 + 1);
         }
         for (int64 i = 0; i < LENGTH(paths); i += 1) {
@@ -1596,6 +1597,7 @@ main(void) {
             int len0 = len;
             normalize(copy, &len);
             ASSERT_EQ(copy, normalized[i]);
+
             free2(copy, len0 + 1);
         }
 
@@ -1666,6 +1668,7 @@ main(void) {
         ASSERT_GE((contents_len = read_entire_file(path, &contents)), 0);
         ASSERT_EQ(contents_len, 6);
         ASSERT_EQ(contents, "abcdef");
+
         free2(contents, contents_len + 1);
     }
 

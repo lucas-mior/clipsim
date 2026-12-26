@@ -6501,6 +6501,7 @@ main(void) {
         STR_APPEND(&builder, " y=");
         str_float64_fixed(&builder, 1.25, 2);
         ASSERT_EQ(builder.data, "x=1E-1 y=1.25");
+
         str_free(&builder);
     }
 

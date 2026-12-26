@@ -907,6 +907,7 @@ main(void) {
         str_append(&builder, builder.data + 1, builder.len - 1);
         ASSERT_GT_VAR(builder.cap, old_cap);
         ASSERT_EQ(builder.data, "0123456789abcde123456789abcde");
+
         str_free(&builder);
     }
 
@@ -920,6 +921,7 @@ main(void) {
         STR_APPEND(&builder, " ");
         str_itoa(&builder, 9223372036854775807LL);
         ASSERT_EQ(builder.data, "x0 -9223372036854775808 9223372036854775807");
+
         str_free(&builder);
     }
 
@@ -933,6 +935,7 @@ main(void) {
         STR_APPEND(&builder, " z=");
         str_float64_exp(&builder, 1234.0, 2);
         ASSERT_EQ(builder.data, "x=1E-1 y=1.25 z=1.23e+03");
+
         str_free(&builder);
     }
 
@@ -943,6 +946,7 @@ main(void) {
         str_float64_exp(&builder, -HUGE_VAL, 0);
         ASSERT_EQ(builder.data, "1234567-Infinity");
         ASSERT_GT_VAR(builder.cap, builder.len);
+
         str_free(&builder);
     }
 
@@ -952,6 +956,7 @@ main(void) {
         str_float64_fixed(&builder, -0.0, FMT_DOUBLE_MAX_DECIMAL_PRECISION);
         ASSERT_EQ(builder.len, FMT_DOUBLE_MAX_DECIMAL_PRECISION + 3);
         ASSERT_GT_VAR(builder.cap, builder.len);
+
         str_free(&builder);
     }
 
@@ -963,6 +968,7 @@ main(void) {
         ASSERT_EQ(builder.data, "x abc 7");
         ASSERT_EQ(builder.len, 7);
         ASSERT_EQ(count, builder.len);
+
         str_free(&builder);
     }
 
@@ -987,6 +993,7 @@ main(void) {
         STR_APPEND(&builder, "x");
         str_bytes_pretty(&builder, UINT32_MAX);
         ASSERT_EQ(builder.data, "x4.0000GB");
+
         str_free(&builder);
     }
 

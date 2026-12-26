@@ -956,6 +956,7 @@ int main(void) {
         for (int32 i = 0; i < iterations; i += 1) {
             ASSERT(((int64 *)ptrs[i])[0] == (int64)i);
             ASSERT(((int64 *)ptrs[i])[1] == (int64)(i*2));
+
             free2(ptrs[i], 2*SIZEOF(int64));
         }
         free2(ptrs, iterations*SIZEOF(void *));
@@ -1028,6 +1029,7 @@ int main(void) {
         int64 size = 16;
         uchar *p = malloc2(size);
         free2(p, size);
+
         ASSERT_TRAPS({
             free2(p, size); // Double free
         });
@@ -1116,6 +1118,7 @@ int main(void) {
         int64 size = 32;
         uchar *p = malloc2(size);
         free2(p, size);
+
         ASSERT_TRAPS({
             p[0] = 0xAA; // Use after free
             memory_check();

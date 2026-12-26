@@ -1548,6 +1548,7 @@ main(int argc, char **argv) {
 
     cmd_text = cmd_str(&cmd, &len);
     ASSERT_EQ(cmd_text, "echo --val=123 test");
+
     free2(cmd_text, len + 1);
     cmd_print(&cmd);
 
@@ -1616,6 +1617,7 @@ main(int argc, char **argv) {
 
     cmd_text = cmd_str(&cmd, &len);
     ASSERT_EQ(len, 279);
+
     free2(cmd_text, len + 1);
     }
 
@@ -1637,6 +1639,7 @@ main(int argc, char **argv) {
         cmd_text = cmd_str(&cmd, &len);
         ASSERT_EQ(len, SIZEOF(long_argument) - 1);
         ASSERT_EQ(cmd_text, long_argument_string);
+
         free2(cmd_text, len + 1);
     }
 
@@ -1699,6 +1702,7 @@ main(int argc, char **argv) {
         ASSERT(!cmd_run_capture_all(&cmd));
         ASSERT_EQ(cmd.result.stdout_output, "done");
         ASSERT_EQ(cmd.result.status, 0);
+
         free2(stdin_data, CMD_STDIN_TEST_LEN);
     }
 
@@ -1715,6 +1719,7 @@ main(int argc, char **argv) {
         ASSERT(!cmd_stdin_buffer_set(&cmd, stdin_data, CMD_EPIPE_TEST_LEN));
         ASSERT_EQ((cmd_run_capture_all(&cmd)), 0);
         ASSERT_EQ(cmd.result.status, 3);
+
         free2(stdin_data, CMD_EPIPE_TEST_LEN);
     }
 
@@ -1807,7 +1812,9 @@ main(int argc, char **argv) {
         char *flags_str = CMD_str(CMD_CAPTURE_STDOUT|CMD_CAPTURE_STDERR);
 
         ASSERT_EQ(flags_str, "CMD_CAPTURE_STDOUT|CMD_CAPTURE_STDERR");
+
         CMD_str_free(flags_str);
+
         ASSERT(CMD_parse(SL("CAPTURE_STDOUT|CAPTURE_STDERR"))
                == (CMD_CAPTURE_STDOUT |CMD_CAPTURE_STDERR));
     }
@@ -1841,7 +1848,9 @@ main(int argc, char **argv) {
 
     cmd_reset(&cmd);
     ASSERT_EQ(cmd.argc, 0);
+
     cmd_free(&cmd);
+
     ASSERT(cmd.argv == NULL);
     ASSERT(cmd.argv_lens == NULL);
     ASSERT(cmd.env == NULL);

@@ -923,30 +923,37 @@ main(void) {
 
     s = TEST_FLAGS_str(TEST_FLAGS_READ);
     ASSERT_EQ(s, "TEST_FLAGS_READ");
+
     TEST_FLAGS_str_free(s);
 
     s = TEST_FLAGS_alias(TEST_FLAGS_READ);
     ASSERT_EQ(s, "TEST_FLAGS_READ");
+
     TEST_FLAGS_alias_free(s);
 
     s = TEST_FLAGS_str(TEST_FLAGS_READ | TEST_FLAGS_EXEC);
     ASSERT_EQ(s, "TEST_FLAGS_READ|TEST_FLAGS_EXEC");
+
     TEST_FLAGS_str_free(s);
 
     s = TEST_FLAGS_alias(TEST_FLAGS_READ | TEST_FLAGS_EXEC);
     ASSERT_EQ(s, "TEST_FLAGS_READ|TEST_FLAGS_EXEC");
+
     TEST_FLAGS_alias_free(s);
 
     s = TEST_FLAGS_str(TEST_FLAGS_READ_WRITE);
     ASSERT_EQ(s, "TEST_FLAGS_READ_WRITE");
+
     TEST_FLAGS_str_free(s);
 
     s = TEST_FLAGS_str(TEST_FLAGS_READ | TEST_FLAGS_WRITE | TEST_FLAGS_EXEC);
     ASSERT_EQ(s, "TEST_FLAGS_READ|TEST_FLAGS_WRITE|TEST_FLAGS_EXEC");
+
     TEST_FLAGS_str_free(s);
 
     s = TEST_FLAGS_str(0);
     ASSERT_EQ(s, "NONE");
+
     TEST_FLAGS_str_free(s);
 
     ASSERT(TEST_FLAGS_parse(SL("TEST_FLAGS_READ")) == TEST_FLAGS_READ);
@@ -1097,14 +1104,17 @@ main(void) {
 
     s = TEST_CHAR_FLAGS_alias(TEST_CHAR_FLAGS_READ);
     ASSERT_EQ(s, "r");
+
     TEST_CHAR_FLAGS_alias_free(s);
 
     s = TEST_CHAR_FLAGS_alias(TEST_CHAR_FLAGS_READ | TEST_CHAR_FLAGS_EXEC);
     ASSERT_EQ(s, "rx");
+
     TEST_CHAR_FLAGS_alias_free(s);
 
     s = TEST_CHAR_FLAGS_alias(TEST_CHAR_FLAGS_NONE);
     ASSERT_EQ(s, "");
+
     TEST_CHAR_FLAGS_alias_free(s);
 
     ASSERT(TEST_CHAR_FLAGS_parse(SL("r")) == TEST_CHAR_FLAGS_READ);
