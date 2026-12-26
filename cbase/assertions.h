@@ -294,11 +294,12 @@ bool UNSUPPORTED_TYPE_FOR_GENERIC_ASSERT_COMPARE(void);
 } while (0)
 
 #define ASSERT_LIST(POINTER, COUNT) do {                                       \
-    if ((COUNT < 0) || (!POINTER && (COUNT > 0))) {                            \
+    int64 COUNT_ = COUNT;                                                      \
+    if ((COUNT_ < 0) || (!POINTER && (COUNT_ > 0))) {                          \
         if (DEBUGGING) {                                                       \
             assert_error(__FILE__, __LINE__, FUNC__,                           \
                          "Invalid list: pointer = %s, count = %s = %lld\n",    \
-                         #POINTER, #COUNT, (int64)COUNT);                      \
+                         #POINTER, #COUNT, COUNT_);                            \
             TRAP();                                                            \
         } else {                                                               \
             UNREACHABLE();                                                     \

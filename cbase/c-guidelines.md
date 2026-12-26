@@ -1694,8 +1694,8 @@ use_discrete_tree =
   - `ASSERT_NULL(pointer)`
   - `ASSERT_EQ(value1, value2)`
   - `ASSERT_NE(value1, value2)`
-  - `ASSERT_EQ_ENUM(value, ENUM_CONSTANT)` for ordinary XEnums
-  - `ASSERT_NE_ENUM(value, ENUM_CONSTANT)` for ordinary XEnums
+  - `ASSERT_EQ_ENUM(value, ENUM_CONSTANT)` for ordinary (non-bitflags) XEnums
+  - `ASSERT_NE_ENUM(value, ENUM_CONSTANT)` for ordinary (non-bitflags) XEnums
   - `ASSERT_EQ(string, string_len, other_string)`
   - `ASSERT_EQ(string, string_len, other_string, other_len)`
   - `ASSERT_LT(value, constant expression)`
@@ -1714,6 +1714,9 @@ use_discrete_tree =
     debugging. Don't use them for non-debugging assertions.
     + Assertions that must happen in non-debugging builds, must be explicit code
       with a clear error message, not an assertion macro.
+- Don't use `ASSERT(<value> == <other>)`, use `ASSERT_EQ` or `ASSERT_EQ_ENUM` or
+  `ASSERT_CLOSE`. Multiple equalities are allowed: `ASSERT(x == y && a == b)`.
+  Also allowed is `ASSERT(<value> == ENUM_NOT_CREATED_WITH_XENUMS)`.
 - Prefer the string forms of `ASSERT_EQ` rather than wrapping `STREQUAL`
   in `ASSERT`:
   ```c

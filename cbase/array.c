@@ -115,7 +115,7 @@ generic_array_reserve(void **array, int32 needed_count, int64 item_size) {
     if (item_size <= 0) {
         return false;
     }
-    if (needed_count == 0) {
+    if (needed_count <= 0) {
         return true;
     }
     if (*array == NULL) {

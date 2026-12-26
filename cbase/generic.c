@@ -579,7 +579,7 @@ main(void) {
                  "print a=" RED0 "%c" RESET "  %s\n", a, b);
         snprintf(expected, SIZEOF(expected),
                  "c=" RED0 "%d" RESET " \n", c);
-        ASSERT(print0(V(c), "\n") == strlen32(expected));
+        ASSERT_EQ(print0(V(c), "\n"), strlen32(expected));
         print0("PRINTING a=", V(a), "; b=", V(b), "\n");
     }
 }

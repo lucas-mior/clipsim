@@ -362,7 +362,7 @@ cmd_windows_cmd_line(Command *command, char *cmdline, int64 cmdline_len) {
             argument_len = command->argv_lens[i];
         }
 
-        needs_quotes = argument_len == 0;
+        needs_quotes = argument_len <= 0;
 
         for (int32 k = 0; k < argument_len; k += 1) {
             if ((argument[k] == ' ') || (argument[k] == '\t')) {

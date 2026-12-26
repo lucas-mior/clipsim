@@ -886,14 +886,14 @@ int main(void) {
         memory_check();
         arr = realloc2(arr, count, grow, SIZEOF(int64));
         for (int32 i = 0; i < count; i += 1) {
-            ASSERT(arr[i] == (int64)i);
+            ASSERT_EQ(arr[i], i);
         }
         fmt_printf("realloc2 (grow) preserved data.\n");
 
         memory_check();
         arr = realloc2(arr, grow, shrink, SIZEOF(int64));
         for (int32 i = 0; i < shrink; i += 1) {
-            ASSERT(arr[i] == (int64)i);
+            ASSERT_EQ(arr[i], i);
         }
         fmt_printf("realloc2 (shrink) successful.\n");
 
@@ -919,7 +919,7 @@ int main(void) {
         flex = realloc_flex(flex, count, grow, SIZEOF(int64));
         flex->count = (int32)grow;
         for (int32 i = 0; i < count; i += 1) {
-            ASSERT(flex->items[i] == (int64)(i*10));
+            ASSERT_EQ(flex->items[i], i*10);
         }
         fmt_printf("realloc_flex (grow) preserved data.\n");
 
@@ -927,7 +927,7 @@ int main(void) {
         flex = realloc_flex(flex, grow, shrink, SIZEOF(int64));
         flex->count = (int32)shrink;
         for (int32 i = 0; i < shrink; i += 1) {
-            ASSERT(flex->items[i] == (int64)(i*10));
+            ASSERT_EQ(flex->items[i] == i*10);
         }
         fmt_printf("realloc_flex (shrink) successful.\n");
 
@@ -948,14 +948,14 @@ int main(void) {
 
         for (int32 i = 0; i < iterations; i += 1) {
             ptrs[i] = realloc2(ptrs[i], 1, 2, SIZEOF(int64));
-            ASSERT(((int64 *)ptrs[i])[0] == (int64)i);
+            ASSERT_EQ(((int64 *)ptrs[i])[0], i);
             ((int64 *)ptrs[i])[1] = (int64)(i*2);
         }
         memory_check();
 
         for (int32 i = 0; i < iterations; i += 1) {
-            ASSERT(((int64 *)ptrs[i])[0] == (int64)i);
-            ASSERT(((int64 *)ptrs[i])[1] == (int64)(i*2));
+            ASSERT_EQ(((int64 *)ptrs[i])[0], i);
+            ASSERT_EQ(((int64 *)ptrs[i])[1], i*2);
 
             free2(ptrs[i], 2*SIZEOF(int64));
         }

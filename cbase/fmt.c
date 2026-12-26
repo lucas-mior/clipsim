@@ -1717,7 +1717,7 @@ fmt_decode_binary64_ldouble(ldouble value, FormatBinaryFloat *parts) {
     bool negative;
 
     ASSERT(parts != NULL);
-    ASSERT(SIZEOF(ldouble) == SIZEOF(double));
+    ASSERT_EQ(SIZEOF(ldouble), SIZEOF(double));
 
     memcpy64(&bits, &value, SIZEOF(bits));
     negative = (bits >> 63) != 0;
@@ -3835,7 +3835,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         return 0;
     }
 
-    ASSERT(spec->conversion == '%');
+    ASSERT_EQ(spec->conversion, '%');
     *estimate = 1;
     return 0;
 }
@@ -5073,7 +5073,7 @@ test_fmt_parser_valid_specs(void) {
 
     spec = fmt_test_parse_one("%%");
     ASSERT_EQ(spec.conversion, '%');
-    ASSERT(spec.flags == 0);
+    ASSERT_EQ(spec.flags, 0);
     ASSERT(spec.length == FMT_LENGTH_NONE);
 
     spec = fmt_test_parse_one("%08.3d");
@@ -5676,8 +5676,8 @@ test_fmt_ldouble_parts(ldouble value, bool negative,
     FormatBinaryFloat parts;
 
     ASSERT(!fmt_decompose_ldouble(value, &parts));
-    ASSERT(parts.negative == negative);
-    ASSERT(parts.zero == (bit_len == 0));
+    ASSERT_EQ(parts.negative, negative);
+    ASSERT(parts.zero == (bit_len <= 0));
     ASSERT_EQ(parts.precision_bits, LDBL_MANT_DIG);
     ASSERT_EQ(fmt_binary_float_significand_bit_len(&parts), bit_len);
     ASSERT_EQ(parts.binary_exponent, binary_exponent);

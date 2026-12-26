@@ -1280,11 +1280,10 @@ s2d_fast(const char *buffer, f64 *result) {
         cursor += 1;
     }
 
-    token_len = ryu_fast_nondecimal_token_len(buffer, cursor);
-    if (token_len != 0) {
-        if (token_len < 0) {
-            return token_len;
-        }
+    if ((token_len = ryu_fast_nondecimal_token_len(buffer, cursor)) < 0) {
+        return token_len;
+    }
+    if (token_len > 0) {
         return s2d_n(buffer, token_len, result);
     }
 
