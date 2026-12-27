@@ -771,7 +771,36 @@ CAT(ENUM_PREFIX_, functions_sink)(void) {
 #endif
 #endif
 
-#if !XENUMS_FUNCTIONS_ONLY && !ENUM_BITFLAGS
+#if !XENUMS_FUNCTIONS_ONLY
+#if ENUM_BITFLAGS
+static inline void
+CAT(ENUM_PREFIX_, flag_failure)(char *file, int32 line, char *func,
+                                char *expr, ullong value, char *flag) {
+    #define XX(e, ...) | (ullong)e
+    ullong known = 0 ENUM_FIELDS;
+    #undef XX
+    char *names = NULL;
+
+    if (!(value & ~known)) {
+        names = CAT(ENUM_PREFIX_, str)((enum ENUM_NAME)value);
+    }
+    assert_error(file, line, func,
+                 "%s = %s (%#llx), expected %s\n",
+                 expr, names ? names : "Invalid flag bits", value, flag);
+    if (names) {
+        CAT(ENUM_PREFIX_, str_free)(names);
+    }
+    return;
+}
+
+#define XX_1(e)                                                               \
+    static inline ullong UNUSED                                               \
+    CAT(e, _flag_failure)(char *file, int32 line, char *func,                 \
+                          char *expr, ullong value, char *flag) {             \
+        CAT(ENUM_PREFIX_, flag_failure)(file, line, func, expr, value, flag); \
+        return (ullong)e;                                                     \
+    }
+#else
 static inline void
 CAT(ENUM_PREFIX_, assert_failure)(char *file, int32 line, char *func,
                                   char *expr, enum AssertCompareMode mode,
@@ -811,11 +840,16 @@ CAT(ENUM_PREFIX_, assert_failure)(char *file, int32 line, char *func,
         return;                                                               \
     }
 
+#endif
 #define XX_2(e, alias) XX_1(e)
 #define XX(...) SELECT_ON_NUM_ARGS(XX_, __VA_ARGS__)
 
 ENUM_FIELDS
+#if ENUM_BITFLAGS
+XX_1(CAT(ENUM_PREFIX_, NONE))
+#else
 XX_1(CAT(ENUM_PREFIX_, COUNT))
+#endif
 
 #undef XX
 #undef XX_1
@@ -918,7 +952,10 @@ main(void) {
     ASSERT(TEST_FLAGS_READ == (1 << 0));
     ASSERT(TEST_FLAGS_WRITE == (1 << 1));
     ASSERT(TEST_FLAGS_EXEC == (1 << 2));
-    ASSERT(flags == TEST_FLAGS_READ);
+    ASSERT_FLAG(flags, TEST_FLAGS_READ);
+    ASSERT_FLAG(flags | TEST_FLAGS_WRITE, TEST_FLAGS_READ_WRITE);
+    ASSERT_FLAG(flags | TEST_FLAGS_EXEC, TEST_FLAGS_READ);
+    ASSERT_FLAG(flags | TEST_FLAGS_EXEC, TEST_FLAGS_READ | TEST_FLAGS_EXEC);
     ASSERT(normal == TEST_NORMAL_APPLE);
 
     s = TEST_FLAGS_str(TEST_FLAGS_READ);
@@ -1059,6 +1096,9 @@ main(void) {
     ASSERT_EQ_ENUM(TEST_NORMAL_COUNT, TEST_NORMAL_COUNT);
     ASSERT_NE_ENUM(TEST_NORMAL_parse(SL("unknown")), TEST_NORMAL_APPLE);
 #if OS_UNIX && DEBUGGING
+    ASSERT_TRAPS(ASSERT_FLAG(flags, TEST_FLAGS_READ_WRITE));
+    ASSERT_TRAPS(ASSERT_FLAG(flags, TEST_FLAGS_READ | TEST_FLAGS_EXEC));
+    ASSERT_TRAPS(ASSERT_FLAG(flags, TEST_FLAGS_EXEC | TEST_FLAGS_READ));
     ASSERT_TRAPS(ASSERT_EQ_ENUM(normal, TEST_NORMAL_BANANA));
     ASSERT_TRAPS(ASSERT_NE_ENUM(normal, TEST_NORMAL_APPLE));
 #endif

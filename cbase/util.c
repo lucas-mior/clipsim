@@ -293,13 +293,8 @@ int opterr = 1;
 int optopt = 0;
 
 int
-getopt_long(
-    int argc,
-    char **argv,
-    char *optstring,
-    struct option *longopts,
-    int *longindex
-) {
+getopt_long(int argc, char **argv,
+            char *optstring, struct option *longopts, int *longindex) {
     static char *short_position;
     char *arg;
     char *opt;

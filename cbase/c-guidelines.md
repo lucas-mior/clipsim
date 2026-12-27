@@ -226,6 +226,8 @@ preconditions; assert those instead.
   that its scope has a purpose. Declarations only inside nested control-flow
   bodies do not justify an extra outer block. `csanecheck` reports
   `AST-ARTIFICIAL-BLOCK` for redundant standalone blocks.
+  When a standalone block is the only statement in its enclosing block,
+  move its contents directly into the enclosing block.
   An artificial block must also occupy **at most 80%** of its enclosing
   function body: if nearly all of a function is inside one extra scope,
   declare those variables in the function body instead. The size is measured

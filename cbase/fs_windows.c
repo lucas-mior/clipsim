@@ -248,12 +248,8 @@ fs_windows_functions_sink(void) {
 #include "cbase.h"
 
 static bool
-contains(
-    char *buffer,
-    int64 length,
-    DirEntry *directory_entries,
-    int32 *number_files
-) {
+contains(char *buffer, int64 length,
+         DirEntry *directory_entries, int32 *number_files) {
     for (int32 i = 0; i < *number_files; i += 1) {
         char *from_scan = directory_entries[i].name;
 

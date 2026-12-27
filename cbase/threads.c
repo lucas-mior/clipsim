@@ -419,11 +419,8 @@ thread_pool_worker_run(void) {
 }
 
 static int32
-thread_pool_default_thread_count(
-    int64 length,
-    int32 max_threads,
-    int64 min_parallel_items
-) {
+thread_pool_default_thread_count(int64 length,
+                                 int32 max_threads, int64 min_parallel_items) {
     int32 available_threads;
     int32 thread_count;
 
@@ -473,13 +470,10 @@ thread_pool_ensure_started(int32 thread_count) {
 }
 
 int32
-parallel_for_max_threads_min_items(
-    int64 length,
-    int32 max_threads,
-    int64 min_parallel_items,
-    ParallelForFunction *function,
-    void *user_data
-) {
+parallel_for_max_threads_min_items(int64 length,
+                                   int32 max_threads, int64 min_parallel_items,
+                                   ParallelForFunction *function,
+                                   void *user_data) {
     ThreadWork slices[PARALLEL_FOR_MAX_THREADS];
     int32 thread_count;
     int64 range;
@@ -539,13 +533,9 @@ parallel_for_max_threads_min_items(
 }
 #else
 int32
-parallel_for_max_threads_min_items(
-    int64 length,
-    int32 max_threads,
-    int64 min_parallel_items,
-    ParallelForFunction *function,
-    void *user_data
-) {
+parallel_for_max_threads_min_items(int64 length,
+                                   int32 max_threads, int64 min_parallel_items,
+                                   ParallelForFunction *function, void *data) {
     (void)max_threads;
     (void)min_parallel_items;
 
@@ -553,7 +543,7 @@ parallel_for_max_threads_min_items(
         return 0;
     }
 
-    function(0, length, 0, user_data);
+    function(0, length, 0, data);
     return 1;
 }
 #endif

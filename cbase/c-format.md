@@ -824,6 +824,9 @@ For declarations (prototypes), keep the qualifiers, return type, function
 name and first parameter on the opening line whenever the aligned layout
 fits. See `FMT-FUNC-DECL-FIRST` in `c-guidelines.md`.
 
+Project-specific prefixes can be listed in `.csanecheck-extras.conf`, one
+identifier per directive (for example, `function-annotation CY_PUBLIC`).
+
 In the definition, put a newline before the function name and parameters:
 
 ```c

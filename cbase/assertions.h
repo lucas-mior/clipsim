@@ -642,8 +642,10 @@ _Generic((VAR2),                                                               \
                 assert_error(__FILE__, __LINE__, FUNC__,                       \
                              "%s = %llu is larger than LLONG_MAX\n",           \
                              #VAR, (VALUE).unsigned_integer);                  \
+                TRAP();                                                        \
+            } else {                                                           \
+                UNREACHABLE();                                                 \
             }                                                                  \
-            ASSERT_TRAP_IF_FALSE(false);                                       \
         }                                                                      \
         (VALUE).integer = (llong)(VALUE).unsigned_integer;                     \
     } else if (ASSERT_COMPARE_KIND_IS(RAW_KIND, FLOAT)) {                      \
@@ -731,8 +733,10 @@ _Generic((VAR2),                                                               \
                                    ASSERT_COMPARE_MODE_##MODE,                 \
                                    TEXT1, TEXT2,                               \
                                    ASSERT_LEFT, ASSERT_RIGHT);                 \
+            TRAP();                                                            \
+        } else {                                                               \
+            UNREACHABLE();                                                     \
         }                                                                      \
-        ASSERT_TRAP_IF_FALSE(false);                                           \
     }                                                                          \
 } while (0)
 
@@ -817,8 +821,10 @@ _Generic((VAR2),                                                               \
             CAT(EXPECTED, _assert_failure)(__FILE__, __LINE__, FUNC__,        \
                                            TEXT, ASSERT_COMPARE_MODE_##MODE,  \
                                            ASSERT_ACTUAL);                    \
+            TRAP();                                                           \
+        } else {                                                              \
+            UNREACHABLE();                                                    \
         }                                                                     \
-        ASSERT_TRAP_IF_FALSE(false);                                          \
     }                                                                         \
 } while (0)
 
@@ -827,6 +833,27 @@ _Generic((VAR2),                                                               \
 
 #define ASSERT_NE_ENUM(VAR, EXPECTED)                                         \
     ASSERT_COMPARE_ENUM(NOT_EQUAL, VAR, EXPECTED, #VAR)
+
+// Requires all the bits of a named mask, or of names joined with |, without
+// parentheses. NONE requires an empty set.
+#define ASSERT_FLAG(VAR, FLAG) do {                                           \
+    enum { ASSERT_FLAG_KIND = ASSERT_COMPARE_KIND(VAR) };                     \
+    _Static_assert(ASSERT_COMPARE_KIND_IS(ASSERT_FLAG_KIND, INTEGER)          \
+                   || ASSERT_COMPARE_KIND_IS(ASSERT_FLAG_KIND, UNSIGNED),     \
+                   "flag assertion requires an integer operand");             \
+    ullong ASSERT_FLAGS = (ullong)(VAR);                                      \
+    if ((FLAG) ? (ASSERT_FLAGS & (ullong)(FLAG)) != (ullong)(FLAG)            \
+               : ASSERT_FLAGS != 0) {                                         \
+        if (DEBUGGING) {                                                      \
+            /* The suffix joins the last name, whose handler reports FLAG. */ \
+            (void)(CAT(FLAG, _flag_failure)(__FILE__, __LINE__, FUNC__,       \
+                                            #VAR, ASSERT_FLAGS, #FLAG));      \
+            TRAP();                                                           \
+        } else {                                                              \
+            UNREACHABLE();                                                    \
+        }                                                                     \
+    }                                                                         \
+} while (0)
 
 #define ASSERT_EQ_2(VAR1, VAR2)                                                \
     ASSERT_COMPARE_NORMALIZED(EQUAL, VAR1, VAR2)

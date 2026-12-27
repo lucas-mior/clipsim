@@ -159,12 +159,7 @@ cbase_mkstemps(char *template_path, int32 suffix_len) {
 }
 
 int32
-cbase_make_temp_file(
-    char *buffer,
-    int32 capacity,
-    char *prefix,
-    char *suffix
-) {
+cbase_make_temp_file(char *buffer, int32 capacity, char *prefix, char *suffix) {
 #if OS_UNIX || OS_WINDOWS
     char *tmpdir;
     int32 len;

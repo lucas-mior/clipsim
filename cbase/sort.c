@@ -88,13 +88,8 @@ sort_heapify(HeapNode *heap, int32 p, int32 idx,
 }
 
 void
-sort_merge_subsorted(
-    void *array,
-    int32 n,
-    int32 p,
-    int64 obj_size,
-    int32 (*compare)(void *a, void *b)
-) {
+sort_merge_subsorted(void *array, int32 n, int32 p, int64 obj_size,
+                     int32 (*compare)(void *a, void *b)) {
     HeapNode heap[MAX_NTHREADS];
     int32 n_sub[MAX_NTHREADS];
     int32 indices[MAX_NTHREADS] = {0};
