@@ -942,6 +942,28 @@ compare_double(void *left, void *right) {
     return (a > b) - (a < b);
 }
 
+double
+pow_int(double base, int32 exp) {
+    double result = 1.0;
+    uint32 e = (exp < 0) ? 0u - (uint32)exp : (uint32)exp;
+
+    if (exp < 0) {
+        base = 1.0 / base;
+    }
+
+    while (e > 0) {
+        if (e & 1u) {
+            result *= base;
+        }
+        e >>= 1;
+        if (e > 0) {
+            base *= base;
+        }
+    }
+
+    return result;
+}
+
 #if 0 == TESTING_util
 static inline void
 util_functions_sink(void) {

@@ -1707,6 +1707,7 @@ use_discrete_tree =
   - `ASSERT_LE_VAR(value1, value2)`
   - `ASSERT_GE_VAR(value1, value2)`
   - `ASSERT_BETWEEN(number, min_inclusive, max_inclusive)`
+  - `ASSERT_FINITE(value)`
   - `ASSERT_CONTAINS(haystack, haystack_len, needle)`
   - `ASSERT_NOT_CONTAINS(haystack, haystack_len, needle)`
   - `ASSERT_FILE_CONTAINS(path, needle)`
@@ -1735,6 +1736,15 @@ use_discrete_tree =
   tolerance requires exact equality, not a closeness assertion.
   * For tolerance equality, use `ASSERT_CLOSE(a, b, tol);`. Don't do stupid shit
     like: `ASSERT(fabs(a - b) < tol);`.
+- Use `ASSERT_FINITE(value)` instead of `ASSERT(isfinite(value))`
+  (`STYLE-ASSERT-FINITE`). It prints the value when the assertion fails.
+  ```c
+  // bad
+  ASSERT(isfinite(flow));
+
+  // good
+  ASSERT_FINITE(flow);
+  ```
 - For asserting that a function did or didn't fail/return NULL:
   ```c
   // bad

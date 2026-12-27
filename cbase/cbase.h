@@ -56,6 +56,7 @@ int32 ceil32(double);
 int32 floor32(double);
 int32 round32(double);
 int32 compare_double(void *left, void *right);
+double pow_int(double, int32);
 
 int fdtruncate64(int32, int64);
 
