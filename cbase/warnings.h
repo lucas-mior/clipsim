@@ -3,12 +3,12 @@
 
 #include "platform_detection.h"
 
-#if !defined(DEBUGGING)
-#define DEBUGGING 0
-#endif
-
 #if !defined(TESTING)
 #define TESTING 0
+#endif
+
+#if !defined(DEBUGGING)
+#define DEBUGGING TESTING
 #endif
 
 #define DIAGNOSTIC_PRAGMA2(X) _Pragma(#X)

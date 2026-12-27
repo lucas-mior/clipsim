@@ -4,12 +4,12 @@
 #if !defined(CBASE_H)
 #define CBASE_H
 
-#if !defined(DEBUGGING)
-#define DEBUGGING 0
-#endif
-
 #if !defined(TESTING)
 #define TESTING 0
+#endif
+
+#if !defined(DEBUGGING)
+#define DEBUGGING TESTING
 #endif
 
 #if !defined(ERROR_NOTIFY)

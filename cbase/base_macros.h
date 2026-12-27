@@ -128,12 +128,12 @@ _Generic((SIZE),                                        \
 #define ASSUME_ALIGNED(X) do {} while (0)
 #endif
 
-#if !defined(DEBUGGING)
-#define DEBUGGING 0
-#endif
-
 #if !defined(TESTING)
 #define TESTING 0
+#endif
+
+#if !defined(DEBUGGING)
+#define DEBUGGING TESTING
 #endif
 
 #if !defined(GODBOLT)
