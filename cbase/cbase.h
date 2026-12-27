@@ -52,6 +52,9 @@ uint64 rapidhash(void *, int64);
 int64 ceil64(double);
 int64 floor64(double);
 int64 round64(double);
+int32 ceil32(double);
+int32 floor32(double);
+int32 round32(double);
 int32 compare_double(void *left, void *right);
 
 int fdtruncate64(int32, int64);
