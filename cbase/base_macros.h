@@ -59,6 +59,7 @@
 
 #define RESET      "\x1b[0m"
 
+#define PLAIN(S) S
 #define RED(S)     "\x1b[0;31m"     S RESET
 #define GREEN(S)   "\x1b[0;32m"     S RESET
 #define YELLOW(S)  "\x1b[0;33m"     S RESET

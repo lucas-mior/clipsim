@@ -1722,14 +1722,16 @@ use_discrete_tree =
 - Don't use `ASSERT(<value> == <other>)`, use `ASSERT_EQ` or `ASSERT_EQ_ENUM` or
   `ASSERT_CLOSE`. Multiple equalities are allowed: `ASSERT(x == y && a == b)`.
   Also allowed is `ASSERT(<value> == ENUM_NOT_CREATED_WITH_XENUMS)`.
-- Prefer the string forms of `ASSERT_EQ` rather than wrapping `STREQUAL`
-  in `ASSERT`:
+- Use the string forms of `ASSERT_EQ` for direct `strequal` and `STREQUAL`
+  assertions.
   ```c
   // bad
+  ASSERT(strequal(string, other));
   ASSERT(STREQUAL(string, string_len, "string"));
   ASSERT(STREQUAL(string, string_len, other, other_len));
 
   // good
+  ASSERT_EQ(string, other);
   ASSERT_EQ(string, string_len, "string");
   ASSERT_EQ(string, string_len, other, other_len);
   ```
