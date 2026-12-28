@@ -374,6 +374,8 @@ clipboard_incremental_case(char **save, ulong *length) {
 
 int
 main(void) {
+    int32 status;
+
     {
         int32 num_events = LENGTH(event_names);
         ASSERT_EQ(num_events, LASTEvent);
@@ -408,7 +410,7 @@ main(void) {
 
                 clipboard_daemon_watch();
             } else {
-                int32 status = 0;
+                status = 0;
                 sleep_ms(200);
                 kill(pid, SIGTERM);
                 wait(&status);

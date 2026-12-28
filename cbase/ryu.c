@@ -459,11 +459,12 @@ test_ryu_s2d_decimal_interval(void) {
          0x80000000000009c3ull},
     };
     double value;
+    int32 expected_status;
 
     for (int32 i = 0; i < LENGTH(cases); i += 1) {
         int32 len = strlen32(cases[i].input);
-        int32 expected_status = len;
 
+        expected_status = len;
         if ((cases[i].bits & 0x7ff0000000000000ull) == 0) {
             expected_status = -FLOAT_UNDERFLOW;
         }

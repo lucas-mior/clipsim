@@ -813,6 +813,7 @@ history_functions_sink(void) {
 int
 main(void) {
     char *test_dir = "/tmp/clipsim_test_cache";
+    int32 status;
 
     setenv("XDG_CACHE_HOME", test_dir, 1);
     mkdir(test_dir, 0770);
@@ -923,7 +924,7 @@ main(void) {
             history_recover(0);
             _exit(EXIT_SUCCESS);
         } else {
-            int32 status = 0;
+            status = 0;
             wait(&status);
         }
     }
@@ -939,7 +940,7 @@ main(void) {
             history_exit(SIGTERM);
             ASSERT(false);
         } else {
-            int32 status = 0;
+            status = 0;
             wait(&status);
             ASSERT_EQ(WEXITSTATUS(status), EXIT_SUCCESS);
         }

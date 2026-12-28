@@ -51,6 +51,11 @@ timediff(struct timespec t0, struct timespec t1) {
 
 void
 sleep_ns(int64 nanoseconds) {
+#if !OS_WINDOWS && !defined(__EMSCRIPTEN__) && !OS_UNIX \
+    && !defined(__STDC_NO_THREADS__)
+    int32 status;
+#endif
+
     if (nanoseconds <= 0) {
         return;
     }
@@ -91,7 +96,6 @@ sleep_ns(int64 nanoseconds) {
     {
         struct timespec requested;
         struct timespec remaining;
-        int32 status;
 
         requested.tv_sec = (time_t)(nanoseconds / 1000000000);
         requested.tv_nsec = (long)(nanoseconds % 1000000000);

@@ -1254,6 +1254,7 @@ fmt_big_uint_ensure_word(FormatBigUInt *value, int32 index) {
 
 static int32 UNUSED
 fmt_big_uint_add_one(FormatBigUInt *value) {
+    int32 status;
     uint64 carry;
 
     ASSERT(value != NULL);
@@ -1269,8 +1270,6 @@ fmt_big_uint_add_one(FormatBigUInt *value) {
     }
 
     if (carry != 0) {
-        int32 status;
-
         if ((status = fmt_big_uint_ensure_word(value, value->len)) < 0) {
             return status;
         }
@@ -1500,6 +1499,7 @@ fmt_big_uint_remainder_half(FormatBigUInt *value, int32 bits) {
 static int32
 fmt_big_uint_mul_small(FormatBigUInt *value, uint32 factor) {
     uint64 carry;
+    int32 status;
 
     ASSERT(value != NULL);
 
@@ -1518,8 +1518,6 @@ fmt_big_uint_mul_small(FormatBigUInt *value, uint32 factor) {
         carry = product >> 32;
     }
     if (carry != 0) {
-        int32 status;
-
         if ((status = fmt_big_uint_ensure_word(value, value->len)) < 0) {
             return status;
         }
@@ -1812,6 +1810,7 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
     uint64 high;
     uint64 low;
     bool negative;
+    int32 status;
 
     ASSERT(parts != NULL);
 
@@ -1841,7 +1840,6 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
 
     fmt_binary_float_set_significand_uint128(parts, low, fraction_high);
     if (exponent_bits != 0) {
-        int32 status;
         int32 fraction_bits = FMT_LDOUBLE_BINARY128_FRACTION_BITS;
 
         if ((status =
@@ -3525,14 +3523,13 @@ static int32
 fmt_float_generate_body(FormatSpec *spec, double value,
                         char *buffer, int32 capacity) {
     int32 body_len;
+    int32 status;
 
     ASSERT(spec != NULL);
     ASSERT(buffer != NULL);
     ASSERT_GT(capacity, 0);
 
     if (isnan(value) || isinf(value)) {
-        int32 status;
-
         if ((status = fmt_float_special_body(value, spec, buffer,
                                              &body_len)) < 0) {
             return status;
@@ -5030,6 +5027,7 @@ fmt_test_snprintf(char *buffer, int64 capacity, char *format, ...) {
 static int32
 fmt_test_validate(char *format) {
     char *cursor;
+    int32 status;
 
     if (format == NULL) {
         return -EINVAL;
@@ -5038,7 +5036,6 @@ fmt_test_validate(char *format) {
     cursor = format;
     while (*cursor != '\0') {
         FormatSpec spec;
-        int32 status;
 
         if (*cursor != '%') {
             cursor += 1;

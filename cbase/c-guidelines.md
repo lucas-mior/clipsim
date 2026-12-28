@@ -2385,3 +2385,28 @@ function(void *arg, int32 *value) {
     return;
 }
 ```
+
+## Style for some functions:
+- CLAMP
+  ```c
+  // bad (it fits in a single line but it is unnecessarly wrapped)
+  double x = CLAMP(variable,
+                   lower_bound, upper_bound);
+  // good
+  double x = CLAMP(variable, lower_bound, upper_bound);
+
+  // bad
+  double x = CLAMP(variable, very_very_long_lower_bound,
+                   very_very_long_upper_bound);
+
+  // good
+  double x = CLAMP(variable, very_very_long_lower_bound,
+                             very_very_long_upper_bound);
+  // also good
+  double x = CLAMP(variable,
+                   very_very_long_lower_bound, very_very_long_upper_bound);
+  // also good
+  double x = CLAMP(variable,
+                   very_very_long_lower_bound,
+                   very_very_long_upper_bound);
+  ```
