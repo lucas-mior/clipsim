@@ -17,7 +17,7 @@
 #define FUZZY_MAX_PATTERN 128
 
 enum FuzzyPoints {
-    FUZZY_POINTS_SAME_CASE = 1,
+    FUZZY_POINTS_IDENTICAL = 1,
     FUZZY_POINTS_WORD_START = 6,
     FUZZY_POINTS_CONSECUTIVE = 8,
     FUZZY_POINTS_MATCH = 16,
@@ -27,6 +27,9 @@ enum FuzzyPoints {
 
 static uint32
 fuzzy_fold(uint32 rune) {
+    if (rune == '_' || rune == '-') {
+        return ' ';
+    }
     if (rune < 0x80) {
         return (uint32)ascii_to_lower((char)rune);
     }
@@ -36,9 +39,10 @@ fuzzy_fold(uint32 rune) {
 /* Score how well the pattern matches the text, for sorting search results.
  * All characters of the pattern must appear in the text, in order. Return 0 if
  * they do not, otherwise a positive score, larger for better matches:
- * consecutive characters, starts of words, equal case and short texts.
- * Only ASCII letters match regardless of case. An empty pattern matches any
- * text, and one longer than FUZZY_MAX_PATTERN characters matches none.
+ * consecutive characters, starts of words, identical characters and short
+ * texts. ASCII letters match regardless of case, and ' ', '_' and '-' match
+ * each other. An empty pattern matches any text, and one longer than
+ * FUZZY_MAX_PATTERN characters matches none.
  */
 static int32
 fuzzy_score(char *text, int32 text_len, char *pattern, int32 pattern_len) {
@@ -100,7 +104,7 @@ fuzzy_score(char *text, int32 text_len, char *pattern, int32 pattern_len) {
             }
             score += points;
             if (runes[j] == rune) {
-                score += FUZZY_POINTS_SAME_CASE;
+                score += FUZZY_POINTS_IDENTICAL;
             }
             ending[j] = score;
             best[j] = MAX(best[j], score);
@@ -179,6 +183,18 @@ main(void) {
 
         fuzzy_test_order("temp", texts, LENGTH(texts));
     }
+
+    {
+        /* Any separator is almost as good as the same one. */
+        char *texts[] = {"time tol", "time_tol", "time_a_tol", "timely tool",};
+
+        fuzzy_test_order("time tol", texts, LENGTH(texts));
+    }
+    ASSERT_EQ(fuzzy_score(SL("time_tol"), SL("time tol")),
+              fuzzy_score(SL("time-tol"), SL("time tol")));
+    ASSERT_GT(fuzzy_score(SL("time tol"), SL("time_tol")), 0);
+    ASSERT_GT(fuzzy_score(SL("time_tol"), SL("time-tol")), 0);
+    ASSERT_EQ(fuzzy_score(SL("time.tol"), SL("time tol")), 0);
 
     /* The first bytes of these characters are equal. */
     ASSERT_EQ(fuzzy_score(SL("β"), SL("α")), 0);
