@@ -59,21 +59,21 @@
 
 #define RESET      "\x1b[0m"
 
-#define RED(S)     "\x1b[0;31m" S RESET
-#define GREEN(S)   "\x1b[0;32m" S RESET
-#define YELLOW(S)  "\x1b[0;33m" S RESET
-#define BLUE(S)    "\x1b[0;34m" S RESET
-#define CYAN(S)    "\x1b[0;35m" S RESET
-#define PURPLE(S)  "\x1b[0;36m" S RESET
+#define RED(S)     "\x1b[0;31m"     S RESET
+#define GREEN(S)   "\x1b[0;32m"     S RESET
+#define YELLOW(S)  "\x1b[0;33m"     S RESET
+#define BLUE(S)    "\x1b[0;34m"     S RESET
+#define CYAN(S)    "\x1b[0;35m"     S RESET
+#define PURPLE(S)  "\x1b[0;36m"     S RESET
+#define ORANGE(S)  "\x1b[38;5;208m" S RESET
 
-#define BRED(S)    "\x1b[1;31m" S RESET
-#define BGREEN(S)  "\x1b[1;32m" S RESET
-#define BYELLOW(S) "\x1b[1;33m" S RESET
-#define BBLUE(S)   "\x1b[1;34m" S RESET
-#define BCYAN(S)   "\x1b[1;35m" S RESET
+#define BRED(S)    "\x1b[1;31m"     S RESET
+#define BGREEN(S)  "\x1b[1;32m"     S RESET
+#define BYELLOW(S) "\x1b[1;33m"     S RESET
+#define BBLUE(S)   "\x1b[1;34m"     S RESET
+#define BCYAN(S)   "\x1b[1;35m"     S RESET
 
 #define BOLD(S)    "\x1b[1m"        S RESET
-#define ORANGE(S)  "\x1b[38;5;208m" S RESET
 
 #define SECONDS_AS_NANOS(X) ((X)*1000ll*1000ll*1000ll)
 #define MILLIS_AS_NANOS(X)  ((X)*1000ll*1000ll)
