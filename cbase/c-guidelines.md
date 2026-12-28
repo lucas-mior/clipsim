@@ -2412,3 +2412,23 @@ function(void *arg, int32 *value) {
                    very_very_long_lower_bound,
                    very_very_long_upper_bound);
   ```
+- ASSERT_CLOSE with 3 arguments (`FMT-ASSERT-CLOSE-ARGS`)
+  ```c
+  // bad (it fits in a single line but it is unnecessarly wrapped)
+  ASSERT_CLOSE(value, expected,
+               1e-6);
+  // good
+  ASSERT_CLOSE(value, expected, 1e-6);
+
+  // bad (the tolerance is together with only the second argument)
+  ASSERT_CLOSE(very_very_very_very_long_value,
+               very_very_very_very_long_expected, 1e-6);
+
+  // good
+  ASSERT_CLOSE(very_very_very_very_long_value, very_very_very_very_long_expected,
+               1e-6);
+  // also good
+  ASSERT_CLOSE(very_very_very_very_long_value,
+               very_very_very_very_long_expected,
+               1e-6);
+  ```
