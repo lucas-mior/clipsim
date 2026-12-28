@@ -342,6 +342,7 @@ Avoid using `SIZEOF(TypePointedTo)`. Prefer to use `SIZEOF(*pointer)`.
       ```
       The checker reports `STYLE-FREE2-INT64-CAST`, or `STYLE-SIZEOF-INT64-CAST`
       if a single name is cast right before `*SIZEOF`.
+    + Note: The same applies to malloc2.
   * When freeing a null-terminated string whose length is not tracked, use
     `free2(pointer, opt_strlen32(pointer) + 1)`, not
     `free2(pointer, strlen32(pointer) + 1)`. `strlen32` requires a non-NULL

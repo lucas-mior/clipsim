@@ -457,6 +457,8 @@ Two consecutive floating-point literals are also related when preceded by an
 integer literal or `NULL` and not followed by another floating-point literal.
 Similarly, two consecutive integer literals are related when preceded by a
 floating-point literal or `NULL` and not followed by another integer literal.
+Two consecutive elements of the same array, both indexed by a macro, such as
+`&x[IX_MW], &x[IX_MF]`, are related too, unless a third one is next to them.
 Keep each pair on the same line whenever it fits within the column limit;
 otherwise, put each on its own line.
 

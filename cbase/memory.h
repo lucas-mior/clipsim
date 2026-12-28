@@ -62,8 +62,8 @@ void xmunmap(void *, int64);
 void *xrealloc(void *, int64);
 
 #if DEBUGGING_MEMORY
-  #define malloc2_zero(SIZE)                                                   \
-      malloc_debug(__FILE__, __LINE__, FUNC, SIZE, true)
+  #define malloc2_zero(SIZE_EXPR)                                              \
+      malloc_debug(__FILE__, __LINE__, FUNC, (int64)SIZE_EXPR, true)
   #define malloc2(SIZE)                                                        \
       malloc_debug(__FILE__, __LINE__, FUNC, SIZE, false)
   #define realloc2(OLD, OLD_CAPACITY, NEW_CAPACITY, OBJECT_SIZE)               \
@@ -76,7 +76,7 @@ void *xrealloc(void *, int64);
       free_debug(__FILE__, __LINE__, FUNC, POINTER, (int64)SIZE_EXPR)
 #else
   #define malloc2_zero(SIZE) xmalloc(SIZE, true)
-  #define malloc2(SIZE) xmalloc(SIZE, false)
+  #define malloc2(SIZE_EXPR) xmalloc((int64)SIZE_EXPR, false)
   #define realloc2(OLD, OLD_CAPACITY, NEW_CAPACITY, OBJECT_SIZE)               \
       realloc4(OLD, OLD_CAPACITY, NEW_CAPACITY, OBJECT_SIZE)
   #define realloc_flex(OLD, OLD_CAPACITY, NEW_CAPACITY, OBJECT_SIZE)           \
