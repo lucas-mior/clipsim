@@ -64,8 +64,8 @@ void *xrealloc(void *, int64);
 #if DEBUGGING_MEMORY
   #define malloc2_zero(SIZE_EXPR)                                              \
       malloc_debug(__FILE__, __LINE__, FUNC, (int64)SIZE_EXPR, true)
-  #define malloc2(SIZE)                                                        \
-      malloc_debug(__FILE__, __LINE__, FUNC, SIZE, false)
+  #define malloc2(SIZE_EXPR)                                                   \
+      malloc_debug(__FILE__, __LINE__, FUNC, (int64)SIZE_EXPR, false)
   #define realloc2(OLD, OLD_CAPACITY, NEW_CAPACITY, OBJECT_SIZE)               \
       realloc_debug(__FILE__, __LINE__, FUNC, OLD, OLD_CAPACITY,               \
                     NEW_CAPACITY, OBJECT_SIZE)
