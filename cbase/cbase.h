@@ -614,7 +614,7 @@ strequal2(char *a, int32 a_len, char *b, int32 b_len) {
 }
 
 INLINE UNUSED bool32
-optional_strequal(char *a, int32 a_len, char *b, int32 b_len) {
+opt_strequal2(char *a, int32 a_len, char *b, int32 b_len) {
     if (a && (b == NULL)) {
         return false;
     }

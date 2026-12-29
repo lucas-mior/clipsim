@@ -729,7 +729,7 @@ string_array_append_copy(StringArray *array, String *item) {
 static inline void
 string_functions_sink(void) {
     (void)string_functions_sink;
-    (void)optional_strequal;
+    (void)opt_strequal2;
     (void)strequal;
     (void)striqual;
     (void)striqual2;
