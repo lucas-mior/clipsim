@@ -1136,6 +1136,7 @@ void throw_away_function();
 #include "strtonum.c"
 #include "numtostr.c"
 #include "string.c"
+#include "strflex.c"
 #include "time.c"
 #include "fs.c"
 #include "ryu.c"
