@@ -465,24 +465,22 @@ typedef struct FmtLocale {
 
 extern FmtLocale fmt_locale_c;
 
-// cbase fmt_printf-compatible formatter. It returns the byte count that would
-// have been written, excluding the terminating '\0'. It writes a terminating
-// '\0' when capacity is positive. buffer may be NULL only when capacity is
-// zero. Negative returns are errno-style failures. Floating precision is
-// bounded by the exact fixed-decimal limit of the argument type; larger
-// explicit precisions return -ERANGE. See cbase/README.md for the exact
-// supported grammar and deliberate differences from libc fmt_printf.
-// The runtime NULL-string representation is process configuration. Call this
-// only during single-threaded initialization, before any formatter use. Passing
-// NULL is a programmer error. The selected string is not copied and must remain
+// cbase printf-almost compatible formatter. It returns the byte count that
+// would have been written, excluding the terminating '\0'. It writes a
+// terminating '\0' when capacity is positive. buffer may be NULL only when
+// capacity is zero. Negative returns are errno-style failures. Floating
+// precision is bounded by the exact fixed-decimal limit of the argument type;
+// larger explicit precisions return -ERANGE. See cbase/README.md for the exact
+// supported grammar and deliberate differences from libc fmt_printf.  The
+// runtime NULL-string representation is process configuration. Call this only
+// during single-threaded initialization, before any formatter use. Passing NULL
+// is a programmer error. The selected string is not copied and must remain
 // alive and unmodified for the rest of the process.
 void fmt_set_null_string(char *);
-int32 fmt_vsnprintf(char *buffer, int64, char *format,
-                    va_list) ATTR_PRINTF(3, 0);
-int32 fmt_snprintf(char *buffer, int64, char *format, ...) ATTR_PRINTF(3, 4);
-int32 fmt_vsprintf(char *buffer, int64, char *format,
-                   va_list) ATTR_PRINTF(3, 0);
-int32 fmt_sprintf(char *buffer, int64, char *format, ...) ATTR_PRINTF(3, 4);
+int32 fmt_vsnprintf(char *buffer, int64, char *fmt, va_list)  ATTR_PRINTF(3, 0);
+int32 fmt_snprintf(char *buffer, int64, char *fmt, ...)       ATTR_PRINTF(3, 4);
+int32 fmt_vsprintf(char *buffer, int64, char *fmt, va_list)   ATTR_PRINTF(3, 0);
+int32 fmt_sprintf(char *buffer, int64, char *fmt, ...)        ATTR_PRINTF(3, 4);
 int32 fmt_printf(char *, ...)                                 ATTR_PRINTF(1, 2);
 int32 fmt_fprintf(FILE *, char *, ...)                        ATTR_PRINTF(2, 3);
 int32 fmt_vdprintf(int32, char *, va_list)                    ATTR_PRINTF(2, 0);
@@ -507,6 +505,7 @@ void string_array_destroy(StringArray *);
 void string_array_move(StringArray *dest, StringArray *source);
 int32 string_array_reserve(StringArray *, int32);
 void string_array_swap(StringArray *left, StringArray *right);
+
 StrFlex *strflex_list_push(StrFlexList *, char *, int32);
 StrFlex *strflex_list_printf(StrFlexList *, char *, ...);
 void strflex_list_destroy(StrFlexList *);

@@ -21,11 +21,9 @@
 #if !defined(SFA_NAME)
 #error "Error: SFA_NAME not defined"
 #endif
-
 #if !defined(SFA_TYPE)
 #error "Error: SFA_TYPE not defined"
 #endif
-
 #if !defined(SFA_FORMAT)
 #error "Error: SFA_FORMAT not defined"
 #endif
@@ -45,8 +43,8 @@ CAT(string_from_, SFA_NAME)(char *buffer, int32 size,
 
     for (int32 i = 0; i < (array_length - 1); i += 1) {
         int32 space = size - n;
-        int32 m = fmt_sprintf(buffer + n, space, SFA_FORMAT "%s",
-                                                 array[i], sep);
+        int32 m = fmt_sprintf(buffer + n, space,
+                              SFA_FORMAT "%s", array[i], sep);
         n += m;
     }
     {
