@@ -207,6 +207,27 @@ typedef struct StringArray {
     int32 cap;
 } StringArray;
 
+// Inline-prefix / "German" strings (Umbra / DuckDB style). Each list slot
+// is a fixed 16-byte entry: 4-byte length, 4-byte prefix of the string, and an
+// 8-byte union holding either the remaining 8 inline bytes (for strings up to
+// 12 bytes) or a pointer to the arena. Most short names and nearly all unit
+// strings avoid pointer chasing altogether, and longer strings still reject
+// mismatches using the inline length and first 4 bytes without touching the
+// arena.
+typedef struct StrGerm {
+    int32 len;
+    char prefix[4];  // no '\0' terminator
+    union {
+        char suffix[8];  // terminated only when the inline value has room
+        char *data;
+    };
+} StrGerm;
+
+typedef struct StrGermList {
+    StrGerm *items;
+    Arena *arena;
+} StrGermList;
+
 // Use StrFlex8/16/32 and StrFlex8/16/32List for groups of strings that never
 // grow within a specific lifetime of the application. This allows both low
 // memory usage and good cache locality. StrFlex16* can also be used as trailing
@@ -558,6 +579,16 @@ void string_array_destroy(StringArray *);
 void string_array_move(StringArray *dest, StringArray *source);
 int32 string_array_reserve(StringArray *, int32);
 void string_array_swap(StringArray *left, StringArray *right);
+
+// Use len to read the bytes. Pushing may invalidate pointers into items.
+char *strgerm_data(StrGerm *);
+bool strgerm_equal(StrGerm *a, StrGerm *b);
+StrGerm *strgerm_list_push(StrGermList *, char *, int32);
+StrGerm *strgerm_printf(StrGermList *, char *, ...) ATTR_PRINTF(2, 3);
+void strgerm_list_destroy(StrGermList *);
+void strgerm_list_clear(StrGermList *);
+int32 strgerm_list_len(StrGermList *);
+StrGerm *strgerm_list_at(StrGermList *, int32);
 
 StrFlex8 *strflex8_list_push(StrFlex8List *, char *, int32);
 StrFlex8 *strflex8_list_printf(StrFlex8List *, char *, ...);
@@ -1203,6 +1234,7 @@ void throw_away_function();
 #include "numtostr.c"
 #include "string.c"
 #include "strflex.c"
+#include "strgerm.c"
 #include "time.c"
 #include "fs.c"
 #include "ryu.c"
