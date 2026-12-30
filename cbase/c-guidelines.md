@@ -843,19 +843,21 @@ smell.
     is complicated logic that demands multiple `STR_APPEND`, `str_printf`, or
     other `String` API function calls, even if the string might not get
     appended to later. This is uncommon. Most strings are simple.
-- `StrFlex`: owned compact type that uses flexible array member. Use for groups
-  of strings that never grow within a specific lifetime of the application. Use
-  StrFlexList or use StrFlex as the last member of a struct definition. They
-  can be useful for low memory usage and good cache locality. For passing it as
-  read-only data for functions, don't pass it directly, use:
+- `StrFlex8` / `StrFlex16` / `StrFlex32`: owned compact types with `int8`,
+  `int16`, or `int32` lengths and a flexible array member. Use for groups of
+  strings that never grow within a specific lifetime of the application. Use
+  `StrFlex*List` or use `StrFlex*` as the last member of a struct definition.
+  They can be useful for low memory usage and good cache locality. For passing
+  it as read-only data for functions, don't pass it directly, use:
   ```c
   function(string.data, string.len);
   ```
-  * StrFlex strings are always built as a single shot, not incrementally like
+  * `StrFlex*` strings are always built as a single shot, not incrementally like
     `String`. Possibilities are:
-    + To create a `StrFlex *` from literal: use `SFLIT("literal")`;
-    + Copy existing string to a list using `strflex_list_push()`;
-    + Push formatted string in a single shot using `strflex_list_printf()`.
+    + To create a `StrFlexN *` from literal: use `SFLIT8("literal")`,
+      `SFLIT16("literal")`, or `SFLIT32("literal")`;
+    + Copy existing string to a list using `strflexN_list_push()`;
+    + Push formatted string in a single shot using `strflexN_list_printf()`.
 - `char *string` + `int32 string_len`:
   * For read-only strings: this is most functions API:
     They do not change strings, only read them.

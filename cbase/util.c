@@ -1336,7 +1336,7 @@ main(int argc, char **argv) {
     {
         String out = {0};
         String *ptr = &out;
-        StrFlex *flex = SFLIT("a flexible one.");
+        StrFlex32 *flex = SFLIT32("a flexible one.");
         str_printf(&out, "this is string is awesome: %d\n", 5);
         str_printf(ptr, "this is string pointer is awesome: %d\n", 5);
         fmt_printf("at the end, both are:\n %.*s == %.*s", SP(out), SP(ptr));
