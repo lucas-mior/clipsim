@@ -209,7 +209,7 @@ typedef struct StringArray {
 
 // Use StrFlex8/16/32 and StrFlex8/16/32List for groups of strings that never
 // grow within a specific lifetime of the application. This allows both low
-// memory usage and good cache locality. StrFlex* can also be used as trailing
+// memory usage and good cache locality. StrFlex16* can also be used as trailing
 // member of a struct and then a Struct **items can be built with the same
 // logic.
 

@@ -15,16 +15,16 @@
 #error "Error: STRFLEX_BITS must be 8, 16, or 32"
 #endif
 
-#define STRFLEX_TYPE       CAT(StrFlex, STRFLEX_BITS)
+#define StrFlexType       CAT(StrFlex, STRFLEX_BITS)
 #define STRFLEX_LIST       CAT(StrFlex, STRFLEX_BITS, List)
 #define STRFLEX_LEN_TYPE   CAT(int, STRFLEX_BITS)
 #define STRFLEX_LEN_MAX    CAT(INT, STRFLEX_BITS, _MAX)
 #define STRFLEX_FN(NAME)   CAT(strflex, STRFLEX_BITS, _, NAME)
 #define STRFLEX_ARENA_NAME "strflex" QUOTE(STRFLEX_BITS) "_list"
 
-STRFLEX_TYPE *
+StrFlexType *
 STRFLEX_FN(list_push)(STRFLEX_LIST *list, char *value, int32 value_len) {
-    STRFLEX_TYPE *string;
+    StrFlexType *string;
 
     if (value_len < 0) {
         error("Error: Invalid StrFlex%d string length %d.\n",
@@ -52,14 +52,14 @@ STRFLEX_FN(list_push)(STRFLEX_LIST *list, char *value, int32 value_len) {
     return string;
 }
 
-STRFLEX_TYPE *
+StrFlexType *
 STRFLEX_FN(list_printf)(STRFLEX_LIST *list, char *fmt, ...) {
     FmtPlan plan;
-    STRFLEX_TYPE *string;
     va_list args;
     va_list args2;
     int32 estimate;
     int32 len;
+    StrFlexType *string;
 
     if (DEBUGGING) {
         ASSERT_LT(strlen32(fmt), FMT_PLAN_MAX_FORMAT_LEN);
@@ -144,7 +144,7 @@ STRFLEX_FN(list_len)(STRFLEX_LIST *list) {
     return ARRAY_LEN(list->items);
 }
 
-STRFLEX_TYPE *
+StrFlexType *
 STRFLEX_FN(list_at)(STRFLEX_LIST *list, int32 idx) {
     if (list == NULL) {
         return NULL;
@@ -171,7 +171,7 @@ STRFLEX_FN(functions_sink)(void) {
 #endif
 
 #undef STRFLEX_BITS
-#undef STRFLEX_TYPE
+#undef StrFlexType
 #undef STRFLEX_LIST
 #undef STRFLEX_LEN_TYPE
 #undef STRFLEX_LEN_MAX

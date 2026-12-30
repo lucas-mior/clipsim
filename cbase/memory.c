@@ -285,6 +285,7 @@ realloc_debug(char *file, int32 line, char *func,
     void *old_base;
     void *base_p;
     uchar *ptr;
+
     (void)old_capacity;
 
     if (obj_size <= 0) {
@@ -436,6 +437,7 @@ realloc_flex_debug(char *file, int32 line, char *func,
     uchar *ptr;
     int64 new_size;
     int64 old_size;
+
     (void)old_capacity;
 
     if (obj_size <= 0) {

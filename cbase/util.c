@@ -765,6 +765,7 @@ send_signal(char *executable, int32 signal_number) {
     struct dirent *process;
     int64 len = strlen32(executable);
     String buffer = {0};
+
     str_reserve(&buffer, 256);
 
     if ((processes = opendir("/proc")) == NULL) {
