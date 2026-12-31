@@ -591,6 +591,7 @@ random_filename_inplace(char *buffer, int32 buffer_len) {
 void
 qsort64(void *base, int64 n, int64 size, int (*compar)(void *, void *)) {
     int (*compar_consted)(const void *, const void *);
+
     compar_consted = (int (*)(const void *, const void *)) compar;
 
     if (n == 0) {

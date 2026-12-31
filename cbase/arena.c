@@ -370,6 +370,7 @@ main(void) {
 
         ASSERT((small_arena = arena_create(1, "small_arena")));
         ASSERT_GT(small_arena->size, ALIGN(SIZEOF(*small_arena)));
+
         arena_destroy(small_arena);
     }
 

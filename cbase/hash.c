@@ -655,6 +655,7 @@ CAT(hash_remove_pre_calc_, HASH_TYPE)(struct Map *map,
 {
     uint32 target_idx;
     Bucket *target;
+
     (void)target;
 
     if (map == NULL) {

@@ -985,6 +985,7 @@ int32
 dirname2(char *buffer, char *path, int32 *path_len) {
     char *last_slash;
     int32 dir_length;
+
     if (*path_len < 0) {
         *path_len = strlen32(path);
     }

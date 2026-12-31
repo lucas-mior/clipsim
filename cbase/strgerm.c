@@ -142,6 +142,7 @@ int
 main(void) {
     StrGermList list = {0};
     char value[] = "abcd\0fghijklm";
+
     for (int32 len = 0; len <= 13; len += 1) {
         strgerm_list_push(&list, value, len);
         strgerm_list_push(&list, value, len);
